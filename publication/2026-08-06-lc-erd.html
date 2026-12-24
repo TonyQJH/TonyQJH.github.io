@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en" id="top" data-index="/site-index.json">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    const root = document.documentElement;
+    root.classList.add('js');
+    let theme, language;
+    try {
+      theme = localStorage.getItem('jq-theme');
+      language = localStorage.getItem('jq-lang');
+    } catch {}
+    const requested = new URLSearchParams(location.search).get('lang');
+    if (requested === 'zh' || requested === 'en') language = requested;
+    root.lang = language === 'zh' ? 'zh-CN' : 'en';
+    root.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    
+    <script>
+      // Keep bookmarked sections and queries intact on both previous sites.
+      if (location.origin === "https://tonyqjh.github.io") {
+        location.replace("https://jinhuqi.github.io/publication/2026-08-06-lc-erd" + location.search + location.hash);
+      }
+    </script>
+    
+  
+  <title data-zh="LC-ERD：通过一致性约束的奖励分解挖掘推理中的潜在逻辑 · 齐金虎">LC-ERD: Mining Latent Logic for Self-Evolving Reasoning via Consistency-Regulated Reward Decomposition · Jinhu Qi</title>
+  <meta name="description" content="LC-ERD estimates which individual reasoning steps support a conclusion instead of assigning the same reward to the entire chain.">
+  <meta name="author" content="Jinhu Qi">
+  <link rel="canonical" href="https://jinhuqi.github.io/publication/2026-08-06-lc-erd">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jinhu Qi">
+  <meta property="og:title" content="LC-ERD: Mining Latent Logic for Self-Evolving Reasoning via Consistency-Regulated Reward Decomposition · Jinhu Qi">
+  <meta property="og:description" content="LC-ERD estimates which individual reasoning steps support a conclusion instead of assigning the same reward to the entire chain.">
+  <meta property="og:url" content="https://jinhuqi.github.io/publication/2026-08-06-lc-erd">
+  <meta property="og:image" content="https://jinhuqi.github.io/assets/art/share.jpg">
+  <meta property="og:image:alt" content="Jinhu Qi, Ph.D. student at CUHK">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="citation_title" content="LC-ERD: Mining Latent Logic for Self-Evolving Reasoning via Consistency-Regulated Reward Decomposition">
+  
+  <meta name="citation_author" content="Yanyu Chen">
+  <meta name="citation_author" content="Jiyue Jiang">
+  <meta name="citation_author" content="Dianzhi Yu">
+  <meta name="citation_author" content="Zheng Wu">
+  <meta name="citation_author" content="Jiahong Liu">
+  <meta name="citation_author" content="Jiaming Han">
+  <meta name="citation_author" content="Xiao Guo">
+  <meta name="citation_author" content="Jinhu Qi">
+  <meta name="citation_author" content="Yu Li">
+  <meta name="citation_author" content="Yifei Zhang">
+  <meta name="citation_author" content="Irwin King">
+  
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining">
+  
+  <meta name="citation_arxiv_id" content="2605.24005">
+  <meta name="citation_doi" content="10.1145/3770855.3817617">
+  
+  <link rel="icon" type="image/svg+xml" href="/assets/art/jq.svg">
+  <link rel="preload" as="font" href="/assets/fonts/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="/assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798098699">
+  
+  
+  
+  
+  <script defer src="/assets/js/site.js?v=1798098699"></script>
+  
+  
+  
+  
+  
+  <link type="application/atom+xml" rel="alternate" href="https://tonyqjh.github.io/feed.xml" title="Jinhu Qi" />
+</head>
+<body>
+<a href="#main" class="skip" data-zh="跳至正文">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/art/jq.svg" width="42" height="32" alt="">
+      Jinhu Qi
+    </a>
+    <nav class="site-nav" id="navigation" aria-label="Main" data-label-zh="主导航">
+      
+        <a href="/" data-zh="主页">About</a>
+      
+        <a href="/research/" data-zh="研究">Research</a>
+      
+        <a href="/publications/" data-zh="论文" aria-current="location">Publications</a>
+      
+        <a href="/projects/" data-zh="项目">Projects</a>
+      
+        <a href="/talks/" data-zh="报告">Talks</a>
+      
+        <a href="/teaching/" data-zh="教学">Teaching</a>
+      
+        <a href="/card/" data-zh="名片">Card</a>
+      
+    </nav>
+    <div class="tools">
+      <a class="cv-link" href="/cv/">
+        <svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
+ <span data-zh="简历">CV</span>
+      </a>
+      <button type="button" id="open-search" class="icon-button" aria-keyshortcuts="Meta+K Control+K" aria-haspopup="dialog" aria-label="Search site" data-label-zh="搜索全站">
+        <svg class="icon icon-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+<kbd>⌘ K</kbd>
+      </button>
+      <button type="button" id="language" class="icon-button" aria-label="切换到中文" data-label-zh="Switch to English" data-zh="EN">中文</button>
+      <button type="button" id="theme" class="icon-button" aria-label="Dark mode" data-label-zh="深色模式" aria-pressed="false">
+        <svg class="icon icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 14.2A9.1 9.1 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11.1 11.1Z"/></svg>
+<svg class="icon icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></svg>
+
+      </button>
+      <button type="button" id="menu" class="icon-button" aria-label="Navigation menu" data-label-zh="导航菜单" aria-controls="navigation" aria-expanded="false">
+        <svg class="icon icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h18M3 17h18"/></svg>
+<svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  
+
+
+
+<article class="reading">
+  <header class="page-head item-head">
+    <a class="back text-link" href="/publications/"><svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+ <span data-zh="论文">Publications</span></a>
+    <h1 data-zh="LC-ERD：通过一致性约束的奖励分解挖掘推理中的潜在逻辑">LC-ERD: Mining Latent Logic for Self-Evolving Reasoning via Consistency-Regulated Reward Decomposition</h1>
+    <p class="zh-only original-title" lang="en">LC-ERD: Mining Latent Logic for Self-Evolving Reasoning via Consistency-Regulated Reward Decomposition</p>
+    <p class="lede">
+      
+      <span data-zh="">Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining</span> · 
+      
+      <span data-zh="2026 年 08 月">Aug 2026</span>
+      
+    </p>
+    
+    
+      <p class="authors">Yanyu Chen, Jiyue Jiang, Dianzhi Yu, Zheng Wu, Jiahong Liu, Jiaming Han, Xiao Guo, <strong>Jinhu Qi</strong>, Yu Li, Yifei Zhang, Irwin King</p>
+      
+      <p class="finding" data-zh="分解每一步对推理结果的贡献，能发现仅凭最终答案打分时容易忽略的有效步骤。">Separating step-level contributions reveals useful reasoning steps that a single final-answer reward can miss.</p>
+      
+
+
+<div class="paper-links">
+  
+  <a href="https://doi.org/10.1145/3770855.3817617"><svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
+ <span data-zh="论文">Paper</span></a>
+  
+    <a href="https://arxiv.org/abs/2605.24005">arXiv <svg class="icon icon-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg>
+</a>
+  
+  <a href="https://github.com/LC-ERD-repo/LC-ERD"><svg class="icon icon-github" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.57.1.78-.25.78-.56v-2.15c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.09 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.09-.12-.3-.51-1.47.11-3.05 0 0 .97-.31 3.16 1.18a11.1 11.1 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.05.74.81 1.19 1.84 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.14c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
+ <span data-zh="代码">Code</span></a>
+  <button type="button" data-cite="cite-publication-2026-08-06-lc-erd" aria-haspopup="dialog"><svg class="icon icon-cite" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3C3 3 9 12 3 12c6 0 0 9 6 9M15 3c6 0 0 9 6 9-6 0 0 9-6 9"/></svg>
+ BibTeX</button>
+</div>
+<dialog id="cite-publication-2026-08-06-lc-erd" aria-label="BibTeX citation for LC-ERD: Mining Latent Logic for Self-Evolving Reasoning via Consistency-Regulated Reward Decomposition">
+  <form method="dialog">
+    <strong>BibTeX</strong>
+    <button class="icon-button" aria-label="Close citation" data-label-zh="关闭引用"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+</button>
+  </form>
+  <pre tabindex="0">@inproceedings{chen2026lcerd,
+  title = {{LC-ERD: Mining Latent Logic for Self-Evolving Reasoning via Consistency-Regulated Reward Decomposition}},
+  author = {Yanyu Chen and Jiyue Jiang and Dianzhi Yu and Zheng Wu and Jiahong Liu and Jiaming Han and Xiao Guo and Jinhu Qi and Yu Li and Yifei Zhang and Irwin King},
+  year = {2026},
+  booktitle = {Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining},
+  doi = {10.1145/3770855.3817617},
+  url = {https://doi.org/10.1145/3770855.3817617}
+}</pre>
+  <div class="copy-row">
+    <span role="status"></span>
+    <button class="primary" type="button" data-copy data-zh="复制 BibTeX">Copy BibTeX</button>
+  </div>
+</dialog>
+
+    
+  </header>
+  <div class="prose" id="article-body">
+    <p>A correct final answer can conceal a faulty step. Conversely, a failed solution can contain a useful intermediate deduction. Training on the outcome alone treats those steps alike.</p>
+
+<p><strong>LC-ERD</strong> combines consensus about logical consistency with multi-agent value decomposition to estimate the contribution of each step. The experiments examine where accuracy and logical consistency diverge and which reasoning patterns an outcome-only reward overlooks.</p>
+
+  </div>
+  
+  
+    <template id="article-zh">
+      
+      <p>答案正确的推理链也可能包含错误步骤，而失败的尝试中也可能有值得学习的推断。</p>
+
+<p>LC-ERD 将逻辑一致性信号与多智能体价值分解结合起来，分别评估中间步骤的贡献，研究最终准确率与推理过程的可靠性何时会出现分歧。</p>
+
+    </template>
+  
+</article>
+
+</main>
+<dialog id="site-search" aria-label="Search site" data-label-zh="搜索全站">
+  <div class="command-query">
+    <svg class="icon icon-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+
+    <input id="command-input" type="search" autocomplete="off" spellcheck="false" autofocus
+      role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="command-results"
+      aria-label="Search site" data-label-zh="搜索全站"
+      placeholder="Search papers, projects, people…" data-placeholder-zh="搜索论文、项目、合作者…">
+    <form method="dialog">
+      <button class="icon-button" aria-label="Close search" data-label-zh="关闭搜索"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+</button>
+    </form>
+  </div>
+  <p class="command-status" role="status"></p>
+  <div id="command-results" role="listbox" aria-label="Results" data-label-zh="搜索结果"></div>
+  <div class="command-help">
+    <span><kbd>↑</kbd> <kbd>↓</kbd> <span data-zh="选择">Navigate</span></span>
+    <span><kbd>↵</kbd> <span data-zh="打开">Open</span></span>
+    <span><kbd>Esc</kbd> <span data-zh="关闭">Close</span></span>
+  </div>
+</dialog>
+
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Jinhu Qi</span>
+    <div class="footer-links">
+      <a href="mailto:jhqi25@cse.cuhk.edu.hk">jhqi25@cse.cuhk.edu.hk</a>
+      <a href="/card/" data-zh="学术名片">Contact card</a>
+      <a href="https://scholar.google.com/citations?user=chfNrdYAAAAJ&amp;hl=en" data-zh="谷歌学术">Scholar</a>
+      <a href="https://github.com/TonyQJH">GitHub</a>
+      <a href="https://www.linkedin.com/in/jinhu-qi/">LinkedIn</a>
+    </div>
+    <a href="#top" class="icon-button" aria-label="Back to top" data-label-zh="返回顶部"><svg class="icon icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>
+</a>
+  </div>
+</footer>
+</body>
+</html>
