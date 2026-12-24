@@ -17,13 +17,13 @@
   
   
   <title>Curriculum Vitae · Jinhu Qi</title>
-  <meta name="description" content="Ph.D. student in Computer Science and Engineering at The Chinese University of Hong Kong.">
+  <meta name="description" content="Academic CV of Jinhu Qi (齐金虎), a Ph.D. student at CUHK researching language agents, conversational memory and planning.">
   <meta name="author" content="Jinhu Qi">
   <link rel="canonical" href="https://tonyqjh.github.io/cv/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Jinhu Qi">
   <meta property="og:title" content="Curriculum Vitae · Jinhu Qi">
-  <meta property="og:description" content="Ph.D. student in Computer Science and Engineering at The Chinese University of Hong Kong.">
+  <meta property="og:description" content="Academic CV of Jinhu Qi (齐金虎), a Ph.D. student at CUHK researching language agents, conversational memory and planning.">
   <meta property="og:url" content="https://tonyqjh.github.io/cv/">
   <meta property="og:image" content="https://tonyqjh.github.io/assets/art/share.jpg">
   <meta property="og:image:alt" content="Jinhu Qi, Ph.D. student at CUHK">
@@ -34,6 +34,7 @@
   <link rel="preload" as="font" href="/assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/main.css">
   
+  <link rel="stylesheet" href="/assets/css/cv.css">
   <script defer src="/assets/js/site.js"></script>
   <link type="application/atom+xml" rel="alternate" href="https://tonyqjh.github.io/feed.xml" title="Jinhu Qi" />
 </head>
@@ -79,194 +80,351 @@
   </div>
 </header>
 <main id="main" class="wrap" tabindex="-1">
-  <div class="wide">
-  <header class="page-head">
-    <div class="eyebrow">Jinhu Qi · 齐金虎</div>
-    <h1>Curriculum Vitae</h1>
-    <p class="lede">Ph.D. student in Computer Science and Engineering at The Chinese University of Hong Kong.</p>
+  <article class="cv">
+  <div class="cv-sheet">
+    <header class="cv-heading">
+      <div class="cv-line">
+        <h1>Jinhu Qi <span lang="zh-Hans">齐金虎</span></h1>
+        <a class="primary cv-download" href="/files/Jinhu_Qi_CV.pdf" download><svg class="icon icon-download" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 2v13m-5-5 5 5 5-5"/></svg>
+ Download PDF</a>
+        <span class="print-only">Curriculum Vitae · December 2026</span>
+      </div>
+      <p class="cv-role">Second-year Ph.D. student
+ · The Chinese University of Hong Kong</p>
+      <div class="cv-contact">
+        <a href="mailto:jhqi25@cse.cuhk.edu.hk">jhqi25@cse.cuhk.edu.hk</a>
+        <a href="/">Homepage</a>
+        <a href="https://scholar.google.com/citations?user=chfNrdYAAAAJ&amp;hl=en">Google Scholar</a>
+        <a href="https://github.com/TonyQJH">GitHub</a>
+        <a href="https://www.linkedin.com/in/jinhu-qi/">LinkedIn</a>
+      </div>
+      <div class="cv-summary"><p>I study how language agents handle conflicting memories, follow instructions in long conversations, and check whether their plans can be executed.</p>
+</div>
+    </header>
+
+    <section>
+      <h2>Education</h2>
+      
+        <div class="cv-entry">
+          <div class="cv-line">
+            <h3>The Chinese University of Hong Kong</h3>
+            <span class="dates">Sep 2025 – Present</span>
+          </div>
+          <p>Ph.D. in Computer Science and Engineering · Advisor: Prof. Irwin King · Expected Jun 2029</p>
+        </div>
+      
+        <div class="cv-entry">
+          <div class="cv-line">
+            <h3>University of Southern California</h3>
+            <span class="dates">Jan 2022 – Dec 2023</span>
+          </div>
+          <p>M.S. in Analytics · GPA 3.7/4.0</p>
+        </div>
+      
+        <div class="cv-entry">
+          <div class="cv-line">
+            <h3>University of Oregon</h3>
+            <span class="dates">Sep 2017 – Jun 2021</span>
+          </div>
+          <p>B.S. in Computer and Information Science · Minor in Korean · GPA 3.7/4.0 · Dean’s List (3 terms)</p>
+        </div>
+      
+    </section>
+
     
-      <a class="text-link download" href="/files/Jinhu_Qi_CV.pdf" download>
-        <svg class="icon icon-download" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 2v13m-5-5 5 5 5-5"/></svg>
- Download PDF (August 2026)
-      </a>
     
-  </header>
-  <div><p><a href="mailto:jhqi25@cse.cuhk.edu.hk">jhqi25@cse.cuhk.edu.hk</a> · <a href="mailto:qijinhu1218@gmail.com">qijinhu1218@gmail.com</a></p>
+      <section id="research">
+        <h2>Research Experience</h2>
+        
+          <div class="cv-entry">
+            <div class="cv-line">
+              <h3>
+                
+                MISC Lab, CUHK <span>· Ph.D. Researcher</span>
+              </h3>
+              <span class="dates">Sep 2025 – Present</span>
+            </div>
+            
+            
+            
+              <ul><li>Co-developed date-swap tests that distinguish retrieving a memory from choosing the correct version of a fact. This work was selected for the Best Paper Award at the DeepSearch Workshop at WSDM 2027.</li><li>Developed CCA to extract rules from long contexts and generate executable checks. On 1,899 CL-bench tasks, CCA raised Kimi K2.5’s pass rate from 15.4% to 21.4% without retraining.</li><li>Built TREK, a benchmark of 800 travel requests across 375 cities. A deterministic evaluator found that the strongest of 15 agents produced fully feasible itineraries on 46.2% of solvable tasks.</li></ul>
+            
+          </div>
+        
+          <div class="cv-entry">
+            <div class="cv-line">
+              <h3>
+                
+                YiSa Lab, Sichuan University Jin Cheng College <span>· Research Assistant</span>
+              </h3>
+              <span class="dates">May 2024 – May 2025</span>
+            </div>
+            
+            <p>Improved extraction accuracy from 47% to 98% by fine-tuning language models on tourism data. Compared graph and vector retrieval for grounded answers. Advised by Prof. Ke Wang.</p>
+            
+          </div>
+        
+          <div class="cv-entry">
+            <div class="cv-line">
+              <h3>
+                
+                HUMANS Lab, University of Southern California <span>· Research Assistant</span>
+              </h3>
+              <span class="dates">Aug 2023 – Jan 2025</span>
+            </div>
+            
+            <p>Built a stance detection pipeline and found that LLM-generated examples offered little improvement over conventional data augmentation. Advised by Prof. Emilio Ferrara.</p>
+            
+          </div>
+        
+      </section>
+    
+      <section id="industry">
+        <h2>Industry Experience</h2>
+        
+          <div class="cv-entry">
+            <div class="cv-line">
+              <h3>
+                <img src="/assets/art/hunyuan.svg" width="19" height="19" alt="">
+                Tencent Hunyuan <span>· Intern</span>
+              </h3>
+              <span class="dates">Oct 2026 – Present</span>
+            </div>
+            
+            <p>Research aligned with my doctoral work on language agents.</p>
+            
+          </div>
+        
+          <div class="cv-entry">
+            <div class="cv-line">
+              <h3>
+                
+                AgentecFusion Limited <span>· Advisor</span>
+              </h3>
+              <span class="dates">Current</span>
+            </div>
+            
+              <div class="cv-line previous-role">
+                <span>Research Lead &amp; Technical Director (part-time)</span>
+                <span class="dates">Mar 2026 – Sep 2026</span>
+              </div>
+            
+            <p>As research lead, I built a travel planning agent with checks for nonexistent flights, broken routes and infeasible itineraries.</p>
+            
+          </div>
+        
+          <div class="cv-entry">
+            <div class="cv-line">
+              <h3>
+                
+                LY-USA Travel <span>· Data Analyst (part-time)</span>
+              </h3>
+              <span class="dates">Mar 2024 – May 2025</span>
+            </div>
+            
+            <p>Forecast flight prices from seasonality, holidays and historical fares.</p>
+            
+          </div>
+        
+          <div class="cv-entry">
+            <div class="cv-line">
+              <h3>
+                
+                DerbySoft <span>· Machine Learning Intern</span>
+              </h3>
+              <span class="dates">Jun 2023 – Dec 2023</span>
+            </div>
+            
+            <p>Built a personalized hotel recommender and reduced customer support handling time by 50% in an A/B test.</p>
+            
+          </div>
+        
+          <div class="cv-entry">
+            <div class="cv-line">
+              <h3>
+                
+                Tongcheng International Travel Service <span>· Software Engineering Intern</span>
+              </h3>
+              <span class="dates">Jul 2018 – Aug 2018</span>
+            </div>
+            
+            <p>Improved hotel search keyword prediction by 20% using contextual entropy.</p>
+            
+          </div>
+        
+      </section>
+    
+  </div>
 
-<div class="prose">
+  <div class="cv-sheet">
+    <section class="cv-papers">
+      <div class="cv-line">
+        <h2>Selected Publications &amp; Preprints</h2>
+        <a class="text-link" href="/publications/">Full list <svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+</a>
+      </div>
+      
+        
+        
+        <div class="cv-paper">
+          <div class="cv-venue">
+            WSDM 2027<br>DeepSearch Workshop
+            <span>Best Paper Award</span>
+          </div>
+          <div>
+            <h3><a href="https://arxiv.org/abs/2612.30091">When Does Reranking Resolve Conflicts in Conversational Memory?</a></h3>
+            <p><strong>Jinhu Qi</strong>, Wentao Zhang, Bingguang Hao, Irwin King <em>· Joint first author</em></p>
+          </div>
+        </div>
+      
+        
+        
+        <div class="cv-paper">
+          <div class="cv-venue">
+            EMNLP 2026 Findings
+            
+          </div>
+          <div>
+            <h3><a href="https://aclanthology.org/2026.findings-emnlp.1123/">Compile, Don&#39;t Memorize: A Context Compilation Architecture (CCA) for In-Context Learning</a></h3>
+            <p><strong>Jinhu Qi</strong>, Minda Hu, Wentao Zhang, Weiqiang Jin, Yanyu Chen, Junli Wang, Irwin King</p>
+          </div>
+        </div>
+      
+        
+        
+        <div class="cv-paper">
+          <div class="cv-venue">
+            EMNLP 2026 Findings
+            
+          </div>
+          <div>
+            <h3><a href="https://aclanthology.org/2026.findings-emnlp.239/">BID-SPO: Rethinking Multi-Agent Prompt Optimization as Information Contracting via Bidding-based Shapley Values</a></h3>
+            <p>Weiqiang Jin, Yuxin Cheng, Tingting Sun, …, <strong>Jinhu Qi</strong>, …, Guang Yang</p>
+          </div>
+        </div>
+      
+        
+        
+        <div class="cv-paper">
+          <div class="cv-venue">
+            KDD 2026
+            <span>Oral</span>
+          </div>
+          <div>
+            <h3><a href="https://doi.org/10.1145/3770855.3817782">From Evidence to Trajectory: Abductive Reasoning Path Synthesis for Retrieval-Augmented Generation Agents Development</a></h3>
+            <p>Muzhi Li, <strong>Jinhu Qi</strong>, Yihong Wu, Minghao Zhao, et al.</p>
+          </div>
+        </div>
+      
+        
+        
+        <div class="cv-paper">
+          <div class="cv-venue">
+            ICML 2026
+            
+          </div>
+          <div>
+            <h3><a href="https://icml.cc/virtual/2026/poster/63395">Geometric Collapse: When Vision Models Fail to Verify Physical Causality</a></h3>
+            <p>Wentao Zhang, <strong>Jinhu Qi</strong>, Weiqiang Jin, Yifei Zhang, Chan-Tong Lam, Irwin King</p>
+          </div>
+        </div>
+      
+        
+        
+        <div class="cv-paper">
+          <div class="cv-venue">
+            ICLR 2026
+            
+          </div>
+          <div>
+            <h3><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/725ce5f2b1a8e2e0ac66994e7fefe375-Abstract-Conference.html">RECODE-H: A Benchmark for Research Code Development with Interactive Human Feedback</a></h3>
+            <p>Chunyu Miao, Henry Peng Zou, Yangning Li, …, <strong>Jinhu Qi</strong>, …, Irwin King, Philip Yu</p>
+          </div>
+        </div>
+      
+        
+        
+        <div class="cv-paper">
+          <div class="cv-venue">
+            KDD 2026<br>Agent4IR Workshop
+            <span>Oral</span>
+          </div>
+          <div>
+            <h3><a href="https://arxiv.org/abs/2603.14987">Beyond Benchmark Islands: Toward Representative Trustworthiness Evaluation for Agentic AI</a></h3>
+            <p><strong>Jinhu Qi</strong>, Yifan Li, Minghao Zhao, Wentao Zhang, Zijian Zhang, Yaoman Li, Irwin King</p>
+          </div>
+        </div>
+      
+        
+        
+        <div class="cv-paper">
+          <div class="cv-venue">
+            Academia AI &amp; Applications
+            
+          </div>
+          <div>
+            <h3><a href="https://doi.org/10.20935/AcadAI8260">Towards Trustworthy Agentic AI: A Comprehensive Survey of Safety, Robustness, Privacy, and System Security</a></h3>
+            <p><strong>Jinhu Qi</strong>, Muzhi Li, Jiahong Liu, Yuqin Shu, et al.</p>
+          </div>
+        </div>
+      
+        
+        
+        <div class="cv-paper">
+          <div class="cv-venue">
+            arXiv 2026<br>Preprint
+            
+          </div>
+          <div>
+            <h3><a href="https://arxiv.org/abs/2610.35083">Ask Before You Answer: A Question-Driven Evidence Reasoning Architecture (QERA) for In-Context Learning</a></h3>
+            <p><strong>Jinhu Qi</strong>, Minda Hu, Wentao Zhang, Zixing Song, Irwin King</p>
+          </div>
+        </div>
+      
+        
+        
+        <div class="cv-paper">
+          <div class="cv-venue">
+            arXiv 2026<br>Preprint
+            
+          </div>
+          <div>
+            <h3><a href="https://arxiv.org/abs/2607.26977">TREK: A Travel Reasoning and Evaluation Kit for LLM Agents in Complex Trip Planning</a></h3>
+            <p><strong>Jinhu Qi</strong>, Wentao Zhang, Siu Man Ng, Feiyang Xu, Yanyu Chen, Yaoman Li, Irwin King</p>
+          </div>
+        </div>
+      
+    </section>
 
-  <h2 id="research-focus">Research focus</h2>
+    <section class="cv-honors">
+      <h2>Honors &amp; Funding</h2>
+      
+        <div class="cv-line"><span>Selected for the Best Paper Award, DeepSearch Workshop at WSDM 2027</span><span class="dates">Dec 2026</span></div>
+      
+        <div class="cv-line"><span>Contributor to a funded Hong Kong RGC General Research Fund proposal</span><span class="dates">2026</span></div>
+      
+        <div class="cv-line"><span>AWS Research Award, Amazon Web Services</span><span class="dates">2025</span></div>
+      
+        <div class="cv-line"><span>CUHK Postgraduate Studentship</span><span class="dates">2025 – 2029</span></div>
+      
+        <div class="cv-line"><span>Phi Beta Kappa, University of Oregon</span><span class="dates">2022</span></div>
+      
+    </section>
 
-  <p>I build the infrastructure that makes long-context, long-horizon LLM agents reliable, organized around one pipeline: <strong>context → structured IR → state → plan → executable verifier → repair</strong>. The through-line is turning messy real-world scenarios into tasks that are <strong>evaluable, verifiable, and trainable</strong>. See the <a href="/research/">research statement</a>.</p>
-
-</div>
-
-<h2 id="education">Education</h2>
-
-<div class="cv-row">
-  <div><strong>The Chinese University of Hong Kong</strong> — Ph.D., Computer Science and Engineering</div>
-  <div class="when">Aug 2025 – Jun 2029 (exp.)</div>
-</div>
-<p class="cv-sub">Advisor: Prof. Irwin King</p>
-
-<div class="cv-row">
-  <div><strong>University of Southern California</strong> — M.S., Analytics</div>
-  <div class="when">Jan 2022 – Dec 2023</div>
-</div>
-<p class="cv-sub">GPA 3.7 / 4.0</p>
-
-<div class="cv-row">
-  <div><strong>University of Oregon</strong> — B.S., Computer and Information Science, Minor in Korean</div>
-  <div class="when">Sep 2017 – Jun 2021</div>
-</div>
-<p class="cv-sub">GPA 3.7 / 4.0 · Phi Beta Kappa</p>
-
-<h2 id="experience">Experience</h2>
-
-<div class="cv-row">
-  <div><strong>AgentecFusion Limited</strong> — Research Lead &amp; Technical Director</div>
-  <div class="when">Mar 2026 – Present</div>
-</div>
-<p class="cv-sub">Hong Kong SAR · production LLM planning agents and multi-model AIGC pipelines</p>
-
-<ul>
-  <li>Direct the agent-systems stack end to end — architecture, delivery milestones, and client-facing technical decisions.</li>
-  <li>Hardened a production trip-planning agent against hallucinated itineraries: a three-layer defence against fabricated flights, plus chain-integrity validation asserting that outbound legs reach the destination and return legs the origin.</li>
-  <li>Made plan parsing schema-tolerant and enforced structured error contracts, so the agent surfaces typed failures instead of fabricating results.</li>
-  <li>Built end-to-end observability: traces across 23 instrumented stages with per-request <code>call_id</code> correlation, and fixed silent log loss that had made production failures unreproducible.</li>
-</ul>
-
-<div class="cv-row">
-  <div><strong>MISC Lab, CUHK</strong> — Ph.D. Researcher</div>
-  <div class="when">Aug 2025 – Present</div>
-</div>
-<p class="cv-sub">Advisor: Prof. Irwin King</p>
-
-<ul>
-  <li>Own the full loop on my projects: task and data construction, tool sandbox, deterministic evaluators, multi-vendor agent runs, and failure analysis.</li>
-  <li>First-authored CCA (Findings of EMNLP 2026), TREK, QERA, and HAAF; co-authored BID-SPO (Findings of EMNLP 2026), EviPath (KDD 2026 Oral), and Geometric Collapse (ICML 2026).</li>
-</ul>
-
-<div class="cv-row">
-  <div><strong>YiSa Lab, Sichuan University Jin Cheng College</strong> — Research Assistant</div>
-  <div class="when">May 2024 – May 2025</div>
-</div>
-<p class="cv-sub">Advisor: Prof. Ke Wang</p>
-
-<ul>
-  <li>Raised structured information-extraction accuracy from <strong>0.47 to 0.98</strong> by post-training open-weight LLMs (7B–32B) with SFT followed by ORPO, using LLaMA-Factory on an 8-GPU cluster.</li>
-  <li>Built and compared vector- and graph-based retrieval pipelines to suppress hallucination, measuring grounding rather than fluency.</li>
-</ul>
-
-<div class="cv-row">
-  <div><strong>HUMANS Lab, University of Southern California</strong> — Research Assistant</div>
-  <div class="when">Aug 2023 – Jan 2025</div>
-</div>
-<p class="cv-sub">Advisor: Prof. Emilio Ferrara</p>
-
-<ul>
-  <li>Showed that LLM-generated data augmentation largely fails to improve stance detection on COVID-19 misinformation — a negative result published at TheWebConf 2025.</li>
-  <li>Designed the classification framework, fine-tuned open-weight LLMs to <strong>75%</strong> accuracy, and built the full collection and analysis pipeline.</li>
-</ul>
-
-<div class="cv-row">
-  <div><strong>DerbySoft Ltd.</strong> — Data Scientist, Machine Learning Intern</div>
-  <div class="when">Jun 2023 – Dec 2023</div>
-</div>
-<p class="cv-sub">Built a personalized recommendation system over an LLM tool-calling interface backed by a vector database (80% offline accuracy); cut customer-service query handling time 50%, validated by A/B test.</p>
-
-<div class="cv-row">
-  <div><strong>LY-USA Travel Inc.</strong> — Data Analyst (part-time)</div>
-  <div class="when">Mar 2024 – May 2025</div>
-</div>
-<div class="cv-row">
-  <div><strong>Tongcheng International Travel Service Co. Ltd.</strong> — Software Engineer Intern</div>
-  <div class="when">Jul 2018 – Aug 2018</div>
-</div>
-
-<h2 id="recent-papers">Recent papers</h2>
-
-<div class="prose">
-  <p>See <a href="/publications/">all publications and preprints</a> for papers, code and BibTeX.</p>
-</div>
-
-<ul class="entries">
-
-  <li>
-    <p class="entry-title"><a href="/publication/2026-12-18-memory">When Does Reranking Resolve Conflicts in Conversational Memory?</a></p>
-    <p class="entry-meta">
-      arXiv 2026 · Preprint
-    </p>
-  </li>
-
-  <li>
-    <p class="entry-title"><a href="/publication/2026-10-26-qera">Ask Before You Answer: A Question-Driven Evidence Reasoning Architecture (QERA) for In-Context Learning</a></p>
-    <p class="entry-meta">
-      arXiv 2026 · Preprint
-    </p>
-  </li>
-
-  <li>
-    <p class="entry-title"><a href="/publication/2026-10-03-spec2game">Spec2Game: Can LLMs Generate Complete Playable Games from Detailed Specifications?</a></p>
-    <p class="entry-meta">
-      arXiv 2026 · Preprint
-    </p>
-  </li>
-
-  <li>
-    <p class="entry-title"><a href="/publication/2026-10-01-bid-spo">BID-SPO: Rethinking Multi-Agent Prompt Optimization as Information Contracting via Bidding-based Shapley Values</a></p>
-    <p class="entry-meta">
-      EMNLP 2026 Findings
-    </p>
-  </li>
-
-  <li>
-    <p class="entry-title"><a href="/publication/2026-07-01-cca">Compile, Don't Memorize: A Context Compilation Architecture (CCA) for In-Context Learning</a></p>
-    <p class="entry-meta">
-      EMNLP 2026 Findings
-    </p>
-  </li>
-
-  <li>
-    <p class="entry-title"><a href="/publication/2026-08-10-trek">TREK: A Travel Reasoning and Evaluation Kit for LLM Agents in Complex Trip Planning</a></p>
-    <p class="entry-meta">
-      arXiv 2026 · Preprint
-    </p>
-  </li>
-
-</ul>
-
-<h2 id="technical-skills">Technical skills</h2>
-
-<div class="prose">
-
-  <p><strong>Post-training</strong> — LLaMA-Factory (SFT up to 32B on 8-GPU nodes), ORPO, DPO, LoRA / QLoRA, trajectory-data synthesis; PyTorch, Hugging Face Transformers / PEFT</p>
-
-  <p><strong>Serving &amp; evaluation</strong> — vLLM; AWS Bedrock multi-vendor evaluation (15 agents / 10 vendors under one harness); deterministic rule-based evaluators, LLM-as-judge protocols, paired-bootstrap and McNemar significance testing</p>
-
-  <p><strong>Agent harness</strong> — RESTful tool sandboxes, function calling, structured error contracts, schema-tolerant plan parsing, executable verifiers, trace and <code class="language-plaintext highlighter-rouge">call_id</code> observability (structlog), multi-model routing; Agno, LangChain</p>
-
-  <p><strong>Retrieval</strong> — vector and graph retrieval (FAISS, ChromaDB, GraphRAG), semantic search endpoints</p>
-
-  <p><strong>Languages &amp; infrastructure</strong> — Python, C++, SQL, R, Bash; Docker, Git, CUDA, Linux; university HPC (8×GPU), multi-GPU RTX 4090 instances, AWS</p>
-
-</div>
-
-<h2 id="service">Service</h2>
-
-<div class="prose">
-  <p>Reviewer for <strong>ICML, ICLR, ACL, EMNLP, KDD, AAAI</strong>. Teaching assistant at CUHK and USC — see <a href="/teaching/">teaching</a> and <a href="/talks/">talks</a>.</p>
-</div>
-
-<h2 id="honors-awards--funding">Honors, awards &amp; funding</h2>
-
-<div class="cv-row"><div><strong>AWS Research Award</strong>, Amazon Web Services</div><div class="when">2025</div></div>
-<div class="cv-row"><div><strong>CUHK Postgraduate Studentship</strong></div><div class="when">2025 – 2029</div></div>
-<div class="cv-row"><div>Contributed to a successful <strong>Hong Kong RGC General Research Fund</strong> proposal</div><div class="when">2026</div></div>
-<div class="cv-row"><div><strong>Phi Beta Kappa Society</strong> Inductee, University of Oregon</div><div class="when">2022</div></div>
-<div class="cv-row"><div><strong>Dean's List</strong>, University of Oregon</div><div class="when">×3</div></div>
-</div>
-</div>
+    <section class="cv-compact">
+      <h2>Teaching &amp; Academic Service</h2>
+      <p><strong>Reviewer</strong> · ICML, ICLR, ACL, EMNLP, KDD and AAAI.</p>
+      <p><strong>Teaching assistant</strong> · CUHK: CSCI 2720 and CSCI 3310 (2025–26). USC: DSCI/ISE 559 and ISE 535 (2022–23).</p>
+      <p><strong>Talks</strong> · Agent4IR Workshop at KDD 2026 (oral) and CUHK CSE Annual Ph.D. Research Presentation.</p>
+    </section>
+    <section class="cv-compact">
+      <h2>Technical Skills</h2>
+      <p><strong>Modeling &amp; evaluation</strong> · PyTorch, Transformers, PEFT, SFT, ORPO, DPO, vLLM, retrieval and agent evaluation.</p>
+      <p><strong>Engineering</strong> · Python, C++, SQL, R, Bash, Docker, Git, Linux, CUDA, AWS and multi-GPU training.</p>
+    </section>
+    <p class="cv-updated">Updated December 2026</p>
+  </div>
+</article>
 
 </main>
 <footer class="site-footer">
