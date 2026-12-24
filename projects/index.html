@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" id="top">
+<html lang="en" id="top" data-index="/site-index.json">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,10 +7,20 @@
   <script>
     const root = document.documentElement;
     root.classList.add('js');
-    let theme;
-    try { theme = localStorage.getItem('jq-theme'); } catch {}
+    let theme, language;
+    try {
+      theme = localStorage.getItem('jq-theme');
+      language = localStorage.getItem('jq-lang');
+    } catch {}
+    const requested = new URLSearchParams(location.search).get('lang');
+    if (requested === 'zh' || requested === 'en') language = requested;
+    root.lang = language === 'zh' ? 'zh-CN' : 'en';
     root.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   </script>
+  
+  
+  
+  
   
   
   
@@ -25,7 +35,7 @@
     </script>
     
   
-  <title>Projects · Jinhu Qi</title>
+  <title data-zh="研究项目 · 齐金虎">Projects · Jinhu Qi</title>
   <meta name="description" content="Systems, datasets and benchmarks for studying how language agents use context and make decisions.">
   <meta name="author" content="Jinhu Qi">
   <link rel="canonical" href="https://jinhuqi.github.io/projects/">
@@ -41,46 +51,61 @@
   <link rel="icon" type="image/svg+xml" href="/assets/art/jq.svg">
   <link rel="preload" as="font" href="/assets/fonts/inter.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="/assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css">
+  
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798097602">
   
   
-  <script defer src="/assets/js/site.js"></script>
+  
+  
+  <script defer src="/assets/js/site.js?v=1798097602"></script>
+  
+  
+  
+  
+  
   <link type="application/atom+xml" rel="alternate" href="https://tonyqjh.github.io/feed.xml" title="Jinhu Qi" />
 </head>
 <body>
-<a href="#main" class="skip">Skip to content</a>
+<a href="#main" class="skip" data-zh="跳至正文">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/">
       <img src="/assets/art/jq.svg" width="42" height="32" alt="">
       Jinhu Qi
     </a>
-    <nav class="site-nav" id="navigation" aria-label="Main">
+    <nav class="site-nav" id="navigation" aria-label="Main" data-label-zh="主导航">
       
-        <a href="/">About</a>
+        <a href="/" data-zh="主页">About</a>
       
-        <a href="/research/">Research</a>
+        <a href="/research/" data-zh="研究">Research</a>
       
-        <a href="/publications/">Publications</a>
+        <a href="/publications/" data-zh="论文">Publications</a>
       
-        <a href="/projects/" aria-current="page">Projects</a>
+        <a href="/projects/" data-zh="项目" aria-current="page">Projects</a>
       
-        <a href="/talks/">Talks</a>
+        <a href="/talks/" data-zh="报告">Talks</a>
       
-        <a href="/teaching/">Teaching</a>
+        <a href="/teaching/" data-zh="教学">Teaching</a>
+      
+        <a href="/card/" data-zh="名片">Card</a>
       
     </nav>
     <div class="tools">
       <a class="cv-link" href="/cv/">
         <svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
- CV
+ <span data-zh="简历">CV</span>
       </a>
-      <button type="button" id="theme" class="icon-button" aria-label="Dark mode" aria-pressed="false">
+      <button type="button" id="open-search" class="icon-button" aria-keyshortcuts="Meta+K Control+K" aria-haspopup="dialog" aria-label="Search site" data-label-zh="搜索全站">
+        <svg class="icon icon-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+<kbd>⌘ K</kbd>
+      </button>
+      <button type="button" id="language" class="icon-button" aria-label="切换到中文" data-label-zh="Switch to English" data-zh="EN">中文</button>
+      <button type="button" id="theme" class="icon-button" aria-label="Dark mode" data-label-zh="深色模式" aria-pressed="false">
         <svg class="icon icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 14.2A9.1 9.1 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11.1 11.1Z"/></svg>
 <svg class="icon icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></svg>
 
       </button>
-      <button type="button" id="menu" class="icon-button" aria-label="Navigation menu" aria-controls="navigation" aria-expanded="false">
+      <button type="button" id="menu" class="icon-button" aria-label="Navigation menu" data-label-zh="导航菜单" aria-controls="navigation" aria-expanded="false">
         <svg class="icon icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h18M3 17h18"/></svg>
 <svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
 
@@ -89,11 +114,13 @@
   </div>
 </header>
 <main id="main" class="wrap" tabindex="-1">
-  <div class="wide">
+  
+
+<div class="wide">
   <header class="page-head">
     
-    <h1>Projects</h1>
-    <p class="lede">Systems, datasets and benchmarks for studying how language agents use context and make decisions.</p>
+    <h1 data-zh="研究项目">Projects</h1>
+    <p class="lede" data-zh="我参与构建的系统、数据集和评测基准，用来研究语言智能体如何利用上下文并作出决策。">Systems, datasets and benchmarks for studying how language agents use context and make decisions.</p>
     
   </header>
   <div>
@@ -101,75 +128,114 @@
 
 <div class="projects">
 
+  
+  
   <article class="project">
     <img src="/assets/art/cca.svg" alt="" width="176" height="126">
-    <div class="eyebrow">Oct 2026 · Long context</div>
-    <h2><a href="/portfolio/portfolio-cca/">CCA: Compiling Context Instead of Memorizing It <svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+    <div class="eyebrow" data-zh="2026 年 10 月 · 长上下文">Oct 2026 · Long context</div>
+    <h2><a href="/portfolio/portfolio-cca/"><span data-zh="CCA：把上下文编译成规则，而非逐字记忆">CCA: Compiling Context Instead of Memorizing It</span> <svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
 </a></h2>
-    <p>CCA extracts rules and schemas from long documents, then generates Python checks to catch mistakes before an answer reaches the user.</p>
+    <p data-zh="从长文档中提取规则和数据结构，生成 Python 校验器，在交付答案前找出错误。">CCA extracts rules and schemas from long documents, then generates Python checks to catch mistakes before an answer reaches the user.</p>
   </article>
 
+  
+  
   <article class="project">
     <img src="/assets/art/trek.svg" alt="" width="176" height="126">
-    <div class="eyebrow">Aug 2026 · Planning</div>
-    <h2><a href="/portfolio/portfolio-trek/">TREK: A Deterministic Harness for Multi-Constraint Trip Planning <svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+    <div class="eyebrow" data-zh="2026 年 08 月 · 规划">Aug 2026 · Planning</div>
+    <h2><a href="/portfolio/portfolio-trek/"><span data-zh="TREK：多约束旅行规划的确定性评测">TREK: A Deterministic Harness for Multi-Constraint Trip Planning</span> <svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
 </a></h2>
-    <p>Can an agent plan a trip that someone could actually take? TREK checks 800 itineraries against a simulated booking system without relying on an LLM judge.</p>
+    <p data-zh="如何判断一份旅行计划真的能执行？TREK 用模拟预订系统和确定性规则检验 800 个任务。">Can an agent plan a trip that someone could actually take? TREK checks 800 itineraries against a simulated booking system without relying on an LLM judge.</p>
   </article>
 
+  
+  
   <article class="project">
     <img src="/assets/art/haaf.svg" alt="" width="176" height="126">
-    <div class="eyebrow">Jun 2026 · Evaluation</div>
-    <h2><a href="/portfolio/portfolio-haaf/">HAAF: Beyond Benchmark Islands <svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+    <div class="eyebrow" data-zh="2026 年 06 月 · 评测">Jun 2026 · Evaluation</div>
+    <h2><a href="/portfolio/portfolio-haaf/"><span data-zh="HAAF：超越孤立基准的智能体可信度评估">HAAF: Beyond Benchmark Islands</span> <svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
 </a></h2>
-    <p>HAAF evaluates how 13 agent systems behave across a range of scenarios, tracking reliability, robustness, safety, social norms and operational integrity.</p>
+    <p data-zh="在多种场景下评估 13 个系统的可靠性、鲁棒性、安全性、社会规范与操作完整性。">HAAF evaluates how 13 agent systems behave across a range of scenarios, tracking reliability, robustness, safety, social norms and operational integrity.</p>
   </article>
 
+  
+  
   <article class="project">
     <img src="/assets/art/evipath.svg" alt="" width="176" height="126">
-    <div class="eyebrow">May 2026 · Agentic post-training</div>
-    <h2><a href="/portfolio/portfolio-evipath/">EviPath: Synthesizing Agent Trajectories Backwards from Evidence <svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+    <div class="eyebrow" data-zh="2026 年 05 月 · 智能体后训练">May 2026 · Agentic post-training</div>
+    <h2><a href="/portfolio/portfolio-evipath/"><span data-zh="EviPath：从证据反推智能体行动轨迹">EviPath: Synthesizing Agent Trajectories Backwards from Evidence</span> <svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
 </a></h2>
-    <p>Working backwards from evidence, we reconstructed 265,000 sequences of retrieval and reasoning steps to train smaller models.</p>
+    <p data-zh="从证据出发，反向构建 26.5 万条包含检索和推理步骤的轨迹，帮助小模型学习。">Working backwards from evidence, we reconstructed 265,000 sequences of retrieval and reasoning steps to train smaller models.</p>
   </article>
 
 </div>
 
 
-<h2>Earlier work</h2>
+<h2 data-zh="早期研究">Earlier work</h2>
 <ul class="entries">
 
+  
+  
   <li>
-    <p class="entry-title"><a href="/portfolio/portfolio-3/">Graph-RAG: Integrating Knowledge Graphs for Improved Interpretability</a></p>
-    <p class="entry-meta">Oct 2024 · Knowledge graphs coupled to an LLM to turn black-box reasoning into an inspectable chain, with logical-chain and multi-node retrieval engines.</p>
+    <p class="entry-title"><a data-zh="图检索增强生成：用知识图谱解释推荐依据" href="/portfolio/portfolio-3/">Graph-RAG: Integrating Knowledge Graphs for Improved Interpretability</a></p>
+    <p class="entry-meta" data-zh="2024 年 10 月 · 将知识图谱与语言模型结合，让读者能够检查推荐所依据的关系链。">Oct 2024 · Knowledge graphs coupled to an LLM to turn black-box reasoning into an inspectable chain, with logical-chain and multi-node retrieval engines.</p>
   </li>
 
+  
+  
   <li>
-    <p class="entry-title"><a href="/portfolio/portfolio-2/">Vector-RAG: Optimizing Hallucination Issues in LLMs through Retrieval Augmented Generation</a></p>
-    <p class="entry-meta">Aug 2024 · Retrieval-augmented generation over a FAISS vector store of tourism data, lifting generation quality from 0.7429 to 0.9225.</p>
+    <p class="entry-title"><a data-zh="向量检索增强生成：减少旅游问答中的幻觉" href="/portfolio/portfolio-2/">Vector-RAG: Optimizing Hallucination Issues in LLMs through Retrieval Augmented Generation</a></p>
+    <p class="entry-meta" data-zh="2024 年 08 月 · 将旅游资料存入 FAISS 向量库，结合检索结果作答，质量评分从 0.7429 提高到 0.9225。">Aug 2024 · Retrieval-augmented generation over a FAISS vector store of tourism data, lifting generation quality from 0.7429 to 0.9225.</p>
   </li>
 
+  
+  
   <li>
-    <p class="entry-title"><a href="/portfolio/portfolio-1/">Fine-tuning LLMs for Enhanced Tourism Recommendations in Tibet</a></p>
-    <p class="entry-meta">Jun 2024 · Post-training open-weight LLMs on domain data with SFT then ORPO, raising structured extraction accuracy from 0.47 to 0.98.</p>
+    <p class="entry-title"><a data-zh="微调大语言模型以改善西藏旅游推荐" href="/portfolio/portfolio-1/">Fine-tuning LLMs for Enhanced Tourism Recommendations in Tibet</a></p>
+    <p class="entry-meta" data-zh="2024 年 06 月 · 对开放权重模型先做监督微调，再做偏好优化，将信息抽取准确率从 47% 提高到 98%。">Jun 2024 · Post-training open-weight LLMs on domain data with SFT then ORPO, raising structured extraction accuracy from 0.47 to 0.98.</p>
   </li>
 
 </ul>
 
 </div>
+  
 </div>
 
 </main>
+<dialog id="site-search" aria-label="Search site" data-label-zh="搜索全站">
+  <div class="command-query">
+    <svg class="icon icon-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+
+    <input id="command-input" type="search" autocomplete="off" spellcheck="false" autofocus
+      role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="command-results"
+      aria-label="Search site" data-label-zh="搜索全站"
+      placeholder="Search papers, projects, people…" data-placeholder-zh="搜索论文、项目、合作者…">
+    <form method="dialog">
+      <button class="icon-button" aria-label="Close search" data-label-zh="关闭搜索"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+</button>
+    </form>
+  </div>
+  <p class="command-status" role="status"></p>
+  <div id="command-results" role="listbox" aria-label="Results" data-label-zh="搜索结果"></div>
+  <div class="command-help">
+    <span><kbd>↑</kbd> <kbd>↓</kbd> <span data-zh="选择">Navigate</span></span>
+    <span><kbd>↵</kbd> <span data-zh="打开">Open</span></span>
+    <span><kbd>Esc</kbd> <span data-zh="关闭">Close</span></span>
+  </div>
+</dialog>
+
+
 <footer class="site-footer">
   <div class="wrap">
     <span>© 2026 Jinhu Qi</span>
     <div class="footer-links">
       <a href="mailto:jhqi25@cse.cuhk.edu.hk">jhqi25@cse.cuhk.edu.hk</a>
-      <a href="https://scholar.google.com/citations?user=chfNrdYAAAAJ&amp;hl=en">Scholar</a>
+      <a href="/card/" data-zh="学术名片">Contact card</a>
+      <a href="https://scholar.google.com/citations?user=chfNrdYAAAAJ&amp;hl=en" data-zh="谷歌学术">Scholar</a>
       <a href="https://github.com/TonyQJH">GitHub</a>
       <a href="https://www.linkedin.com/in/jinhu-qi/">LinkedIn</a>
     </div>
-    <a href="#top" class="icon-button" aria-label="Back to top"><svg class="icon icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>
+    <a href="#top" class="icon-button" aria-label="Back to top" data-label-zh="返回顶部"><svg class="icon icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>
 </a>
   </div>
 </footer>

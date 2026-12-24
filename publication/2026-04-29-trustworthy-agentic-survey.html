@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" id="top">
+<html lang="en" id="top" data-index="/site-index.json">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,10 +7,20 @@
   <script>
     const root = document.documentElement;
     root.classList.add('js');
-    let theme;
-    try { theme = localStorage.getItem('jq-theme'); } catch {}
+    let theme, language;
+    try {
+      theme = localStorage.getItem('jq-theme');
+      language = localStorage.getItem('jq-lang');
+    } catch {}
+    const requested = new URLSearchParams(location.search).get('lang');
+    if (requested === 'zh' || requested === 'en') language = requested;
+    root.lang = language === 'zh' ? 'zh-CN' : 'en';
     root.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   </script>
+  
+  
+  
+  
   
   
   
@@ -25,7 +35,7 @@
     </script>
     
   
-  <title>Towards Trustworthy Agentic AI: A Comprehensive Survey of Safety, Robustness, Privacy, and System Security · Jinhu Qi</title>
+  <title data-zh="可信智能体综述：安全性、鲁棒性、隐私与系统安全 · 齐金虎">Towards Trustworthy Agentic AI: A Comprehensive Survey of Safety, Robustness, Privacy, and System Security · Jinhu Qi</title>
   <meta name="description" content="A workflow-lens survey mapping where agentic failures arise across Perceive → Plan → Act → Reflect → Learn, and which mitigations intervene where.">
   <meta name="author" content="Jinhu Qi">
   <link rel="canonical" href="https://jinhuqi.github.io/publication/2026-04-29-trustworthy-agentic-survey">
@@ -62,46 +72,61 @@
   <link rel="icon" type="image/svg+xml" href="/assets/art/jq.svg">
   <link rel="preload" as="font" href="/assets/fonts/inter.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="/assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css">
+  
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798097602">
   
   
-  <script defer src="/assets/js/site.js"></script>
+  
+  
+  <script defer src="/assets/js/site.js?v=1798097602"></script>
+  
+  
+  
+  
+  
   <link type="application/atom+xml" rel="alternate" href="https://tonyqjh.github.io/feed.xml" title="Jinhu Qi" />
 </head>
 <body>
-<a href="#main" class="skip">Skip to content</a>
+<a href="#main" class="skip" data-zh="跳至正文">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/">
       <img src="/assets/art/jq.svg" width="42" height="32" alt="">
       Jinhu Qi
     </a>
-    <nav class="site-nav" id="navigation" aria-label="Main">
+    <nav class="site-nav" id="navigation" aria-label="Main" data-label-zh="主导航">
       
-        <a href="/">About</a>
+        <a href="/" data-zh="主页">About</a>
       
-        <a href="/research/">Research</a>
+        <a href="/research/" data-zh="研究">Research</a>
       
-        <a href="/publications/" aria-current="location">Publications</a>
+        <a href="/publications/" data-zh="论文" aria-current="location">Publications</a>
       
-        <a href="/projects/">Projects</a>
+        <a href="/projects/" data-zh="项目">Projects</a>
       
-        <a href="/talks/">Talks</a>
+        <a href="/talks/" data-zh="报告">Talks</a>
       
-        <a href="/teaching/">Teaching</a>
+        <a href="/teaching/" data-zh="教学">Teaching</a>
+      
+        <a href="/card/" data-zh="名片">Card</a>
       
     </nav>
     <div class="tools">
       <a class="cv-link" href="/cv/">
         <svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
- CV
+ <span data-zh="简历">CV</span>
       </a>
-      <button type="button" id="theme" class="icon-button" aria-label="Dark mode" aria-pressed="false">
+      <button type="button" id="open-search" class="icon-button" aria-keyshortcuts="Meta+K Control+K" aria-haspopup="dialog" aria-label="Search site" data-label-zh="搜索全站">
+        <svg class="icon icon-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+<kbd>⌘ K</kbd>
+      </button>
+      <button type="button" id="language" class="icon-button" aria-label="切换到中文" data-label-zh="Switch to English" data-zh="EN">中文</button>
+      <button type="button" id="theme" class="icon-button" aria-label="Dark mode" data-label-zh="深色模式" aria-pressed="false">
         <svg class="icon icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 14.2A9.1 9.1 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11.1 11.1Z"/></svg>
 <svg class="icon icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></svg>
 
       </button>
-      <button type="button" id="menu" class="icon-button" aria-label="Navigation menu" aria-controls="navigation" aria-expanded="false">
+      <button type="button" id="menu" class="icon-button" aria-label="Navigation menu" data-label-zh="导航菜单" aria-controls="navigation" aria-expanded="false">
         <svg class="icon icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h18M3 17h18"/></svg>
 <svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
 
@@ -111,27 +136,34 @@
 </header>
 <main id="main" class="wrap" tabindex="-1">
   
+
+
+
 <article class="reading">
   <header class="page-head item-head">
     <a class="back text-link" href="/publications/"><svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
- Publications</a>
-    <h1>Towards Trustworthy Agentic AI: A Comprehensive Survey of Safety, Robustness, Privacy, and System Security</h1>
+ <span data-zh="论文">Publications</span></a>
+    <h1 data-zh="可信智能体综述：安全性、鲁棒性、隐私与系统安全">Towards Trustworthy Agentic AI: A Comprehensive Survey of Safety, Robustness, Privacy, and System Security</h1>
+    <p class="zh-only original-title" lang="en">Towards Trustworthy Agentic AI: A Comprehensive Survey of Safety, Robustness, Privacy, and System Security</p>
     <p class="lede">
       
-      Academia AI and Applications, 2(2) · 
-      Apr 2026
+      <span data-zh="">Academia AI and Applications, 2(2)</span> · 
+      
+      <span data-zh="2026 年 04 月">Apr 2026</span>
       
     </p>
     
     
       <p class="authors"><strong>Jinhu Qi</strong>, Muzhi Li, Jiahong Liu, Yuqin Shu, Dianzhi Yu, Shicheng Ma, Wenqian Cui, Yiyang Zhao, Yiyi Chen, Ruoxi Jiang, Irwin King, Zenglin Xu</p>
       
+      <p class="finding" data-zh="按感知、规划、行动、反思和学习阶段梳理失效模式，有助于判断防护措施应该在哪一步介入。">Mapping failures to perception, planning, action, reflection and learning shows where safeguards can intervene.</p>
       
 
 
 <div class="paper-links">
+  
   <a href="https://doi.org/10.20935/AcadAI8260"><svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
- Paper</a>
+ <span data-zh="论文">Paper</span></a>
   
     
   
@@ -142,7 +174,7 @@
 <dialog id="cite-publication-2026-04-29-trustworthy-agentic-survey" aria-label="BibTeX citation for Towards Trustworthy Agentic AI: A Comprehensive Survey of Safety, Robustness, Privacy, and System Security">
   <form method="dialog">
     <strong>BibTeX</strong>
-    <button class="icon-button" aria-label="Close citation"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    <button class="icon-button" aria-label="Close citation" data-label-zh="关闭引用"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
 </button>
   </form>
   <pre tabindex="0">@article{qi2026trustworthyagenticsurvey,
@@ -155,13 +187,13 @@
 }</pre>
   <div class="copy-row">
     <span role="status"></span>
-    <button class="primary" type="button" data-copy>Copy BibTeX</button>
+    <button class="primary" type="button" data-copy data-zh="复制 BibTeX">Copy BibTeX</button>
   </div>
 </dialog>
 
     
   </header>
-  <div class="prose">
+  <div class="prose" id="article-body">
     <p>Agentic AI systems — LLMs augmented with planning, tool use, memory, and long-horizon interaction — execute complex tasks autonomously, and their multi-step trajectories introduce failure modes that single-turn safety evaluation does not capture. A minor early error can cascade into high-impact actions, and tool interaction expands the attack surface to prompt injection, tool misuse, and data exfiltration.</p>
 
 <p>This survey focuses on two dimensions critical for high-risk deployment: <strong>Safety and Robustness</strong>, and <strong>Privacy and System Security</strong>. For each, we adopt an agent-workflow lens — <em>Perceive → Plan → Act → Reflect → Learn</em> — to pinpoint where risks arise and where mitigations intervene, then consolidate evaluation into a unified metrics-and-benchmarks hub that emphasises both outcome and <strong>process</strong> signals (constraint violations, trace completeness, adversarial success rates) and offers scenario-to-metric guidance for release gating.</p>
@@ -171,19 +203,53 @@
 <p><em>My contribution:</em> project coordination, structuring and integrating contributions across sections, literature search, all figures, and final integration.</p>
 
   </div>
+  
+  
+    <template id="article-zh">
+      
+      <p>这篇综述从智能体执行任务的完整流程出发，归纳安全性、鲁棒性、隐私和系统安全方面的研究。</p>
+
+<p>我们把风险、评测指标、公开基准和对应的防护方法联系起来，帮助读者判断某个评测究竟覆盖了哪些环节，以及哪些问题仍未被测量。</p>
+
+    </template>
+  
 </article>
 
 </main>
+<dialog id="site-search" aria-label="Search site" data-label-zh="搜索全站">
+  <div class="command-query">
+    <svg class="icon icon-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+
+    <input id="command-input" type="search" autocomplete="off" spellcheck="false" autofocus
+      role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="command-results"
+      aria-label="Search site" data-label-zh="搜索全站"
+      placeholder="Search papers, projects, people…" data-placeholder-zh="搜索论文、项目、合作者…">
+    <form method="dialog">
+      <button class="icon-button" aria-label="Close search" data-label-zh="关闭搜索"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+</button>
+    </form>
+  </div>
+  <p class="command-status" role="status"></p>
+  <div id="command-results" role="listbox" aria-label="Results" data-label-zh="搜索结果"></div>
+  <div class="command-help">
+    <span><kbd>↑</kbd> <kbd>↓</kbd> <span data-zh="选择">Navigate</span></span>
+    <span><kbd>↵</kbd> <span data-zh="打开">Open</span></span>
+    <span><kbd>Esc</kbd> <span data-zh="关闭">Close</span></span>
+  </div>
+</dialog>
+
+
 <footer class="site-footer">
   <div class="wrap">
     <span>© 2026 Jinhu Qi</span>
     <div class="footer-links">
       <a href="mailto:jhqi25@cse.cuhk.edu.hk">jhqi25@cse.cuhk.edu.hk</a>
-      <a href="https://scholar.google.com/citations?user=chfNrdYAAAAJ&amp;hl=en">Scholar</a>
+      <a href="/card/" data-zh="学术名片">Contact card</a>
+      <a href="https://scholar.google.com/citations?user=chfNrdYAAAAJ&amp;hl=en" data-zh="谷歌学术">Scholar</a>
       <a href="https://github.com/TonyQJH">GitHub</a>
       <a href="https://www.linkedin.com/in/jinhu-qi/">LinkedIn</a>
     </div>
-    <a href="#top" class="icon-button" aria-label="Back to top"><svg class="icon icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>
+    <a href="#top" class="icon-button" aria-label="Back to top" data-label-zh="返回顶部"><svg class="icon icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>
 </a>
   </div>
 </footer>

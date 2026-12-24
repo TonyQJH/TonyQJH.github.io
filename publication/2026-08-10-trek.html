@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" id="top">
+<html lang="en" id="top" data-index="/site-index.json">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,10 +7,20 @@
   <script>
     const root = document.documentElement;
     root.classList.add('js');
-    let theme;
-    try { theme = localStorage.getItem('jq-theme'); } catch {}
+    let theme, language;
+    try {
+      theme = localStorage.getItem('jq-theme');
+      language = localStorage.getItem('jq-lang');
+    } catch {}
+    const requested = new URLSearchParams(location.search).get('lang');
+    if (requested === 'zh' || requested === 'en') language = requested;
+    root.lang = language === 'zh' ? 'zh-CN' : 'en';
     root.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   </script>
+  
+  
+  
+  
   
   
   
@@ -25,7 +35,7 @@
     </script>
     
   
-  <title>TREK: A Travel Reasoning and Evaluation Kit for LLM Agents in Complex Trip Planning · Jinhu Qi</title>
+  <title data-zh="TREK：面向复杂旅行规划的语言智能体推理与评测工具包 · 齐金虎">TREK: A Travel Reasoning and Evaluation Kit for LLM Agents in Complex Trip Planning · Jinhu Qi</title>
   <meta name="description" content="A benchmark for feasible itinerary synthesis: 800 multi-constraint tasks, a production-style tool sandbox, and a fully deterministic evaluator with no LLM judge.">
   <meta name="author" content="Jinhu Qi">
   <link rel="canonical" href="https://jinhuqi.github.io/publication/2026-08-10-trek">
@@ -57,46 +67,61 @@
   <link rel="icon" type="image/svg+xml" href="/assets/art/jq.svg">
   <link rel="preload" as="font" href="/assets/fonts/inter.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="/assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css">
+  
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798097602">
   
   
-  <script defer src="/assets/js/site.js"></script>
+  
+  
+  <script defer src="/assets/js/site.js?v=1798097602"></script>
+  
+  
+  
+  
+  
   <link type="application/atom+xml" rel="alternate" href="https://tonyqjh.github.io/feed.xml" title="Jinhu Qi" />
 </head>
 <body>
-<a href="#main" class="skip">Skip to content</a>
+<a href="#main" class="skip" data-zh="跳至正文">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/">
       <img src="/assets/art/jq.svg" width="42" height="32" alt="">
       Jinhu Qi
     </a>
-    <nav class="site-nav" id="navigation" aria-label="Main">
+    <nav class="site-nav" id="navigation" aria-label="Main" data-label-zh="主导航">
       
-        <a href="/">About</a>
+        <a href="/" data-zh="主页">About</a>
       
-        <a href="/research/">Research</a>
+        <a href="/research/" data-zh="研究">Research</a>
       
-        <a href="/publications/" aria-current="location">Publications</a>
+        <a href="/publications/" data-zh="论文" aria-current="location">Publications</a>
       
-        <a href="/projects/">Projects</a>
+        <a href="/projects/" data-zh="项目">Projects</a>
       
-        <a href="/talks/">Talks</a>
+        <a href="/talks/" data-zh="报告">Talks</a>
       
-        <a href="/teaching/">Teaching</a>
+        <a href="/teaching/" data-zh="教学">Teaching</a>
+      
+        <a href="/card/" data-zh="名片">Card</a>
       
     </nav>
     <div class="tools">
       <a class="cv-link" href="/cv/">
         <svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
- CV
+ <span data-zh="简历">CV</span>
       </a>
-      <button type="button" id="theme" class="icon-button" aria-label="Dark mode" aria-pressed="false">
+      <button type="button" id="open-search" class="icon-button" aria-keyshortcuts="Meta+K Control+K" aria-haspopup="dialog" aria-label="Search site" data-label-zh="搜索全站">
+        <svg class="icon icon-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+<kbd>⌘ K</kbd>
+      </button>
+      <button type="button" id="language" class="icon-button" aria-label="切换到中文" data-label-zh="Switch to English" data-zh="EN">中文</button>
+      <button type="button" id="theme" class="icon-button" aria-label="Dark mode" data-label-zh="深色模式" aria-pressed="false">
         <svg class="icon icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 14.2A9.1 9.1 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11.1 11.1Z"/></svg>
 <svg class="icon icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></svg>
 
       </button>
-      <button type="button" id="menu" class="icon-button" aria-label="Navigation menu" aria-controls="navigation" aria-expanded="false">
+      <button type="button" id="menu" class="icon-button" aria-label="Navigation menu" data-label-zh="导航菜单" aria-controls="navigation" aria-expanded="false">
         <svg class="icon icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h18M3 17h18"/></svg>
 <svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
 
@@ -106,39 +131,46 @@
 </header>
 <main id="main" class="wrap" tabindex="-1">
   
+
+
+
 <article class="reading">
   <header class="page-head item-head">
     <a class="back text-link" href="/publications/"><svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
- Publications</a>
-    <h1>TREK: A Travel Reasoning and Evaluation Kit for LLM Agents in Complex Trip Planning</h1>
+ <span data-zh="论文">Publications</span></a>
+    <h1 data-zh="TREK：面向复杂旅行规划的语言智能体推理与评测工具包">TREK: A Travel Reasoning and Evaluation Kit for LLM Agents in Complex Trip Planning</h1>
+    <p class="zh-only original-title" lang="en">TREK: A Travel Reasoning and Evaluation Kit for LLM Agents in Complex Trip Planning</p>
     <p class="lede">
       
-      arXiv:2607.26977 (preprint) · 
-      Aug 2026
+      <span data-zh="">arXiv:2607.26977 (preprint)</span> · 
+      
+      <span data-zh="2026 年 08 月">Aug 2026</span>
       
     </p>
     
     
       <p class="authors"><strong>Jinhu Qi</strong>, Wentao Zhang, Siu Man Ng, Feiyang Xu, Yanyu Chen, Yaoman Li, Irwin King</p>
       
+      <p class="finding" data-zh="在有解的旅行规划任务上，15 个智能体中最好的一个也只能让 46.2% 的行程满足全部约束。">The strongest of 15 agents produced a fully feasible itinerary for only 46.2% of solvable trips.</p>
       
 
 
 <div class="paper-links">
+  
   <a href="https://arxiv.org/abs/2607.26977"><svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
- Paper</a>
+ <span data-zh="论文">Paper</span></a>
   
     
   
   <a href="https://github.com/TonyQJH/TREK-A-Travel-Reasoning-and-Evaluation-Kit-for-LLM-Agents-in-Complex-Trip-Planning"><svg class="icon icon-github" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.57.1.78-.25.78-.56v-2.15c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.09 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.09-.12-.3-.51-1.47.11-3.05 0 0 .97-.31 3.16 1.18a11.1 11.1 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.05.74.81 1.19 1.84 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.14c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
- Code</a>
+ <span data-zh="代码">Code</span></a>
   <button type="button" data-cite="cite-publication-2026-08-10-trek" aria-haspopup="dialog"><svg class="icon icon-cite" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3C3 3 9 12 3 12c6 0 0 9 6 9M15 3c6 0 0 9 6 9-6 0 0 9-6 9"/></svg>
  BibTeX</button>
 </div>
 <dialog id="cite-publication-2026-08-10-trek" aria-label="BibTeX citation for TREK: A Travel Reasoning and Evaluation Kit for LLM Agents in Complex Trip Planning">
   <form method="dialog">
     <strong>BibTeX</strong>
-    <button class="icon-button" aria-label="Close citation"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    <button class="icon-button" aria-label="Close citation" data-label-zh="关闭引用"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
 </button>
   </form>
   <pre tabindex="0">@misc{qi2026trek,
@@ -151,13 +183,13 @@
 }</pre>
   <div class="copy-row">
     <span role="status"></span>
-    <button class="primary" type="button" data-copy>Copy BibTeX</button>
+    <button class="primary" type="button" data-copy data-zh="复制 BibTeX">Copy BibTeX</button>
   </div>
 </dialog>
 
     
   </header>
-  <div class="prose">
+  <div class="prose" id="article-body">
     <p>Travel planning is a demanding stress test for tool-using LLM agents: a usable itinerary is a <em>single</em> artifact that must be right along many axes at once. Every flight, hotel, and attraction must exist and be bookable; the days must be physically traversable; the total must clear a budget; and the plan must serve a traveller whose needs are only partly stated. Existing agent benchmarks reward these properties one at a time and grade the final output with soft or LLM-judged rubrics, which cannot <em>certify</em> that a returned plan is executable.</p>
 
 <p>TREK measures <strong>feasible itinerary synthesis</strong> — producing one plan that is jointly constraint-correct, hallucination-free, spatio-temporally executable, budget-valid, and responsive to <em>unstated</em> persona needs.</p>
@@ -171,19 +203,55 @@
 <p>Evaluating <strong>15 LLM agents across nine constraint dimensions</strong>, even the strongest produces a fully feasible plan on only <strong>46.2%</strong> of solvable tasks, with a median of 6.6% and a floor of 0.0%. Satisfying travellers’ <em>unstated</em> needs emerges as the universal bottleneck — and, unusually, it <em>rises</em> with capability: frontier models clear every other dimension and concentrate their residual failure on this one. Spatio-temporal reachability is the sharpest planner / non-planner watershed.</p>
 
   </div>
+  
+  
+    <template id="article-zh">
+      
+      <p>旅行计划里的航班、酒店和景点必须真实可订，时间上能衔接，总价不超预算，还要符合旅客未明说的偏好。单独满足每条要求并不等于整个行程可行。</p>
+
+<p><strong>TREK</strong> 提供 800 个任务，其中 533 个有解，267 个可证明无解。模拟知识库包含 375 座城市的 212,530 条记录，涵盖 13 类旅客。智能体通过带参数校验的工具接口行动。</p>
+
+<p>评估器基于确定性规则，不依赖语言模型裁判。所有任务均有人类核验的参考解。15 个智能体的完整可行率中位数只有 6.6%，隐含需求是最普遍的瓶颈。</p>
+
+    </template>
+  
 </article>
 
 </main>
+<dialog id="site-search" aria-label="Search site" data-label-zh="搜索全站">
+  <div class="command-query">
+    <svg class="icon icon-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+
+    <input id="command-input" type="search" autocomplete="off" spellcheck="false" autofocus
+      role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="command-results"
+      aria-label="Search site" data-label-zh="搜索全站"
+      placeholder="Search papers, projects, people…" data-placeholder-zh="搜索论文、项目、合作者…">
+    <form method="dialog">
+      <button class="icon-button" aria-label="Close search" data-label-zh="关闭搜索"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+</button>
+    </form>
+  </div>
+  <p class="command-status" role="status"></p>
+  <div id="command-results" role="listbox" aria-label="Results" data-label-zh="搜索结果"></div>
+  <div class="command-help">
+    <span><kbd>↑</kbd> <kbd>↓</kbd> <span data-zh="选择">Navigate</span></span>
+    <span><kbd>↵</kbd> <span data-zh="打开">Open</span></span>
+    <span><kbd>Esc</kbd> <span data-zh="关闭">Close</span></span>
+  </div>
+</dialog>
+
+
 <footer class="site-footer">
   <div class="wrap">
     <span>© 2026 Jinhu Qi</span>
     <div class="footer-links">
       <a href="mailto:jhqi25@cse.cuhk.edu.hk">jhqi25@cse.cuhk.edu.hk</a>
-      <a href="https://scholar.google.com/citations?user=chfNrdYAAAAJ&amp;hl=en">Scholar</a>
+      <a href="/card/" data-zh="学术名片">Contact card</a>
+      <a href="https://scholar.google.com/citations?user=chfNrdYAAAAJ&amp;hl=en" data-zh="谷歌学术">Scholar</a>
       <a href="https://github.com/TonyQJH">GitHub</a>
       <a href="https://www.linkedin.com/in/jinhu-qi/">LinkedIn</a>
     </div>
-    <a href="#top" class="icon-button" aria-label="Back to top"><svg class="icon icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>
+    <a href="#top" class="icon-button" aria-label="Back to top" data-label-zh="返回顶部"><svg class="icon icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>
 </a>
   </div>
 </footer>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" id="top">
+<html lang="en" id="top" data-index="/site-index.json">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,10 +7,20 @@
   <script>
     const root = document.documentElement;
     root.classList.add('js');
-    let theme;
-    try { theme = localStorage.getItem('jq-theme'); } catch {}
+    let theme, language;
+    try {
+      theme = localStorage.getItem('jq-theme');
+      language = localStorage.getItem('jq-lang');
+    } catch {}
+    const requested = new URLSearchParams(location.search).get('lang');
+    if (requested === 'zh' || requested === 'en') language = requested;
+    root.lang = language === 'zh' ? 'zh-CN' : 'en';
     root.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   </script>
+  
+  
+  
+  
   
   
   
@@ -25,7 +35,7 @@
     </script>
     
   
-  <title>Compile, Don&#39;t Memorize: A Context Compilation Architecture (CCA) for In-Context Learning · Jinhu Qi</title>
+  <title data-zh="编译而非记忆：用于上下文学习的上下文编译架构 · 齐金虎">Compile, Don&#39;t Memorize: A Context Compilation Architecture (CCA) for In-Context Learning · Jinhu Qi</title>
   <meta name="description" content="Treating in-context learning as a compilation problem: compile context into a typed IR, generate executable verifiers from it, and check the draft mechanically instead of trusti...">
   <meta name="author" content="Jinhu Qi">
   <link rel="canonical" href="https://jinhuqi.github.io/publication/2026-07-01-cca">
@@ -57,46 +67,61 @@
   <link rel="icon" type="image/svg+xml" href="/assets/art/jq.svg">
   <link rel="preload" as="font" href="/assets/fonts/inter.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="/assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css">
+  
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798097602">
   
   
-  <script defer src="/assets/js/site.js"></script>
+  
+  
+  <script defer src="/assets/js/site.js?v=1798097602"></script>
+  
+  
+  
+  
+  
   <link type="application/atom+xml" rel="alternate" href="https://tonyqjh.github.io/feed.xml" title="Jinhu Qi" />
 </head>
 <body>
-<a href="#main" class="skip">Skip to content</a>
+<a href="#main" class="skip" data-zh="跳至正文">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/">
       <img src="/assets/art/jq.svg" width="42" height="32" alt="">
       Jinhu Qi
     </a>
-    <nav class="site-nav" id="navigation" aria-label="Main">
+    <nav class="site-nav" id="navigation" aria-label="Main" data-label-zh="主导航">
       
-        <a href="/">About</a>
+        <a href="/" data-zh="主页">About</a>
       
-        <a href="/research/">Research</a>
+        <a href="/research/" data-zh="研究">Research</a>
       
-        <a href="/publications/" aria-current="location">Publications</a>
+        <a href="/publications/" data-zh="论文" aria-current="location">Publications</a>
       
-        <a href="/projects/">Projects</a>
+        <a href="/projects/" data-zh="项目">Projects</a>
       
-        <a href="/talks/">Talks</a>
+        <a href="/talks/" data-zh="报告">Talks</a>
       
-        <a href="/teaching/">Teaching</a>
+        <a href="/teaching/" data-zh="教学">Teaching</a>
+      
+        <a href="/card/" data-zh="名片">Card</a>
       
     </nav>
     <div class="tools">
       <a class="cv-link" href="/cv/">
         <svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
- CV
+ <span data-zh="简历">CV</span>
       </a>
-      <button type="button" id="theme" class="icon-button" aria-label="Dark mode" aria-pressed="false">
+      <button type="button" id="open-search" class="icon-button" aria-keyshortcuts="Meta+K Control+K" aria-haspopup="dialog" aria-label="Search site" data-label-zh="搜索全站">
+        <svg class="icon icon-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+<kbd>⌘ K</kbd>
+      </button>
+      <button type="button" id="language" class="icon-button" aria-label="切换到中文" data-label-zh="Switch to English" data-zh="EN">中文</button>
+      <button type="button" id="theme" class="icon-button" aria-label="Dark mode" data-label-zh="深色模式" aria-pressed="false">
         <svg class="icon icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 14.2A9.1 9.1 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11.1 11.1Z"/></svg>
 <svg class="icon icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></svg>
 
       </button>
-      <button type="button" id="menu" class="icon-button" aria-label="Navigation menu" aria-controls="navigation" aria-expanded="false">
+      <button type="button" id="menu" class="icon-button" aria-label="Navigation menu" data-label-zh="导航菜单" aria-controls="navigation" aria-expanded="false">
         <svg class="icon icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h18M3 17h18"/></svg>
 <svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
 
@@ -106,40 +131,47 @@
 </header>
 <main id="main" class="wrap" tabindex="-1">
   
+
+
+
 <article class="reading">
   <header class="page-head item-head">
     <a class="back text-link" href="/publications/"><svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
- Publications</a>
-    <h1>Compile, Don&#39;t Memorize: A Context Compilation Architecture (CCA) for In-Context Learning</h1>
+ <span data-zh="论文">Publications</span></a>
+    <h1 data-zh="编译而非记忆：用于上下文学习的上下文编译架构">Compile, Don&#39;t Memorize: A Context Compilation Architecture (CCA) for In-Context Learning</h1>
+    <p class="zh-only original-title" lang="en">Compile, Don&#39;t Memorize: A Context Compilation Architecture (CCA) for In-Context Learning</p>
     <p class="lede">
       
-      Findings of the Association for Computational Linguistics: EMNLP 2026 · 
-      Oct 2026
+      <span data-zh="">Findings of the Association for Computational Linguistics: EMNLP 2026</span> · 
+      
+      <span data-zh="2026 年 10 月">Oct 2026</span>
       
     </p>
     
     
       <p class="authors"><strong>Jinhu Qi</strong>, Minda Hu, Wentao Zhang, Weiqiang Jin, Yanyu Chen, Junli Wang, Irwin King</p>
       
+      <p class="finding" data-zh="把长文档编译为显式规则，无需更新权重，就能提升四个模型在 CL-bench 上的表现。">Compiling instructions into explicit rules improved all four models on CL-bench without changing their weights.</p>
       
 
 
 <div class="paper-links">
+  
   <a href="https://aclanthology.org/2026.findings-emnlp.1123/"><svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
- Paper</a>
+ <span data-zh="论文">Paper</span></a>
   
     <a href="https://arxiv.org/abs/2609.00759">arXiv <svg class="icon icon-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg>
 </a>
   
   <a href="https://github.com/TonyQJH/cca-emnlp2026"><svg class="icon icon-github" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.57.1.78-.25.78-.56v-2.15c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.09 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.09-.12-.3-.51-1.47.11-3.05 0 0 .97-.31 3.16 1.18a11.1 11.1 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.05.74.81 1.19 1.84 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.14c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
- Code</a>
+ <span data-zh="代码">Code</span></a>
   <button type="button" data-cite="cite-publication-2026-07-01-cca" aria-haspopup="dialog"><svg class="icon icon-cite" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3C3 3 9 12 3 12c6 0 0 9 6 9M15 3c6 0 0 9 6 9-6 0 0 9-6 9"/></svg>
  BibTeX</button>
 </div>
 <dialog id="cite-publication-2026-07-01-cca" aria-label="BibTeX citation for Compile, Don&#39;t Memorize: A Context Compilation Architecture (CCA) for In-Context Learning">
   <form method="dialog">
     <strong>BibTeX</strong>
-    <button class="icon-button" aria-label="Close citation"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    <button class="icon-button" aria-label="Close citation" data-label-zh="关闭引用"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
 </button>
   </form>
   <pre tabindex="0">@inproceedings{qi2026cca,
@@ -152,13 +184,13 @@
 }</pre>
   <div class="copy-row">
     <span role="status"></span>
-    <button class="primary" type="button" data-copy>Copy BibTeX</button>
+    <button class="primary" type="button" data-copy data-zh="复制 BibTeX">Copy BibTeX</button>
   </div>
 </dialog>
 
     
   </header>
-  <div class="prose">
+  <div class="prose" id="article-body">
     <p>LLMs increasingly handle in-context learning tasks where a long, novel context defines the rules, knowledge, and output schema for a series of questions. On benchmarks that grade against <em>every</em> detail of the context, even strong open-weight models pass only <strong>12–16%</strong> of tasks: a single overlooked rule fails the whole response.</p>
 
 <p>We argue this brittleness is structural. The dominant <em>read-and-reason</em> paradigm asks the model to extract, plan, generate, and self-verify in one forward pass; as context length grows and rubrics multiply, the joint probability of catching every required element collapses.</p>
@@ -181,19 +213,55 @@
 <p>CCA is, in modern terms, a concrete instance of <strong>harness engineering</strong> — the discipline that treats the LLM as a frozen reasoning utility and derives reliability from the surrounding pipeline.</p>
 
   </div>
+  
+  
+    <template id="article-zh">
+      
+      <p>长上下文学习要求模型同时提取规则、计划、生成和自检。只要漏掉一条规则，整道任务就可能失败。</p>
+
+<p><strong>CCA</strong> 先提取有类型的中间表示，再生成 Python 校验器，让推理模型依据清单作答，最后根据实际违规项修正初稿。</p>
+
+<p>在 1,899 个任务上，Kimi K2.5 的通过率从 15.4% 提高到 21.4%。七组消融实验中，移除显式检查清单导致的跌幅最大，达到 3.07 个百分点。</p>
+
+    </template>
+  
 </article>
 
 </main>
+<dialog id="site-search" aria-label="Search site" data-label-zh="搜索全站">
+  <div class="command-query">
+    <svg class="icon icon-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+
+    <input id="command-input" type="search" autocomplete="off" spellcheck="false" autofocus
+      role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="command-results"
+      aria-label="Search site" data-label-zh="搜索全站"
+      placeholder="Search papers, projects, people…" data-placeholder-zh="搜索论文、项目、合作者…">
+    <form method="dialog">
+      <button class="icon-button" aria-label="Close search" data-label-zh="关闭搜索"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+</button>
+    </form>
+  </div>
+  <p class="command-status" role="status"></p>
+  <div id="command-results" role="listbox" aria-label="Results" data-label-zh="搜索结果"></div>
+  <div class="command-help">
+    <span><kbd>↑</kbd> <kbd>↓</kbd> <span data-zh="选择">Navigate</span></span>
+    <span><kbd>↵</kbd> <span data-zh="打开">Open</span></span>
+    <span><kbd>Esc</kbd> <span data-zh="关闭">Close</span></span>
+  </div>
+</dialog>
+
+
 <footer class="site-footer">
   <div class="wrap">
     <span>© 2026 Jinhu Qi</span>
     <div class="footer-links">
       <a href="mailto:jhqi25@cse.cuhk.edu.hk">jhqi25@cse.cuhk.edu.hk</a>
-      <a href="https://scholar.google.com/citations?user=chfNrdYAAAAJ&amp;hl=en">Scholar</a>
+      <a href="/card/" data-zh="学术名片">Contact card</a>
+      <a href="https://scholar.google.com/citations?user=chfNrdYAAAAJ&amp;hl=en" data-zh="谷歌学术">Scholar</a>
       <a href="https://github.com/TonyQJH">GitHub</a>
       <a href="https://www.linkedin.com/in/jinhu-qi/">LinkedIn</a>
     </div>
-    <a href="#top" class="icon-button" aria-label="Back to top"><svg class="icon icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>
+    <a href="#top" class="icon-button" aria-label="Back to top" data-label-zh="返回顶部"><svg class="icon icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>
 </a>
   </div>
 </footer>

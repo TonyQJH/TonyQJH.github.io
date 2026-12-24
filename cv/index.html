@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" id="top">
+<html lang="en" id="top" data-index="/site-index.json">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,10 +7,20 @@
   <script>
     const root = document.documentElement;
     root.classList.add('js');
-    let theme;
-    try { theme = localStorage.getItem('jq-theme'); } catch {}
+    let theme, language;
+    try {
+      theme = localStorage.getItem('jq-theme');
+      language = localStorage.getItem('jq-lang');
+    } catch {}
+    const requested = new URLSearchParams(location.search).get('lang');
+    if (requested === 'zh' || requested === 'en') language = requested;
+    root.lang = language === 'zh' ? 'zh-CN' : 'en';
     root.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   </script>
+  
+  
+  
+  
   
   
   
@@ -25,7 +35,7 @@
     </script>
     
   
-  <title>Curriculum Vitae · Jinhu Qi</title>
+  <title data-zh="个人简历 · 齐金虎">Curriculum Vitae · Jinhu Qi</title>
   <meta name="description" content="Academic CV of Jinhu Qi (齐金虎), a Ph.D. student at CUHK researching language agents, conversational memory and planning.">
   <meta name="author" content="Jinhu Qi">
   <link rel="canonical" href="https://jinhuqi.github.io/cv/">
@@ -41,46 +51,61 @@
   <link rel="icon" type="image/svg+xml" href="/assets/art/jq.svg">
   <link rel="preload" as="font" href="/assets/fonts/inter.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="/assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css">
   
-  <link rel="stylesheet" href="/assets/css/cv.css">
-  <script defer src="/assets/js/site.js"></script>
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798097602">
+  
+  <link rel="stylesheet" href="/assets/css/cv.css?v=1798097602">
+  
+  
+  <script defer src="/assets/js/site.js?v=1798097602"></script>
+  
+  
+  
+  
+  
   <link type="application/atom+xml" rel="alternate" href="https://tonyqjh.github.io/feed.xml" title="Jinhu Qi" />
 </head>
 <body>
-<a href="#main" class="skip">Skip to content</a>
+<a href="#main" class="skip" data-zh="跳至正文">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/">
       <img src="/assets/art/jq.svg" width="42" height="32" alt="">
       Jinhu Qi
     </a>
-    <nav class="site-nav" id="navigation" aria-label="Main">
+    <nav class="site-nav" id="navigation" aria-label="Main" data-label-zh="主导航">
       
-        <a href="/">About</a>
+        <a href="/" data-zh="主页">About</a>
       
-        <a href="/research/">Research</a>
+        <a href="/research/" data-zh="研究">Research</a>
       
-        <a href="/publications/">Publications</a>
+        <a href="/publications/" data-zh="论文">Publications</a>
       
-        <a href="/projects/">Projects</a>
+        <a href="/projects/" data-zh="项目">Projects</a>
       
-        <a href="/talks/">Talks</a>
+        <a href="/talks/" data-zh="报告">Talks</a>
       
-        <a href="/teaching/">Teaching</a>
+        <a href="/teaching/" data-zh="教学">Teaching</a>
+      
+        <a href="/card/" data-zh="名片">Card</a>
       
     </nav>
     <div class="tools">
       <a class="cv-link" href="/cv/" aria-current="page">
         <svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
- CV
+ <span data-zh="简历">CV</span>
       </a>
-      <button type="button" id="theme" class="icon-button" aria-label="Dark mode" aria-pressed="false">
+      <button type="button" id="open-search" class="icon-button" aria-keyshortcuts="Meta+K Control+K" aria-haspopup="dialog" aria-label="Search site" data-label-zh="搜索全站">
+        <svg class="icon icon-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+<kbd>⌘ K</kbd>
+      </button>
+      <button type="button" id="language" class="icon-button" aria-label="切换到中文" data-label-zh="Switch to English" data-zh="EN">中文</button>
+      <button type="button" id="theme" class="icon-button" aria-label="Dark mode" data-label-zh="深色模式" aria-pressed="false">
         <svg class="icon icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 14.2A9.1 9.1 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11.1 11.1Z"/></svg>
 <svg class="icon icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></svg>
 
       </button>
-      <button type="button" id="menu" class="icon-button" aria-label="Navigation menu" aria-controls="navigation" aria-expanded="false">
+      <button type="button" id="menu" class="icon-button" aria-label="Navigation menu" data-label-zh="导航菜单" aria-controls="navigation" aria-expanded="false">
         <svg class="icon icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h18M3 17h18"/></svg>
 <svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
 
@@ -95,47 +120,48 @@
       <div class="cv-line">
         <h1>Jinhu Qi <span lang="zh-Hans">齐金虎</span></h1>
         <a class="primary cv-download" href="/files/Jinhu_Qi_CV.pdf" download><svg class="icon icon-download" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 2v13m-5-5 5 5 5-5"/></svg>
- Download PDF</a>
+ <span data-zh="下载英文简历">Download PDF</span></a>
         <span class="print-only">Curriculum Vitae · December 2026</span>
       </div>
-      <p class="cv-role">Second-year Ph.D. student
- · The Chinese University of Hong Kong</p>
+      <p class="cv-role"><span data-zh="博士二年级">Second-year Ph.D. student</span>
+ · <span data-zh="香港中文大学">The Chinese University of Hong Kong</span></p>
       <div class="cv-contact">
         <a href="mailto:jhqi25@cse.cuhk.edu.hk">jhqi25@cse.cuhk.edu.hk</a>
         <a href="https://jinhuqi.github.io/">jinhuqi.github.io</a>
-        <a href="https://scholar.google.com/citations?user=chfNrdYAAAAJ&amp;hl=en">Google Scholar</a>
+        <a href="https://scholar.google.com/citations?user=chfNrdYAAAAJ&amp;hl=en" data-zh="谷歌学术">Google Scholar</a>
         <a href="https://github.com/TonyQJH">GitHub</a>
         <a href="https://www.linkedin.com/in/jinhu-qi/">LinkedIn</a>
       </div>
-      <div class="cv-summary"><p>I study how language agents handle conflicting memories, follow instructions in long conversations, and check whether their plans can be executed.</p>
+      <div class="cv-summary en-only"><p>I study how language agents handle conflicting memories, follow instructions in long conversations, and check whether their plans can be executed.</p>
 </div>
+      <div class="cv-summary zh-only">我研究语言智能体如何处理冲突的记忆、遵循长对话中的指令，并验证计划能否真正执行。</div>
     </header>
 
     <section>
-      <h2>Education</h2>
+      <h2 data-zh="教育背景">Education</h2>
       
         <div class="cv-entry">
           <div class="cv-line">
-            <h3>The Chinese University of Hong Kong</h3>
+            <h3 data-zh="香港中文大学">The Chinese University of Hong Kong</h3>
             <span class="dates">Sep 2025 – Present</span>
           </div>
-          <p>Ph.D. in Computer Science and Engineering · Advisor: Prof. Irwin King · Expected Jun 2029</p>
+          <p data-zh="计算机科学与工程博士在读 · 导师：Irwin King 教授 · 预计 2029 年 6 月毕业">Ph.D. in Computer Science and Engineering · Advisor: Prof. Irwin King · Expected Jun 2029</p>
         </div>
       
         <div class="cv-entry">
           <div class="cv-line">
-            <h3>University of Southern California</h3>
+            <h3 data-zh="南加州大学">University of Southern California</h3>
             <span class="dates">Jan 2022 – Dec 2023</span>
           </div>
-          <p>M.S. in Analytics · GPA 3.7/4.0</p>
+          <p data-zh="数据分析理学硕士 · GPA 3.7/4.0">M.S. in Analytics · GPA 3.7/4.0</p>
         </div>
       
         <div class="cv-entry">
           <div class="cv-line">
-            <h3>University of Oregon</h3>
+            <h3 data-zh="俄勒冈大学">University of Oregon</h3>
             <span class="dates">Sep 2017 – Jun 2021</span>
           </div>
-          <p>B.S. in Computer and Information Science · Minor in Korean · GPA 3.7/4.0 · Dean’s List (3 terms)</p>
+          <p data-zh="计算机与信息科学理学学士 · 辅修韩语 · GPA 3.7/4.0 · 三次入选院长荣誉名单">B.S. in Computer and Information Science · Minor in Korean · GPA 3.7/4.0 · Dean’s List (3 terms)</p>
         </div>
       
     </section>
@@ -143,20 +169,21 @@
     
     
       <section id="research">
-        <h2>Research Experience</h2>
+        <h2 data-zh="科研经历">Research Experience</h2>
         
           <div class="cv-entry">
             <div class="cv-line">
               <h3>
                 
-                MISC Lab, CUHK <span>· Ph.D. Researcher</span>
+                <b class="en-only">MISC Lab, CUHK</b> <span class="en-only">· Ph.D. Researcher</span>
+                <b class="zh-only">香港中文大学 MISC 实验室 · 博士研究生</b>
               </h3>
               <span class="dates">Sep 2025 – Present</span>
             </div>
             
             
             
-              <ul><li>Co-developed date-swap tests that distinguish retrieving a memory from choosing the correct version of a fact. This work was selected for the Best Paper Award at the DeepSearch Workshop at WSDM 2027.</li><li>Developed CCA to extract rules from long contexts and generate executable checks. On 1,899 CL-bench tasks, CCA raised Kimi K2.5’s pass rate from 15.4% to 21.4% without retraining.</li><li>Built TREK, a benchmark of 800 travel requests across 375 cities. A deterministic evaluator found that the strongest of 15 agents produced fully feasible itineraries on 46.2% of solvable tasks.</li></ul>
+              <ul><li data-zh="通过日期互换实验区分检索相关记忆和选择正确事实版本。该研究入选 WSDM 2027 DeepSearch 研讨会最佳论文奖。">Co-developed date-swap tests that distinguish retrieving a memory from choosing the correct version of a fact. This work was selected for the Best Paper Award at the DeepSearch Workshop at WSDM 2027.</li><li data-zh="开发 CCA，从长上下文提取规则并生成可执行的校验器。在 CL-bench 的 1,899 个任务上，无需重新训练就将 Kimi K2.5 的通过率从 15.4% 提高到 21.4%。">Developed CCA to extract rules from long contexts and generate executable checks. On 1,899 CL-bench tasks, CCA raised Kimi K2.5’s pass rate from 15.4% to 21.4% without retraining.</li><li data-zh="构建覆盖 375 座城市、800 个请求的旅行规划基准 TREK。15 个智能体中最强者在有解任务上的完整可行率为 46.2%。">Built TREK, a benchmark of 800 travel requests across 375 cities. A deterministic evaluator found that the strongest of 15 agents produced fully feasible itineraries on 46.2% of solvable tasks.</li></ul>
             
           </div>
         
@@ -164,12 +191,13 @@
             <div class="cv-line">
               <h3>
                 
-                YiSa Lab, Sichuan University Jin Cheng College <span>· Research Assistant</span>
+                <b class="en-only">YiSa Lab, Sichuan University Jin Cheng College</b> <span class="en-only">· Research Assistant</span>
+                <b class="zh-only">四川大学锦城学院 YiSa 实验室 · 研究助理</b>
               </h3>
               <span class="dates">May 2024 – May 2025</span>
             </div>
             
-            <p>Improved extraction accuracy from 47% to 98% by fine-tuning language models on tourism data. Compared graph and vector retrieval for grounded answers. Advised by Prof. Ke Wang.</p>
+            <p data-zh="在旅游数据上微调语言模型，信息抽取准确率从 47% 提高到 98%。比较图检索和向量检索对回答可靠性的影响。导师：Ke Wang 教授。">Improved extraction accuracy from 47% to 98% by fine-tuning language models on tourism data. Compared graph and vector retrieval for grounded answers. Advised by Prof. Ke Wang.</p>
             
           </div>
         
@@ -177,30 +205,32 @@
             <div class="cv-line">
               <h3>
                 
-                HUMANS Lab, University of Southern California <span>· Research Assistant</span>
+                <b class="en-only">HUMANS Lab, University of Southern California</b> <span class="en-only">· Research Assistant</span>
+                <b class="zh-only">南加州大学 HUMANS 实验室 · 研究助理</b>
               </h3>
               <span class="dates">Aug 2023 – Jan 2025</span>
             </div>
             
-            <p>Built a stance detection pipeline and found that LLM-generated examples offered little improvement over conventional data augmentation. Advised by Prof. Emilio Ferrara.</p>
+            <p data-zh="搭建立场检测系统，发现语言模型合成的样本相较传统数据增强方法提升有限。导师：Emilio Ferrara 教授。">Built a stance detection pipeline and found that LLM-generated examples offered little improvement over conventional data augmentation. Advised by Prof. Emilio Ferrara.</p>
             
           </div>
         
       </section>
     
       <section id="industry">
-        <h2>Industry Experience</h2>
+        <h2 data-zh="业界经历">Industry Experience</h2>
         
           <div class="cv-entry">
             <div class="cv-line">
               <h3>
                 <img src="/assets/art/hunyuan.svg" width="19" height="19" alt="">
-                Tencent Hunyuan <span>· Intern</span>
+                <b class="en-only">Tencent Hunyuan</b> <span class="en-only">· Intern</span>
+                <b class="zh-only">腾讯混元 · 实习生</b>
               </h3>
               <span class="dates">Oct 2026 – Present</span>
             </div>
             
-            <p>Research aligned with my doctoral work on language agents.</p>
+            <p data-zh="从事与博士研究方向一致的语言智能体研究。">Research aligned with my doctoral work on language agents.</p>
             
           </div>
         
@@ -208,17 +238,18 @@
             <div class="cv-line">
               <h3>
                 
-                AgentecFusion Limited <span>· Advisor</span>
+                <b class="en-only">AgentecFusion Limited</b> <span class="en-only">· Advisor</span>
+                <b class="zh-only">AgentecFusion Limited · 顾问</b>
               </h3>
               <span class="dates">Current</span>
             </div>
             
               <div class="cv-line previous-role">
-                <span>Research Lead &amp; Technical Director (part-time)</span>
+                <span data-zh="研究负责人兼技术总监（兼职）">Research Lead &amp; Technical Director (part-time)</span>
                 <span class="dates">Mar 2026 – Sep 2026</span>
               </div>
             
-            <p>As research lead, I built a travel planning agent with checks for nonexistent flights, broken routes and infeasible itineraries.</p>
+            <p data-zh="担任研究负责人期间开发旅行规划智能体，验证航班是否存在、路线能否衔接以及行程能否执行。">As research lead, I built a travel planning agent with checks for nonexistent flights, broken routes and infeasible itineraries.</p>
             
           </div>
         
@@ -226,12 +257,13 @@
             <div class="cv-line">
               <h3>
                 
-                LY-USA Travel <span>· Data Analyst (part-time)</span>
+                <b class="en-only">LY-USA Travel</b> <span class="en-only">· Data Analyst (part-time)</span>
+                <b class="zh-only">LY-USA Travel · 兼职数据分析师</b>
               </h3>
               <span class="dates">Mar 2024 – May 2025</span>
             </div>
             
-            <p>Forecast flight prices from seasonality, holidays and historical fares.</p>
+            <p data-zh="结合季节、节假日和历史票价预测机票价格。">Forecast flight prices from seasonality, holidays and historical fares.</p>
             
           </div>
         
@@ -239,12 +271,13 @@
             <div class="cv-line">
               <h3>
                 
-                DerbySoft <span>· Machine Learning Intern</span>
+                <b class="en-only">DerbySoft</b> <span class="en-only">· Machine Learning Intern</span>
+                <b class="zh-only">DerbySoft · 机器学习实习生</b>
               </h3>
               <span class="dates">Jun 2023 – Dec 2023</span>
             </div>
             
-            <p>Built a personalized hotel recommender and reduced customer support handling time by 50% in an A/B test.</p>
+            <p data-zh="开发个性化酒店推荐系统，在 A/B 测试中将客服处理时间缩短 50%。">Built a personalized hotel recommender and reduced customer support handling time by 50% in an A/B test.</p>
             
           </div>
         
@@ -252,12 +285,13 @@
             <div class="cv-line">
               <h3>
                 
-                Tongcheng International Travel Service <span>· Software Engineering Intern</span>
+                <b class="en-only">Tongcheng International Travel Service</b> <span class="en-only">· Software Engineering Intern</span>
+                <b class="zh-only">同程国际旅行社 · 软件工程实习生</b>
               </h3>
               <span class="dates">Jul 2018 – Aug 2018</span>
             </div>
             
-            <p>Improved hotel search keyword prediction by 20% using contextual entropy.</p>
+            <p data-zh="利用上下文信息熵，将酒店搜索关键词预测效果提高 20%。">Improved hotel search keyword prediction by 20% using contextual entropy.</p>
             
           </div>
         
@@ -268,8 +302,8 @@
   <div class="cv-sheet">
     <section class="cv-papers">
       <div class="cv-line">
-        <h2>Selected Publications &amp; Preprints</h2>
-        <a class="text-link" href="/publications/">Full list <svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+        <h2 data-zh="精选论文与预印本">Selected Publications &amp; Preprints</h2>
+        <a class="text-link" href="/publications/"><span data-zh="全部论文">Full list</span> <svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
 </a>
       </div>
       
@@ -278,11 +312,11 @@
         <div class="cv-paper">
           <div class="cv-venue">
             WSDM 2027<br>DeepSearch Workshop
-            <span>Best Paper Award</span>
+            <span data-zh="最佳论文奖">Best Paper Award</span>
           </div>
           <div>
-            <h3><a href="https://arxiv.org/abs/2612.30091">When Does Reranking Resolve Conflicts in Conversational Memory?</a></h3>
-            <p><strong>Jinhu Qi</strong>, Wentao Zhang, Bingguang Hao, Irwin King <em>· Joint first author</em></p>
+            <h3><a data-zh="什么时候重排序能解决对话记忆中的冲突？" href="https://arxiv.org/abs/2612.30091">When Does Reranking Resolve Conflicts in Conversational Memory?</a></h3>
+            <p><strong>Jinhu Qi</strong>, Wentao Zhang, Bingguang Hao, Irwin King <em data-zh="· 共同第一作者">· Joint first author</em></p>
           </div>
         </div>
       
@@ -294,7 +328,7 @@
             
           </div>
           <div>
-            <h3><a href="https://aclanthology.org/2026.findings-emnlp.1123/">Compile, Don&#39;t Memorize: A Context Compilation Architecture (CCA) for In-Context Learning</a></h3>
+            <h3><a data-zh="编译而非记忆：用于上下文学习的上下文编译架构" href="https://aclanthology.org/2026.findings-emnlp.1123/">Compile, Don&#39;t Memorize: A Context Compilation Architecture (CCA) for In-Context Learning</a></h3>
             <p><strong>Jinhu Qi</strong>, Minda Hu, Wentao Zhang, Weiqiang Jin, Yanyu Chen, Junli Wang, Irwin King</p>
           </div>
         </div>
@@ -307,7 +341,7 @@
             
           </div>
           <div>
-            <h3><a href="https://aclanthology.org/2026.findings-emnlp.239/">BID-SPO: Rethinking Multi-Agent Prompt Optimization as Information Contracting via Bidding-based Shapley Values</a></h3>
+            <h3><a data-zh="BID-SPO：把多智能体提示优化视为信息契约问题" href="https://aclanthology.org/2026.findings-emnlp.239/">BID-SPO: Rethinking Multi-Agent Prompt Optimization as Information Contracting via Bidding-based Shapley Values</a></h3>
             <p>Weiqiang Jin, Yuxin Cheng, Tingting Sun, …, <strong>Jinhu Qi</strong>, …, Guang Yang</p>
           </div>
         </div>
@@ -317,10 +351,10 @@
         <div class="cv-paper">
           <div class="cv-venue">
             KDD 2026
-            <span>Oral</span>
+            <span data-zh="口头报告">Oral</span>
           </div>
           <div>
-            <h3><a href="https://doi.org/10.1145/3770855.3817782">From Evidence to Trajectory: Abductive Reasoning Path Synthesis for Retrieval-Augmented Generation Agents Development</a></h3>
+            <h3><a data-zh="从证据到轨迹：为检索增强生成智能体合成溯因推理路径" href="https://doi.org/10.1145/3770855.3817782">From Evidence to Trajectory: Abductive Reasoning Path Synthesis for Retrieval-Augmented Generation Agents Development</a></h3>
             <p>Muzhi Li, <strong>Jinhu Qi</strong>, Yihong Wu, Minghao Zhao, et al.</p>
           </div>
         </div>
@@ -333,7 +367,7 @@
             
           </div>
           <div>
-            <h3><a href="https://icml.cc/virtual/2026/poster/63395">Geometric Collapse: When Vision Models Fail to Verify Physical Causality</a></h3>
+            <h3><a data-zh="几何坍塌：视觉模型何时无法验证物理因果关系？" href="https://icml.cc/virtual/2026/poster/63395">Geometric Collapse: When Vision Models Fail to Verify Physical Causality</a></h3>
             <p>Wentao Zhang, <strong>Jinhu Qi</strong>, Weiqiang Jin, Yifei Zhang, Chan-Tong Lam, Irwin King</p>
           </div>
         </div>
@@ -346,7 +380,7 @@
             
           </div>
           <div>
-            <h3><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/725ce5f2b1a8e2e0ac66994e7fefe375-Abstract-Conference.html">RECODE-H: A Benchmark for Research Code Development with Interactive Human Feedback</a></h3>
+            <h3><a data-zh="RECODE-H：基于交互式人工反馈的科研代码开发基准" href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/725ce5f2b1a8e2e0ac66994e7fefe375-Abstract-Conference.html">RECODE-H: A Benchmark for Research Code Development with Interactive Human Feedback</a></h3>
             <p>Chunyu Miao, Henry Peng Zou, Yangning Li, …, <strong>Jinhu Qi</strong>, …, Irwin King, Philip Yu</p>
           </div>
         </div>
@@ -356,10 +390,10 @@
         <div class="cv-paper">
           <div class="cv-venue">
             KDD 2026<br>Agent4IR Workshop
-            <span>Oral</span>
+            <span data-zh="口头报告">Oral</span>
           </div>
           <div>
-            <h3><a href="https://arxiv.org/abs/2603.14987">Beyond Benchmark Islands: Toward Representative Trustworthiness Evaluation for Agentic AI</a></h3>
+            <h3><a data-zh="超越孤立基准：让智能体可信度评测更具代表性" href="https://arxiv.org/abs/2603.14987">Beyond Benchmark Islands: Toward Representative Trustworthiness Evaluation for Agentic AI</a></h3>
             <p><strong>Jinhu Qi</strong>, Yifan Li, Minghao Zhao, Wentao Zhang, Zijian Zhang, Yaoman Li, Irwin King</p>
           </div>
         </div>
@@ -372,7 +406,7 @@
             
           </div>
           <div>
-            <h3><a href="https://doi.org/10.20935/AcadAI8260">Towards Trustworthy Agentic AI: A Comprehensive Survey of Safety, Robustness, Privacy, and System Security</a></h3>
+            <h3><a data-zh="可信智能体综述：安全性、鲁棒性、隐私与系统安全" href="https://doi.org/10.20935/AcadAI8260">Towards Trustworthy Agentic AI: A Comprehensive Survey of Safety, Robustness, Privacy, and System Security</a></h3>
             <p><strong>Jinhu Qi</strong>, Muzhi Li, Jiahong Liu, Yuqin Shu, et al.</p>
           </div>
         </div>
@@ -385,7 +419,7 @@
             
           </div>
           <div>
-            <h3><a href="https://arxiv.org/abs/2610.35083">Ask Before You Answer: A Question-Driven Evidence Reasoning Architecture (QERA) for In-Context Learning</a></h3>
+            <h3><a data-zh="先提问再回答：面向上下文学习的问题驱动证据推理架构" href="https://arxiv.org/abs/2610.35083">Ask Before You Answer: A Question-Driven Evidence Reasoning Architecture (QERA) for In-Context Learning</a></h3>
             <p><strong>Jinhu Qi</strong>, Minda Hu, Wentao Zhang, Zixing Song, Irwin King</p>
           </div>
         </div>
@@ -398,7 +432,7 @@
             
           </div>
           <div>
-            <h3><a href="https://arxiv.org/abs/2607.26977">TREK: A Travel Reasoning and Evaluation Kit for LLM Agents in Complex Trip Planning</a></h3>
+            <h3><a data-zh="TREK：面向复杂旅行规划的语言智能体推理与评测工具包" href="https://arxiv.org/abs/2607.26977">TREK: A Travel Reasoning and Evaluation Kit for LLM Agents in Complex Trip Planning</a></h3>
             <p><strong>Jinhu Qi</strong>, Wentao Zhang, Siu Man Ng, Feiyang Xu, Yanyu Chen, Yaoman Li, Irwin King</p>
           </div>
         </div>
@@ -406,46 +440,70 @@
     </section>
 
     <section class="cv-honors">
-      <h2>Honors &amp; Funding</h2>
+      <h2 data-zh="荣誉与资助">Honors &amp; Funding</h2>
       
-        <div class="cv-line"><span>Selected for the Best Paper Award, DeepSearch Workshop at WSDM 2027</span><span class="dates">Dec 2026</span></div>
+        <div class="cv-line"><span data-zh="入选 WSDM 2027 DeepSearch 研讨会最佳论文奖">Selected for the Best Paper Award, DeepSearch Workshop at WSDM 2027</span><span class="dates">Dec 2026</span></div>
       
-        <div class="cv-line"><span>Contributor to a funded Hong Kong RGC General Research Fund proposal</span><span class="dates">2026</span></div>
+        <div class="cv-line"><span data-zh="参与获资助的香港研究资助局优配研究金项目申请">Contributor to a funded Hong Kong RGC General Research Fund proposal</span><span class="dates">2026</span></div>
       
-        <div class="cv-line"><span>AWS Research Award, Amazon Web Services</span><span class="dates">2025</span></div>
+        <div class="cv-line"><span data-zh="亚马逊云科技 AWS Research Award">AWS Research Award, Amazon Web Services</span><span class="dates">2025</span></div>
       
-        <div class="cv-line"><span>CUHK Postgraduate Studentship</span><span class="dates">2025 – 2029</span></div>
+        <div class="cv-line"><span data-zh="香港中文大学研究生助学金">CUHK Postgraduate Studentship</span><span class="dates">2025 – 2029</span></div>
       
-        <div class="cv-line"><span>Phi Beta Kappa, University of Oregon</span><span class="dates">2022</span></div>
+        <div class="cv-line"><span data-zh="俄勒冈大学 Phi Beta Kappa 荣誉学会">Phi Beta Kappa, University of Oregon</span><span class="dates">2022</span></div>
       
     </section>
 
     <section class="cv-compact">
-      <h2>Teaching &amp; Academic Service</h2>
-      <p><strong>Reviewer</strong> · ICML, ICLR, ACL, EMNLP, KDD and AAAI.</p>
-      <p><strong>Teaching assistant</strong> · CUHK: CSCI 2720 and CSCI 3310 (2025–26). USC: DSCI/ISE 559 and ISE 535 (2022–23).</p>
-      <p><strong>Talks</strong> · Agent4IR Workshop at KDD 2026 (oral) and CUHK CSE Annual Ph.D. Research Presentation.</p>
+      <h2 data-zh="教学与学术服务">Teaching &amp; Academic Service</h2>
+      <p data-zh="审稿人 · ICML、ICLR、ACL、EMNLP、KDD、AAAI。"><strong>Reviewer</strong> · ICML, ICLR, ACL, EMNLP, KDD and AAAI.</p>
+      <p data-zh="助教 · 香港中文大学：CSCI 2720、CSCI 3310（2025–26）；南加州大学：DSCI/ISE 559、ISE 535（2022–23）。"><strong>Teaching assistant</strong> · CUHK: CSCI 2720 and CSCI 3310 (2025–26). USC: DSCI/ISE 559 and ISE 535 (2022–23).</p>
+      <p data-zh="报告 · KDD 2026 Agent4IR 研讨会口头报告、香港中文大学计算机科学与工程学系年度博士研究报告会。"><strong>Talks</strong> · Agent4IR Workshop at KDD 2026 (oral) and CUHK CSE Annual Ph.D. Research Presentation.</p>
     </section>
     <section class="cv-compact">
-      <h2>Technical Skills</h2>
-      <p><strong>Modeling &amp; evaluation</strong> · PyTorch, Transformers, PEFT, SFT, ORPO, DPO, vLLM, retrieval and agent evaluation.</p>
-      <p><strong>Engineering</strong> · Python, C++, SQL, R, Bash, Docker, Git, Linux, CUDA, AWS and multi-GPU training.</p>
+      <h2 data-zh="专业技能">Technical Skills</h2>
+      <p data-zh="建模与评估 · PyTorch、Transformers、PEFT、SFT、ORPO、DPO、vLLM、检索与智能体评估。"><strong>Modeling &amp; evaluation</strong> · PyTorch, Transformers, PEFT, SFT, ORPO, DPO, vLLM, retrieval and agent evaluation.</p>
+      <p data-zh="工程 · Python、C++、SQL、R、Bash、Docker、Git、Linux、CUDA、AWS 及多卡训练。"><strong>Engineering</strong> · Python, C++, SQL, R, Bash, Docker, Git, Linux, CUDA, AWS and multi-GPU training.</p>
     </section>
-    <p class="cv-updated">Updated December 2026</p>
+    <p class="cv-updated" data-zh="更新于 2026 年 12 月">Updated December 2026</p>
   </div>
 </article>
 
 </main>
+<dialog id="site-search" aria-label="Search site" data-label-zh="搜索全站">
+  <div class="command-query">
+    <svg class="icon icon-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+
+    <input id="command-input" type="search" autocomplete="off" spellcheck="false" autofocus
+      role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="command-results"
+      aria-label="Search site" data-label-zh="搜索全站"
+      placeholder="Search papers, projects, people…" data-placeholder-zh="搜索论文、项目、合作者…">
+    <form method="dialog">
+      <button class="icon-button" aria-label="Close search" data-label-zh="关闭搜索"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+</button>
+    </form>
+  </div>
+  <p class="command-status" role="status"></p>
+  <div id="command-results" role="listbox" aria-label="Results" data-label-zh="搜索结果"></div>
+  <div class="command-help">
+    <span><kbd>↑</kbd> <kbd>↓</kbd> <span data-zh="选择">Navigate</span></span>
+    <span><kbd>↵</kbd> <span data-zh="打开">Open</span></span>
+    <span><kbd>Esc</kbd> <span data-zh="关闭">Close</span></span>
+  </div>
+</dialog>
+
+
 <footer class="site-footer">
   <div class="wrap">
     <span>© 2026 Jinhu Qi</span>
     <div class="footer-links">
       <a href="mailto:jhqi25@cse.cuhk.edu.hk">jhqi25@cse.cuhk.edu.hk</a>
-      <a href="https://scholar.google.com/citations?user=chfNrdYAAAAJ&amp;hl=en">Scholar</a>
+      <a href="/card/" data-zh="学术名片">Contact card</a>
+      <a href="https://scholar.google.com/citations?user=chfNrdYAAAAJ&amp;hl=en" data-zh="谷歌学术">Scholar</a>
       <a href="https://github.com/TonyQJH">GitHub</a>
       <a href="https://www.linkedin.com/in/jinhu-qi/">LinkedIn</a>
     </div>
-    <a href="#top" class="icon-button" aria-label="Back to top"><svg class="icon icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>
+    <a href="#top" class="icon-button" aria-label="Back to top" data-label-zh="返回顶部"><svg class="icon icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>
 </a>
   </div>
 </footer>

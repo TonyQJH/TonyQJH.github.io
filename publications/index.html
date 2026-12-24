@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" id="top">
+<html lang="en" id="top" data-index="/site-index.json">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,10 +7,20 @@
   <script>
     const root = document.documentElement;
     root.classList.add('js');
-    let theme;
-    try { theme = localStorage.getItem('jq-theme'); } catch {}
+    let theme, language;
+    try {
+      theme = localStorage.getItem('jq-theme');
+      language = localStorage.getItem('jq-lang');
+    } catch {}
+    const requested = new URLSearchParams(location.search).get('lang');
+    if (requested === 'zh' || requested === 'en') language = requested;
+    root.lang = language === 'zh' ? 'zh-CN' : 'en';
     root.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   </script>
+  
+  
+  
+  
   
   
   
@@ -25,7 +35,7 @@
     </script>
     
   
-  <title>Publications · Jinhu Qi</title>
+  <title data-zh="论文与预印本 · 齐金虎">Publications · Jinhu Qi</title>
   <meta name="description" content="Papers by Jinhu Qi, with publication records, preprints, code and BibTeX citations.">
   <meta name="author" content="Jinhu Qi">
   <link rel="canonical" href="https://jinhuqi.github.io/publications/">
@@ -41,46 +51,67 @@
   <link rel="icon" type="image/svg+xml" href="/assets/art/jq.svg">
   <link rel="preload" as="font" href="/assets/fonts/inter.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="/assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/main.css">
+  
+  <link rel="stylesheet" href="/assets/css/main.css?v=1798097602">
   
   
-  <script defer src="/assets/js/site.js"></script>
+  
+  <link rel="stylesheet" href="/assets/css/galaxy.css?v=1798097602">
+  <script defer src="/assets/js/site.js?v=1798097602"></script>
+  
+    <link rel="stylesheet" href="/assets/css/experiment.css?v=1798097602">
+    <script defer src="/assets/js/experiment.js?v=1798097602"></script>
+  
+  
+  <script defer src="/assets/js/galaxy.js?v=1798097602"></script>
+  
+  
+    <script id="citation-data" type="application/json" data-source="https://raw.githubusercontent.com/TonyQJH/jinhuqi.github.io/master/_data/citations.json">{"profile":"chfNrdYAAAAJ","source":"Google Scholar","as_of":"2026-12-24","papers_as_of":"2026-12-24","total":144,"h_index":7,"i10_index":6,"annual":[{"year":2024,"count":10},{"year":2025,"count":22},{"year":2026,"count":109}],"papers":{"2026-12-18-memory":{"id":"Wp0gIr-vW9MC","count":null},"2026-10-26-qera":{"id":"4DMP91E08xMC","count":null},"2026-10-03-spec2game":{"id":"4TOpqqG69KYC","count":null},"2026-10-01-bid-spo":{"id":"aqlVkmm33-oC","count":null},"2026-08-10-trek":{"id":"KlAtU1dfN6UC","count":2},"2026-08-09-evipath":{"id":"Tyk-4Ss8FVUC","count":6},"2026-08-08-haaf":{"id":"Se3iqnhoufwC","count":2},"2026-07-15-geometric-collapse":{"id":"3fE2CSJIrl8C","count":1},"2026-07-01-cca":{"id":"_kc_bZDykSQC","count":2},"2026-06-09-kaware":{"id":"MXK_kJrjxJIC","count":2},"2026-04-29-trustworthy-agentic-survey":{"id":"8k81kl-MbHgC","count":41},"2026-04-24-recode-h":{"id":"YsMSGLbcyi4C","count":22},"2025-04-28-llm-augmentation-stance":{"id":"9yKSN-GCB0IC","count":9},"2024-09-20-tibet-rag":{"id":"eQOLeE2rZwMC","count":17},"2024-06-01-tibet-llm-system":{"id":"WF5omc3nYNoC","count":11}}}</script>
+    <script defer src="/assets/js/citations.js?v=1798097602"></script>
+  
   <link type="application/atom+xml" rel="alternate" href="https://tonyqjh.github.io/feed.xml" title="Jinhu Qi" />
 </head>
 <body>
-<a href="#main" class="skip">Skip to content</a>
+<a href="#main" class="skip" data-zh="跳至正文">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/">
       <img src="/assets/art/jq.svg" width="42" height="32" alt="">
       Jinhu Qi
     </a>
-    <nav class="site-nav" id="navigation" aria-label="Main">
+    <nav class="site-nav" id="navigation" aria-label="Main" data-label-zh="主导航">
       
-        <a href="/">About</a>
+        <a href="/" data-zh="主页">About</a>
       
-        <a href="/research/">Research</a>
+        <a href="/research/" data-zh="研究">Research</a>
       
-        <a href="/publications/" aria-current="page">Publications</a>
+        <a href="/publications/" data-zh="论文" aria-current="page">Publications</a>
       
-        <a href="/projects/">Projects</a>
+        <a href="/projects/" data-zh="项目">Projects</a>
       
-        <a href="/talks/">Talks</a>
+        <a href="/talks/" data-zh="报告">Talks</a>
       
-        <a href="/teaching/">Teaching</a>
+        <a href="/teaching/" data-zh="教学">Teaching</a>
+      
+        <a href="/card/" data-zh="名片">Card</a>
       
     </nav>
     <div class="tools">
       <a class="cv-link" href="/cv/">
         <svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
- CV
+ <span data-zh="简历">CV</span>
       </a>
-      <button type="button" id="theme" class="icon-button" aria-label="Dark mode" aria-pressed="false">
+      <button type="button" id="open-search" class="icon-button" aria-keyshortcuts="Meta+K Control+K" aria-haspopup="dialog" aria-label="Search site" data-label-zh="搜索全站">
+        <svg class="icon icon-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+<kbd>⌘ K</kbd>
+      </button>
+      <button type="button" id="language" class="icon-button" aria-label="切换到中文" data-label-zh="Switch to English" data-zh="EN">中文</button>
+      <button type="button" id="theme" class="icon-button" aria-label="Dark mode" data-label-zh="深色模式" aria-pressed="false">
         <svg class="icon icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 14.2A9.1 9.1 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11.1 11.1Z"/></svg>
 <svg class="icon icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></svg>
 
       </button>
-      <button type="button" id="menu" class="icon-button" aria-label="Navigation menu" aria-controls="navigation" aria-expanded="false">
+      <button type="button" id="menu" class="icon-button" aria-label="Navigation menu" data-label-zh="导航菜单" aria-controls="navigation" aria-expanded="false">
         <svg class="icon icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h18M3 17h18"/></svg>
 <svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
 
@@ -89,33 +120,230 @@
   </div>
 </header>
 <main id="main" class="wrap" tabindex="-1">
-  <div class="wide">
+  
+
+<div class="wide">
   <header class="page-head">
     
-    <h1>Publications</h1>
+    <h1 data-zh="论文与预印本">Publications</h1>
     
     
   </header>
-  <div><div class="library">
+  <div><div class="library" id="galaxy">
   <div class="filters">
-    <div class="categories" role="group" aria-label="Publication type">
-      <button type="button" data-filter="all" aria-pressed="true">All</button>
-      <button type="button" data-filter="conferences" aria-pressed="false" aria-label="Conferences and workshops">Conferences<span> &amp; workshops</span></button>
-      <button type="button" data-filter="manuscripts" aria-pressed="false">Journals</button>
-      <button type="button" data-filter="preprints" aria-pressed="false">Preprints</button>
+    <div class="categories" role="group" aria-label="Publication type" data-label-zh="论文类型">
+      <button type="button" data-filter="all" aria-pressed="true" data-zh="全部">All</button>
+      <button type="button" data-filter="conferences" aria-pressed="false" aria-label="Conferences and workshops" data-label-zh="会议及研讨会" data-zh="会议及研讨会">Conferences<span> &amp; workshops</span></button>
+      <button type="button" data-filter="manuscripts" aria-pressed="false" data-zh="期刊">Journals</button>
+      <button type="button" data-filter="preprints" aria-pressed="false" data-zh="预印本">Preprints</button>
     </div>
     <label class="search">
       <svg class="icon icon-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
 
-      <input id="paper-query" type="search" aria-label="Search by title, author, venue or year" placeholder="Title, author, venue, year">
+      <input id="paper-query" type="search" aria-label="Search by title, author, venue or year" data-label-zh="搜索论文、作者、会议或年份" placeholder="Title, author, venue, year" data-placeholder-zh="标题、作者、会议或年份">
     </label>
   </div>
   <div class="library-meta">
+    <div class="view-switch js-only" role="group" aria-label="View" data-label-zh="浏览模式">
+      <button type="button" aria-pressed="true" data-view="list" aria-controls="paper-list"><svg class="icon icon-list" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"/></svg>
+ <span data-zh="列表">List</span></button>
+      <button type="button" aria-pressed="false" data-view="galaxy" aria-controls="sky-panel"><svg class="icon icon-galaxy" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="11" ry="5.5" transform="rotate(-36 12 12)"/><path d="M5 2v4M3 4h4m12 14v4m-2-2h4"/></svg>
+ <span data-zh="论文星系">Galaxy</span></button>
+    </div>
     <span role="status" id="result-count">15 works</span>
-    <a class="text-link" href="https://scholar.google.com/citations?user=chfNrdYAAAAJ&amp;hl=en">Google Scholar <svg class="icon icon-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg>
+    <a class="text-link" href="https://scholar.google.com/citations?user=chfNrdYAAAAJ&amp;hl=en"><span data-zh="谷歌学术">Google Scholar</span> <svg class="icon icon-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg>
 </a>
   </div>
 
+  <section id="sky-panel" hidden aria-label="Research galaxy" data-label-zh="论文星系">
+  <div class="stellar-map">
+    <div class="sky" role="group" aria-label="Choose a paper" data-label-zh="选择一篇论文">
+      <svg class="constellations" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <g class="orbits" transform="rotate(-22 50 50)">
+          <ellipse cx="50" cy="50" rx="52" ry="32"/>
+          <ellipse cx="50" cy="50" rx="69" ry="44"/>
+        </g>
+        <g class="edges"></g>
+      </svg>
+      
+      
+        
+        
+        <button type="button" class="star prize"
+          data-key="2026-12-18-memory" data-topic="context"
+          data-x="22" data-y="34"
+          data-related="QERA|CCA|EviPath" aria-controls="star-detail" aria-pressed="false">
+          <span class="star-dot"></span>
+          <span class="star-name">Memory</span>
+        </button>
+      
+        
+        
+        <button type="button" class="star"
+          data-key="2026-10-26-qera" data-topic="context"
+          data-x="12" data-y="13"
+          data-related="CCA" aria-controls="star-detail" aria-pressed="false">
+          <span class="star-dot"></span>
+          <span class="star-name">QERA</span>
+        </button>
+      
+        
+        
+        <button type="button" class="star"
+          data-key="2026-10-03-spec2game" data-topic="evaluation"
+          data-x="43" data-y="69"
+          data-related="RECODE-H|Geometry|CCA" aria-controls="star-detail" aria-pressed="false">
+          <span class="star-dot"></span>
+          <span class="star-name">Spec2Game</span>
+        </button>
+      
+        
+        
+        <button type="button" class="star"
+          data-key="2026-10-01-bid-spo" data-topic="agents"
+          data-x="62" data-y="22"
+          data-related="CCA|KAware|EviPath" aria-controls="star-detail" aria-pressed="false">
+          <span class="star-dot"></span>
+          <span class="star-name">BID-SPO</span>
+        </button>
+      
+        
+        
+        <button type="button" class="star"
+          data-key="2026-07-01-cca" data-topic="context"
+          data-x="40" data-y="12"
+          data-related="EviPath" aria-controls="star-detail" aria-pressed="false">
+          <span class="star-dot"></span>
+          <span class="star-name">CCA</span>
+        </button>
+      
+        
+        
+        <button type="button" class="star"
+          data-key="2026-08-10-trek" data-topic="agents"
+          data-x="86" data-y="12"
+          data-related="CCA|KAware|HAAF" aria-controls="star-detail" aria-pressed="false">
+          <span class="star-dot"></span>
+          <span class="star-name">TREK</span>
+        </button>
+      
+        
+        
+        <button type="button" class="star"
+          data-key="2026-08-09-evipath" data-topic="retrieval"
+          data-x="40" data-y="47"
+          data-related="Tibet RAG|KAware" aria-controls="star-detail" aria-pressed="false">
+          <span class="star-dot"></span>
+          <span class="star-name">EviPath</span>
+        </button>
+      
+        
+        
+        <button type="button" class="star"
+          data-key="2026-08-08-haaf" data-topic="evaluation"
+          data-x="87" data-y="60"
+          data-related="Trust AI|KAware|RECODE-H" aria-controls="star-detail" aria-pressed="false">
+          <span class="star-dot"></span>
+          <span class="star-name">HAAF</span>
+        </button>
+      
+        
+        
+        <button type="button" class="star"
+          data-key="2026-07-15-geometric-collapse" data-topic="evaluation"
+          data-x="43" data-y="88"
+          data-related="Trust AI" aria-controls="star-detail" aria-pressed="false">
+          <span class="star-dot"></span>
+          <span class="star-name">Geometry</span>
+        </button>
+      
+        
+        
+        <button type="button" class="star"
+          data-key="2026-06-09-kaware" data-topic="agents"
+          data-x="82" data-y="36"
+          data-related="Trust AI" aria-controls="star-detail" aria-pressed="false">
+          <span class="star-dot"></span>
+          <span class="star-name">KAware</span>
+        </button>
+      
+        
+        
+        <button type="button" class="star"
+          data-key="2026-04-29-trustworthy-agentic-survey" data-topic="evaluation"
+          data-x="62" data-y="50"
+          data-related="Stance|RECODE-H" aria-controls="star-detail" aria-pressed="false">
+          <span class="star-dot"></span>
+          <span class="star-name">Trust AI</span>
+        </button>
+      
+        
+        
+        <button type="button" class="star"
+          data-key="2026-04-24-recode-h" data-topic="agents"
+          data-x="85" data-y="86"
+          data-related="KAware" aria-controls="star-detail" aria-pressed="false">
+          <span class="star-dot"></span>
+          <span class="star-name">RECODE-H</span>
+        </button>
+      
+        
+        
+        <button type="button" class="star"
+          data-key="2025-04-28-llm-augmentation-stance" data-topic="evaluation"
+          data-x="62" data-y="75"
+          data-related="Tibet LLM" aria-controls="star-detail" aria-pressed="false">
+          <span class="star-dot"></span>
+          <span class="star-name">Stance</span>
+        </button>
+      
+        
+        
+        <button type="button" class="star"
+          data-key="2024-09-20-tibet-rag" data-topic="retrieval"
+          data-x="12" data-y="57"
+          data-related="Tibet LLM|Memory" aria-controls="star-detail" aria-pressed="false">
+          <span class="star-dot"></span>
+          <span class="star-name">Tibet RAG</span>
+        </button>
+      
+        
+        
+        <button type="button" class="star"
+          data-key="2024-06-01-tibet-llm-system" data-topic="retrieval"
+          data-x="24" data-y="79"
+          data-related="EviPath" aria-controls="star-detail" aria-pressed="false">
+          <span class="star-dot"></span>
+          <span class="star-name">Tibet LLM</span>
+        </button>
+      
+    </div>
+    <div id="star-detail" aria-live="polite" aria-atomic="true">
+      <div class="star-topic"></div>
+      <h2><a class="star-title" href="/publications/"></a></h2>
+      <p class="star-venue"></p>
+      <p class="star-finding"></p>
+      <div class="star-actions">
+        <span class="star-count"></span>
+        <a class="text-link" href="/publications/"><span data-zh="查看详情">Details</span> <svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+</a>
+      </div>
+    </div>
+  </div>
+  <div class="sky-legend">
+    <span data-topic="context" data-zh="上下文与记忆">Context &amp; memory</span>
+    <span data-topic="agents" data-zh="智能体与规划">Agents &amp; planning</span>
+    <span data-topic="retrieval" data-zh="检索与知识">Retrieval &amp; knowledge</span>
+    <span data-topic="evaluation" data-zh="可信度与评测">Trust &amp; evaluation</span>
+    <span class="prize" data-zh="最佳论文奖">Best Paper Award</span>
+  </div>
+  <p class="sky-caption">
+    <span data-zh="星点大小表示被引量，空心表示未显示计数。连线表示研究主题关联，不代表互相引用。">Size reflects citations; hollow stars have no reported count. Lines indicate shared research themes, not citations.</span>
+    <a href="https://scholar.google.com/citations?user=chfNrdYAAAAJ&amp;hl=en">Scholar · <span data-snapshot-date="papers">2026-12-24</span></a>
+  </p>
+</section>
+
+  <div id="paper-list">
   
   
     <section class="year-group">
@@ -123,25 +351,33 @@
       <div>
         
           
-<article class="paper" data-category="conferences">
+
+
+<article class="paper" data-category="conferences" data-paper="2026-12-18-memory"
+  data-keywords="When Does Reranking Resolve Conflicts in Conversational Memory? Memory 什么时候重排序能解决对话记忆中的冲突？ A reranker can find the right conversation and still choose the wrong version of a fact. 找到了相关对话，不代表重排序器能选对用户问的那个时间点。 DeepSearch: 1st Workshop on Deep Search and Research Agents for the Web at WSDM 2027">
   
   <div class="paper-body">
     <div class="venue">
       <a href="https://wsdm-agent.github.io/1st-DeepSearch-Workshop-WSDM-2027/index.html">WSDM 2027 · DeepSearch Workshop</a>
       
         <span class="distinction"><svg class="icon icon-award" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="6.5"/><path d="M7.5 13 5 22l7-3 7 3-2.5-9M12 6v5M9.5 8.5h5"/></svg>
- Best Paper Award</span>
+ <span data-zh="最佳论文奖">Best Paper Award</span></span>
       
     </div>
-    <h3><a href="/publication/2026-12-18-memory">When Does Reranking Resolve Conflicts in Conversational Memory?</a></h3>
+    <h3><a href="/publication/2026-12-18-memory" data-zh="什么时候重排序能解决对话记忆中的冲突？">When Does Reranking Resolve Conflicts in Conversational Memory?</a></h3>
+    <p class="finding" data-zh="找到了相关对话，不代表重排序器能选对用户问的那个时间点。">A reranker can find the right conversation and still choose the wrong version of a fact.</p>
     <p class="authors"><strong>Jinhu Qi</strong>, Wentao Zhang, Bingguang Hao, Irwin King</p>
-    <p class="muted small">Jinhu Qi and Wentao Zhang contributed equally.</p>
+    <p class="muted small" data-zh="Jinhu Qi 与 Wentao Zhang 为共同第一作者。">Jinhu Qi and Wentao Zhang contributed equally.</p>
     
 
 
 <div class="paper-links">
+  
+    <button class="demo-button js-only" type="button" data-experiment aria-haspopup="dialog"><svg class="icon icon-play" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></svg>
+ <span data-zh="体验日期互换实验">Try the experiment</span></button>
+  
   <a href="https://arxiv.org/abs/2612.30091"><svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
- Paper</a>
+ <span data-zh="论文">Paper</span></a>
   
     
   
@@ -152,7 +388,7 @@
 <dialog id="cite-publication-2026-12-18-memory" aria-label="BibTeX citation for When Does Reranking Resolve Conflicts in Conversational Memory?">
   <form method="dialog">
     <strong>BibTeX</strong>
-    <button class="icon-button" aria-label="Close citation"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    <button class="icon-button" aria-label="Close citation" data-label-zh="关闭引用"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
 </button>
   </form>
   <pre tabindex="0">@misc{qi2026memory,
@@ -166,7 +402,7 @@
 }</pre>
   <div class="copy-row">
     <span role="status"></span>
-    <button class="primary" type="button" data-copy>Copy BibTeX</button>
+    <button class="primary" type="button" data-copy data-zh="复制 BibTeX">Copy BibTeX</button>
   </div>
 </dialog>
 
@@ -175,22 +411,27 @@
 
         
           
-<article class="paper" data-category="preprints">
+
+
+<article class="paper" data-category="preprints" data-paper="2026-10-26-qera"
+  data-keywords="Ask Before You Answer: A Question-Driven Evidence Reasoning Architecture (QERA) for In-Context Learning QERA 先提问再回答：面向上下文学习的问题驱动证据推理架构 Asking targeted questions before drafting raised average task success from 14.6% to 21.0% on CL-bench Life. 在 CL-bench Life 上，先围绕历史对话提问再作答，平均任务通过率从 14.6% 提高到 21.0%。 arXiv:2610.35083 (preprint)">
   
   <div class="paper-body">
     <div class="venue preprint">
       arXiv 2026 · Preprint
       
     </div>
-    <h3><a href="/publication/2026-10-26-qera">Ask Before You Answer: A Question-Driven Evidence Reasoning Architecture (QERA) for In-Context Learning</a></h3>
+    <h3><a href="/publication/2026-10-26-qera" data-zh="先提问再回答：面向上下文学习的问题驱动证据推理架构">Ask Before You Answer: A Question-Driven Evidence Reasoning Architecture (QERA) for In-Context Learning</a></h3>
+    <p class="finding" data-zh="在 CL-bench Life 上，先围绕历史对话提问再作答，平均任务通过率从 14.6% 提高到 21.0%。">Asking targeted questions before drafting raised average task success from 14.6% to 21.0% on CL-bench Life.</p>
     <p class="authors"><strong>Jinhu Qi</strong>, Minda Hu, Wentao Zhang, Zixing Song, Irwin King</p>
     
     
 
 
 <div class="paper-links">
+  
   <a href="https://arxiv.org/abs/2610.35083"><svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
- Paper</a>
+ <span data-zh="论文">Paper</span></a>
   
     
   
@@ -201,7 +442,7 @@
 <dialog id="cite-publication-2026-10-26-qera" aria-label="BibTeX citation for Ask Before You Answer: A Question-Driven Evidence Reasoning Architecture (QERA) for In-Context Learning">
   <form method="dialog">
     <strong>BibTeX</strong>
-    <button class="icon-button" aria-label="Close citation"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    <button class="icon-button" aria-label="Close citation" data-label-zh="关闭引用"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
 </button>
   </form>
   <pre tabindex="0">@misc{qi2026qera,
@@ -214,7 +455,7 @@
 }</pre>
   <div class="copy-row">
     <span role="status"></span>
-    <button class="primary" type="button" data-copy>Copy BibTeX</button>
+    <button class="primary" type="button" data-copy data-zh="复制 BibTeX">Copy BibTeX</button>
   </div>
 </dialog>
 
@@ -223,22 +464,27 @@
 
         
           
-<article class="paper" data-category="preprints">
+
+
+<article class="paper" data-category="preprints" data-paper="2026-10-03-spec2game"
+  data-keywords="Spec2Game: Can LLMs Generate Complete Playable Games from Detailed Specifications? Spec2Game Spec2Game：大语言模型能否根据详细规范生成完整可玩的游戏？ Generated programs often ran, but models struggled to implement the specified rules and end conditions. 代码能运行并不代表实现了完整规范，模型尤其容易遗漏交互规则和结束条件。 arXiv:2610.04253 (preprint)">
   
   <div class="paper-body">
     <div class="venue preprint">
       arXiv 2026 · Preprint
       
     </div>
-    <h3><a href="/publication/2026-10-03-spec2game">Spec2Game: Can LLMs Generate Complete Playable Games from Detailed Specifications?</a></h3>
+    <h3><a href="/publication/2026-10-03-spec2game" data-zh="Spec2Game：大语言模型能否根据详细规范生成完整可玩的游戏？">Spec2Game: Can LLMs Generate Complete Playable Games from Detailed Specifications?</a></h3>
+    <p class="finding" data-zh="代码能运行并不代表实现了完整规范，模型尤其容易遗漏交互规则和结束条件。">Generated programs often ran, but models struggled to implement the specified rules and end conditions.</p>
     <p class="authors">Yixue Cai, Yuzhe Zhao, Hanxiang Chao, Qingsen Ma, Ziheng Xiong, <strong>Jinhu Qi</strong>, Irwin King</p>
     
     
 
 
 <div class="paper-links">
+  
   <a href="https://arxiv.org/abs/2610.04253"><svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
- Paper</a>
+ <span data-zh="论文">Paper</span></a>
   
     
   
@@ -249,7 +495,7 @@
 <dialog id="cite-publication-2026-10-03-spec2game" aria-label="BibTeX citation for Spec2Game: Can LLMs Generate Complete Playable Games from Detailed Specifications?">
   <form method="dialog">
     <strong>BibTeX</strong>
-    <button class="icon-button" aria-label="Close citation"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    <button class="icon-button" aria-label="Close citation" data-label-zh="关闭引用"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
 </button>
   </form>
   <pre tabindex="0">@misc{cai2026spec2game,
@@ -262,7 +508,7 @@
 }</pre>
   <div class="copy-row">
     <span role="status"></span>
-    <button class="primary" type="button" data-copy>Copy BibTeX</button>
+    <button class="primary" type="button" data-copy data-zh="复制 BibTeX">Copy BibTeX</button>
   </div>
 </dialog>
 
@@ -271,22 +517,27 @@
 
         
           
-<article class="paper" data-category="conferences">
+
+
+<article class="paper" data-category="conferences" data-paper="2026-10-01-bid-spo"
+  data-keywords="BID-SPO: Rethinking Multi-Agent Prompt Optimization as Information Contracting via Bidding-based Shapley Values BID-SPO BID-SPO：把多智能体提示优化视为信息契约问题 Making handoffs explicit helps separate reasoning errors from incompatible inputs and outputs between agents. 显式描述智能体之间的交接要求，可以区分推理错误和输入输出不匹配。 Findings of the Association for Computational Linguistics: EMNLP 2026">
   
   <div class="paper-body">
     <div class="venue">
       EMNLP 2026 Findings
       
     </div>
-    <h3><a href="/publication/2026-10-01-bid-spo">BID-SPO: Rethinking Multi-Agent Prompt Optimization as Information Contracting via Bidding-based Shapley Values</a></h3>
+    <h3><a href="/publication/2026-10-01-bid-spo" data-zh="BID-SPO：把多智能体提示优化视为信息契约问题">BID-SPO: Rethinking Multi-Agent Prompt Optimization as Information Contracting via Bidding-based Shapley Values</a></h3>
+    <p class="finding" data-zh="显式描述智能体之间的交接要求，可以区分推理错误和输入输出不匹配。">Making handoffs explicit helps separate reasoning errors from incompatible inputs and outputs between agents.</p>
     <p class="authors">Weiqiang Jin, Yuxin Cheng, Tingting Sun, Shixiang Tang, Jing Gao, <strong>Jinhu Qi</strong>, Wentao Zhang, Junli Wang, Biao Zhao, Guoshuai Zhao, Guang Yang</p>
     
     
 
 
 <div class="paper-links">
+  
   <a href="https://aclanthology.org/2026.findings-emnlp.239/"><svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
- Paper</a>
+ <span data-zh="论文">Paper</span></a>
   
     
   
@@ -297,7 +548,7 @@
 <dialog id="cite-publication-2026-10-01-bid-spo" aria-label="BibTeX citation for BID-SPO: Rethinking Multi-Agent Prompt Optimization as Information Contracting via Bidding-based Shapley Values">
   <form method="dialog">
     <strong>BibTeX</strong>
-    <button class="icon-button" aria-label="Close citation"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    <button class="icon-button" aria-label="Close citation" data-label-zh="关闭引用"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
 </button>
   </form>
   <pre tabindex="0">@inproceedings{jin2026bidspo,
@@ -310,7 +561,7 @@
 }</pre>
   <div class="copy-row">
     <span role="status"></span>
-    <button class="primary" type="button" data-copy>Copy BibTeX</button>
+    <button class="primary" type="button" data-copy data-zh="复制 BibTeX">Copy BibTeX</button>
   </div>
 </dialog>
 
@@ -319,35 +570,40 @@
 
         
           
-<article class="paper" data-category="conferences">
+
+
+<article class="paper" data-category="conferences" data-paper="2026-07-01-cca"
+  data-keywords="Compile, Don&#39;t Memorize: A Context Compilation Architecture (CCA) for In-Context Learning CCA 编译而非记忆：用于上下文学习的上下文编译架构 Compiling instructions into explicit rules improved all four models on CL-bench without changing their weights. 把长文档编译为显式规则，无需更新权重，就能提升四个模型在 CL-bench 上的表现。 Findings of the Association for Computational Linguistics: EMNLP 2026">
   
   <div class="paper-body">
     <div class="venue">
       EMNLP 2026 Findings
       
     </div>
-    <h3><a href="/publication/2026-07-01-cca">Compile, Don&#39;t Memorize: A Context Compilation Architecture (CCA) for In-Context Learning</a></h3>
+    <h3><a href="/publication/2026-07-01-cca" data-zh="编译而非记忆：用于上下文学习的上下文编译架构">Compile, Don&#39;t Memorize: A Context Compilation Architecture (CCA) for In-Context Learning</a></h3>
+    <p class="finding" data-zh="把长文档编译为显式规则，无需更新权重，就能提升四个模型在 CL-bench 上的表现。">Compiling instructions into explicit rules improved all four models on CL-bench without changing their weights.</p>
     <p class="authors"><strong>Jinhu Qi</strong>, Minda Hu, Wentao Zhang, Weiqiang Jin, Yanyu Chen, Junli Wang, Irwin King</p>
     
     
 
 
 <div class="paper-links">
+  
   <a href="https://aclanthology.org/2026.findings-emnlp.1123/"><svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
- Paper</a>
+ <span data-zh="论文">Paper</span></a>
   
     <a href="https://arxiv.org/abs/2609.00759">arXiv <svg class="icon icon-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg>
 </a>
   
   <a href="https://github.com/TonyQJH/cca-emnlp2026"><svg class="icon icon-github" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.57.1.78-.25.78-.56v-2.15c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.09 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.09-.12-.3-.51-1.47.11-3.05 0 0 .97-.31 3.16 1.18a11.1 11.1 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.05.74.81 1.19 1.84 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.14c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
- Code</a>
+ <span data-zh="代码">Code</span></a>
   <button type="button" data-cite="cite-publication-2026-07-01-cca" aria-haspopup="dialog"><svg class="icon icon-cite" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3C3 3 9 12 3 12c6 0 0 9 6 9M15 3c6 0 0 9 6 9-6 0 0 9-6 9"/></svg>
  BibTeX</button>
 </div>
 <dialog id="cite-publication-2026-07-01-cca" aria-label="BibTeX citation for Compile, Don&#39;t Memorize: A Context Compilation Architecture (CCA) for In-Context Learning">
   <form method="dialog">
     <strong>BibTeX</strong>
-    <button class="icon-button" aria-label="Close citation"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    <button class="icon-button" aria-label="Close citation" data-label-zh="关闭引用"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
 </button>
   </form>
   <pre tabindex="0">@inproceedings{qi2026cca,
@@ -360,7 +616,7 @@
 }</pre>
   <div class="copy-row">
     <span role="status"></span>
-    <button class="primary" type="button" data-copy>Copy BibTeX</button>
+    <button class="primary" type="button" data-copy data-zh="复制 BibTeX">Copy BibTeX</button>
   </div>
 </dialog>
 
@@ -369,34 +625,39 @@
 
         
           
-<article class="paper" data-category="preprints">
+
+
+<article class="paper" data-category="preprints" data-paper="2026-08-10-trek"
+  data-keywords="TREK: A Travel Reasoning and Evaluation Kit for LLM Agents in Complex Trip Planning TREK TREK：面向复杂旅行规划的语言智能体推理与评测工具包 The strongest of 15 agents produced a fully feasible itinerary for only 46.2% of solvable trips. 在有解的旅行规划任务上，15 个智能体中最好的一个也只能让 46.2% 的行程满足全部约束。 arXiv:2607.26977 (preprint)">
   
   <div class="paper-body">
     <div class="venue preprint">
       arXiv 2026 · Preprint
       
     </div>
-    <h3><a href="/publication/2026-08-10-trek">TREK: A Travel Reasoning and Evaluation Kit for LLM Agents in Complex Trip Planning</a></h3>
+    <h3><a href="/publication/2026-08-10-trek" data-zh="TREK：面向复杂旅行规划的语言智能体推理与评测工具包">TREK: A Travel Reasoning and Evaluation Kit for LLM Agents in Complex Trip Planning</a></h3>
+    <p class="finding" data-zh="在有解的旅行规划任务上，15 个智能体中最好的一个也只能让 46.2% 的行程满足全部约束。">The strongest of 15 agents produced a fully feasible itinerary for only 46.2% of solvable trips.</p>
     <p class="authors"><strong>Jinhu Qi</strong>, Wentao Zhang, Siu Man Ng, Feiyang Xu, Yanyu Chen, Yaoman Li, Irwin King</p>
     
     
 
 
 <div class="paper-links">
+  
   <a href="https://arxiv.org/abs/2607.26977"><svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
- Paper</a>
+ <span data-zh="论文">Paper</span></a>
   
     
   
   <a href="https://github.com/TonyQJH/TREK-A-Travel-Reasoning-and-Evaluation-Kit-for-LLM-Agents-in-Complex-Trip-Planning"><svg class="icon icon-github" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.57.1.78-.25.78-.56v-2.15c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.09 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.09-.12-.3-.51-1.47.11-3.05 0 0 .97-.31 3.16 1.18a11.1 11.1 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.05.74.81 1.19 1.84 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.14c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
- Code</a>
+ <span data-zh="代码">Code</span></a>
   <button type="button" data-cite="cite-publication-2026-08-10-trek" aria-haspopup="dialog"><svg class="icon icon-cite" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3C3 3 9 12 3 12c6 0 0 9 6 9M15 3c6 0 0 9 6 9-6 0 0 9-6 9"/></svg>
  BibTeX</button>
 </div>
 <dialog id="cite-publication-2026-08-10-trek" aria-label="BibTeX citation for TREK: A Travel Reasoning and Evaluation Kit for LLM Agents in Complex Trip Planning">
   <form method="dialog">
     <strong>BibTeX</strong>
-    <button class="icon-button" aria-label="Close citation"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    <button class="icon-button" aria-label="Close citation" data-label-zh="关闭引用"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
 </button>
   </form>
   <pre tabindex="0">@misc{qi2026trek,
@@ -409,7 +670,7 @@
 }</pre>
   <div class="copy-row">
     <span role="status"></span>
-    <button class="primary" type="button" data-copy>Copy BibTeX</button>
+    <button class="primary" type="button" data-copy data-zh="复制 BibTeX">Copy BibTeX</button>
   </div>
 </dialog>
 
@@ -418,35 +679,40 @@
 
         
           
-<article class="paper" data-category="conferences">
+
+
+<article class="paper" data-category="conferences" data-paper="2026-08-09-evipath"
+  data-keywords="From Evidence to Trajectory: Abductive Reasoning Path Synthesis for Retrieval-Augmented Generation Agents Development EviPath 从证据到轨迹：为检索增强生成智能体合成溯因推理路径 Training on 265,000 evidence-derived trajectories improved an 8B model’s exact match score by 14.7 percentage points. 使用从证据反推的 26.5 万条轨迹训练后，8B 模型的精确匹配分数提高了 14.7 个百分点。 ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD 2026), Research Track — Oral">
   
   <div class="paper-body">
     <div class="venue">
       KDD 2026
-      <span class="award">Oral</span>
+      <span class="award" data-zh="口头报告">Oral</span>
     </div>
-    <h3><a href="/publication/2026-08-09-evipath">From Evidence to Trajectory: Abductive Reasoning Path Synthesis for Retrieval-Augmented Generation Agents Development</a></h3>
+    <h3><a href="/publication/2026-08-09-evipath" data-zh="从证据到轨迹：为检索增强生成智能体合成溯因推理路径">From Evidence to Trajectory: Abductive Reasoning Path Synthesis for Retrieval-Augmented Generation Agents Development</a></h3>
+    <p class="finding" data-zh="使用从证据反推的 26.5 万条轨迹训练后，8B 模型的精确匹配分数提高了 14.7 个百分点。">Training on 265,000 evidence-derived trajectories improved an 8B model’s exact match score by 14.7 percentage points.</p>
     <p class="authors">Muzhi Li, <strong>Jinhu Qi</strong>, Yihong Wu, Minghao Zhao, Liheng Ma, Yifan Li, Xinyu Wang, Zhenghan Tai, Zixing Song, Yingxue Zhang, Ho-fung Leung, Irwin King</p>
     
     
 
 
 <div class="paper-links">
+  
   <a href="https://doi.org/10.1145/3770855.3817782"><svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
- Paper</a>
+ <span data-zh="论文">Paper</span></a>
   
     <a href="https://arxiv.org/abs/2509.23071">arXiv <svg class="icon icon-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg>
 </a>
   
   <a href="https://github.com/RaynorLEE/EviPath"><svg class="icon icon-github" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.57.1.78-.25.78-.56v-2.15c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.09 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.09-.12-.3-.51-1.47.11-3.05 0 0 .97-.31 3.16 1.18a11.1 11.1 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.05.74.81 1.19 1.84 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.14c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
- Code</a>
+ <span data-zh="代码">Code</span></a>
   <button type="button" data-cite="cite-publication-2026-08-09-evipath" aria-haspopup="dialog"><svg class="icon icon-cite" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3C3 3 9 12 3 12c6 0 0 9 6 9M15 3c6 0 0 9 6 9-6 0 0 9-6 9"/></svg>
  BibTeX</button>
 </div>
 <dialog id="cite-publication-2026-08-09-evipath" aria-label="BibTeX citation for From Evidence to Trajectory: Abductive Reasoning Path Synthesis for Retrieval-Augmented Generation Agents Development">
   <form method="dialog">
     <strong>BibTeX</strong>
-    <button class="icon-button" aria-label="Close citation"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    <button class="icon-button" aria-label="Close citation" data-label-zh="关闭引用"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
 </button>
   </form>
   <pre tabindex="0">@inproceedings{li2026evipath,
@@ -459,7 +725,7 @@
 }</pre>
   <div class="copy-row">
     <span role="status"></span>
-    <button class="primary" type="button" data-copy>Copy BibTeX</button>
+    <button class="primary" type="button" data-copy data-zh="复制 BibTeX">Copy BibTeX</button>
   </div>
 </dialog>
 
@@ -468,34 +734,39 @@
 
         
           
-<article class="paper" data-category="conferences">
+
+
+<article class="paper" data-category="conferences" data-paper="2026-08-08-haaf"
+  data-keywords="Beyond Benchmark Islands: Toward Representative Trustworthiness Evaluation for Agentic AI HAAF 超越孤立基准：让智能体可信度评测更具代表性 In a 13-model pilot, a 40-scenario subset largely preserved the full benchmark’s ranking (Kendall’s τ = 0.890). 在 13 个模型的试验中，40 个场景构成的子集基本保留了完整基准的排序，Kendall τ 为 0.890。 KDD 2026 Workshop on Agent4IR — Oral">
   
   <div class="paper-body">
     <div class="venue">
       KDD 2026 · Agent4IR Workshop
-      <span class="award">Oral</span>
+      <span class="award" data-zh="口头报告">Oral</span>
     </div>
-    <h3><a href="/publication/2026-08-08-haaf">Beyond Benchmark Islands: Toward Representative Trustworthiness Evaluation for Agentic AI</a></h3>
+    <h3><a href="/publication/2026-08-08-haaf" data-zh="超越孤立基准：让智能体可信度评测更具代表性">Beyond Benchmark Islands: Toward Representative Trustworthiness Evaluation for Agentic AI</a></h3>
+    <p class="finding" data-zh="在 13 个模型的试验中，40 个场景构成的子集基本保留了完整基准的排序，Kendall τ 为 0.890。">In a 13-model pilot, a 40-scenario subset largely preserved the full benchmark’s ranking (Kendall’s τ = 0.890).</p>
     <p class="authors"><strong>Jinhu Qi</strong>, Yifan Li, Minghao Zhao, Wentao Zhang, Zijian Zhang, Yaoman Li, Irwin King</p>
     
     
 
 
 <div class="paper-links">
+  
   <a href="https://arxiv.org/abs/2603.14987"><svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
- Paper</a>
+ <span data-zh="论文">Paper</span></a>
   
     
   
   <a href="https://github.com/TonyQJH/haaf-pilot"><svg class="icon icon-github" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.57.1.78-.25.78-.56v-2.15c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.09 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.09-.12-.3-.51-1.47.11-3.05 0 0 .97-.31 3.16 1.18a11.1 11.1 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.05.74.81 1.19 1.84 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.14c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
- Code</a>
+ <span data-zh="代码">Code</span></a>
   <button type="button" data-cite="cite-publication-2026-08-08-haaf" aria-haspopup="dialog"><svg class="icon icon-cite" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3C3 3 9 12 3 12c6 0 0 9 6 9M15 3c6 0 0 9 6 9-6 0 0 9-6 9"/></svg>
  BibTeX</button>
 </div>
 <dialog id="cite-publication-2026-08-08-haaf" aria-label="BibTeX citation for Beyond Benchmark Islands: Toward Representative Trustworthiness Evaluation for Agentic AI">
   <form method="dialog">
     <strong>BibTeX</strong>
-    <button class="icon-button" aria-label="Close citation"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    <button class="icon-button" aria-label="Close citation" data-label-zh="关闭引用"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
 </button>
   </form>
   <pre tabindex="0">@inproceedings{qi2026haaf,
@@ -507,7 +778,7 @@
 }</pre>
   <div class="copy-row">
     <span role="status"></span>
-    <button class="primary" type="button" data-copy>Copy BibTeX</button>
+    <button class="primary" type="button" data-copy data-zh="复制 BibTeX">Copy BibTeX</button>
   </div>
 </dialog>
 
@@ -516,22 +787,27 @@
 
         
           
-<article class="paper" data-category="conferences">
+
+
+<article class="paper" data-category="conferences" data-paper="2026-07-15-geometric-collapse"
+  data-keywords="Geometric Collapse: When Vision Models Fail to Verify Physical Causality Geometry 几何坍塌：视觉模型何时无法验证物理因果关系？ Physically inconsistent edges disrupted depth predictions up to 3.2 times more than energy-matched noise. 物理上不合理的边缘线索对深度预测造成的干扰，最高达到同等能量噪声的 3.2 倍。 International Conference on Machine Learning (ICML 2026)">
   
   <div class="paper-body">
     <div class="venue">
       ICML 2026
       
     </div>
-    <h3><a href="/publication/2026-07-15-geometric-collapse">Geometric Collapse: When Vision Models Fail to Verify Physical Causality</a></h3>
+    <h3><a href="/publication/2026-07-15-geometric-collapse" data-zh="几何坍塌：视觉模型何时无法验证物理因果关系？">Geometric Collapse: When Vision Models Fail to Verify Physical Causality</a></h3>
+    <p class="finding" data-zh="物理上不合理的边缘线索对深度预测造成的干扰，最高达到同等能量噪声的 3.2 倍。">Physically inconsistent edges disrupted depth predictions up to 3.2 times more than energy-matched noise.</p>
     <p class="authors">Wentao Zhang, <strong>Jinhu Qi</strong>, Weiqiang Jin, Yifei Zhang, Chan-Tong Lam, Irwin King</p>
     
     
 
 
 <div class="paper-links">
+  
   <a href="https://icml.cc/virtual/2026/poster/63395"><svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
- Paper</a>
+ <span data-zh="论文">Paper</span></a>
   
     <a href="https://arxiv.org/abs/2607.06871">arXiv <svg class="icon icon-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg>
 </a>
@@ -543,7 +819,7 @@
 <dialog id="cite-publication-2026-07-15-geometric-collapse" aria-label="BibTeX citation for Geometric Collapse: When Vision Models Fail to Verify Physical Causality">
   <form method="dialog">
     <strong>BibTeX</strong>
-    <button class="icon-button" aria-label="Close citation"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    <button class="icon-button" aria-label="Close citation" data-label-zh="关闭引用"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
 </button>
   </form>
   <pre tabindex="0">@inproceedings{zhang2026geometriccollapse,
@@ -555,7 +831,7 @@
 }</pre>
   <div class="copy-row">
     <span role="status"></span>
-    <button class="primary" type="button" data-copy>Copy BibTeX</button>
+    <button class="primary" type="button" data-copy data-zh="复制 BibTeX">Copy BibTeX</button>
   </div>
 </dialog>
 
@@ -564,34 +840,39 @@
 
         
           
-<article class="paper" data-category="preprints">
+
+
+<article class="paper" data-category="preprints" data-paper="2026-06-09-kaware"
+  data-keywords="From Knowing to Acting: Benchmarking Self-Awareness Capability of LLM Agents KAware 从认知到行动：评测语言智能体的自我认知能力 Agents often called tools unnecessarily even when they said they could answer on their own. 即使智能体判断自己能独立回答，它仍可能不必要地调用外部工具。 arXiv:2606.20661 (preprint)">
   
   <div class="paper-body">
     <div class="venue preprint">
       arXiv 2026 · Preprint
       
     </div>
-    <h3><a href="/publication/2026-06-09-kaware">From Knowing to Acting: Benchmarking Self-Awareness Capability of LLM Agents</a></h3>
+    <h3><a href="/publication/2026-06-09-kaware" data-zh="从认知到行动：评测语言智能体的自我认知能力">From Knowing to Acting: Benchmarking Self-Awareness Capability of LLM Agents</a></h3>
+    <p class="finding" data-zh="即使智能体判断自己能独立回答，它仍可能不必要地调用外部工具。">Agents often called tools unnecessarily even when they said they could answer on their own.</p>
     <p class="authors">Yifan Li, Shengbin Yue, Boyu Feng, <strong>Jinhu Qi</strong>, Bo Ke, Zixing Song, Hongru Wang, Zhongyu Wei, Irwin King</p>
     
     
 
 
 <div class="paper-links">
+  
   <a href="https://arxiv.org/abs/2606.20661"><svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
- Paper</a>
+ <span data-zh="论文">Paper</span></a>
   
     
   
   <a href="https://github.com/AI-Santiago/KAware"><svg class="icon icon-github" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.57.1.78-.25.78-.56v-2.15c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.09 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.09-.12-.3-.51-1.47.11-3.05 0 0 .97-.31 3.16 1.18a11.1 11.1 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.05.74.81 1.19 1.84 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.14c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
- Code</a>
+ <span data-zh="代码">Code</span></a>
   <button type="button" data-cite="cite-publication-2026-06-09-kaware" aria-haspopup="dialog"><svg class="icon icon-cite" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3C3 3 9 12 3 12c6 0 0 9 6 9M15 3c6 0 0 9 6 9-6 0 0 9-6 9"/></svg>
  BibTeX</button>
 </div>
 <dialog id="cite-publication-2026-06-09-kaware" aria-label="BibTeX citation for From Knowing to Acting: Benchmarking Self-Awareness Capability of LLM Agents">
   <form method="dialog">
     <strong>BibTeX</strong>
-    <button class="icon-button" aria-label="Close citation"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    <button class="icon-button" aria-label="Close citation" data-label-zh="关闭引用"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
 </button>
   </form>
   <pre tabindex="0">@misc{li2026kaware,
@@ -604,7 +885,7 @@
 }</pre>
   <div class="copy-row">
     <span role="status"></span>
-    <button class="primary" type="button" data-copy>Copy BibTeX</button>
+    <button class="primary" type="button" data-copy data-zh="复制 BibTeX">Copy BibTeX</button>
   </div>
 </dialog>
 
@@ -613,22 +894,27 @@
 
         
           
-<article class="paper" data-category="manuscripts">
+
+
+<article class="paper" data-category="manuscripts" data-paper="2026-04-29-trustworthy-agentic-survey"
+  data-keywords="Towards Trustworthy Agentic AI: A Comprehensive Survey of Safety, Robustness, Privacy, and System Security Trust AI 可信智能体综述：安全性、鲁棒性、隐私与系统安全 Mapping failures to perception, planning, action, reflection and learning shows where safeguards can intervene. 按感知、规划、行动、反思和学习阶段梳理失效模式，有助于判断防护措施应该在哪一步介入。 Academia AI and Applications, 2(2)">
   
   <div class="paper-body">
     <div class="venue">
       Academia AI &amp; Applications
       
     </div>
-    <h3><a href="/publication/2026-04-29-trustworthy-agentic-survey">Towards Trustworthy Agentic AI: A Comprehensive Survey of Safety, Robustness, Privacy, and System Security</a></h3>
+    <h3><a href="/publication/2026-04-29-trustworthy-agentic-survey" data-zh="可信智能体综述：安全性、鲁棒性、隐私与系统安全">Towards Trustworthy Agentic AI: A Comprehensive Survey of Safety, Robustness, Privacy, and System Security</a></h3>
+    <p class="finding" data-zh="按感知、规划、行动、反思和学习阶段梳理失效模式，有助于判断防护措施应该在哪一步介入。">Mapping failures to perception, planning, action, reflection and learning shows where safeguards can intervene.</p>
     <p class="authors"><strong>Jinhu Qi</strong>, Muzhi Li, Jiahong Liu, Yuqin Shu, Dianzhi Yu, Shicheng Ma, Wenqian Cui, Yiyang Zhao, Yiyi Chen, Ruoxi Jiang, Irwin King, Zenglin Xu</p>
     
     
 
 
 <div class="paper-links">
+  
   <a href="https://doi.org/10.20935/AcadAI8260"><svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
- Paper</a>
+ <span data-zh="论文">Paper</span></a>
   
     
   
@@ -639,7 +925,7 @@
 <dialog id="cite-publication-2026-04-29-trustworthy-agentic-survey" aria-label="BibTeX citation for Towards Trustworthy Agentic AI: A Comprehensive Survey of Safety, Robustness, Privacy, and System Security">
   <form method="dialog">
     <strong>BibTeX</strong>
-    <button class="icon-button" aria-label="Close citation"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    <button class="icon-button" aria-label="Close citation" data-label-zh="关闭引用"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
 </button>
   </form>
   <pre tabindex="0">@article{qi2026trustworthyagenticsurvey,
@@ -652,7 +938,7 @@
 }</pre>
   <div class="copy-row">
     <span role="status"></span>
-    <button class="primary" type="button" data-copy>Copy BibTeX</button>
+    <button class="primary" type="button" data-copy data-zh="复制 BibTeX">Copy BibTeX</button>
   </div>
 </dialog>
 
@@ -661,35 +947,40 @@
 
         
           
-<article class="paper" data-category="conferences">
+
+
+<article class="paper" data-category="conferences" data-paper="2026-04-24-recode-h"
+  data-keywords="RECODE-H: A Benchmark for Research Code Development with Interactive Human Feedback RECODE-H RECODE-H：基于交互式人工反馈的科研代码开发基准 On RECODE-H, richer feedback raised GPT-5’s recall from 29.4% to 71.6%. 在 RECODE-H 上，更充分的反馈将 GPT-5 的召回率从 29.4% 提高至 71.6%。 International Conference on Learning Representations (ICLR 2026)">
   
   <div class="paper-body">
     <div class="venue">
       ICLR 2026
       
     </div>
-    <h3><a href="/publication/2026-04-24-recode-h">RECODE-H: A Benchmark for Research Code Development with Interactive Human Feedback</a></h3>
+    <h3><a href="/publication/2026-04-24-recode-h" data-zh="RECODE-H：基于交互式人工反馈的科研代码开发基准">RECODE-H: A Benchmark for Research Code Development with Interactive Human Feedback</a></h3>
+    <p class="finding" data-zh="在 RECODE-H 上，更充分的反馈将 GPT-5 的召回率从 29.4% 提高至 71.6%。">On RECODE-H, richer feedback raised GPT-5’s recall from 29.4% to 71.6%.</p>
     <p class="authors">Chunyu Miao, Henry Peng Zou, Yangning Li, Yankai Chen, Yibo Wang, Fangxin Wang, Yifan Li, Wooseong Yang, Bowei He, Xinni Zhang, Dianzhi Yu, Hanchen Yang, Hoang Nguyen, Yue Zhou, Jie Yang, Jizhou Guo, Wenzhe Fan, Chin-Yuan Yeh, Panpan Meng, Liancheng Fang, <strong>Jinhu Qi</strong>, Wei-Chieh Huang, Zhengyao Gu, Yuwei Han, Langzhou He, Yuyao Yang, Xue Liu, Irwin King, Philip Yu</p>
     
     
 
 
 <div class="paper-links">
+  
   <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/725ce5f2b1a8e2e0ac66994e7fefe375-Abstract-Conference.html"><svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
- Paper</a>
+ <span data-zh="论文">Paper</span></a>
   
     <a href="https://arxiv.org/abs/2510.06186">arXiv <svg class="icon icon-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg>
 </a>
   
   <a href="https://github.com/ChunyuMiao98/RECODE-H"><svg class="icon icon-github" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.57.1.78-.25.78-.56v-2.15c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.09 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.09-.12-.3-.51-1.47.11-3.05 0 0 .97-.31 3.16 1.18a11.1 11.1 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.05.74.81 1.19 1.84 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.14c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
- Code</a>
+ <span data-zh="代码">Code</span></a>
   <button type="button" data-cite="cite-publication-2026-04-24-recode-h" aria-haspopup="dialog"><svg class="icon icon-cite" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3C3 3 9 12 3 12c6 0 0 9 6 9M15 3c6 0 0 9 6 9-6 0 0 9-6 9"/></svg>
  BibTeX</button>
 </div>
 <dialog id="cite-publication-2026-04-24-recode-h" aria-label="BibTeX citation for RECODE-H: A Benchmark for Research Code Development with Interactive Human Feedback">
   <form method="dialog">
     <strong>BibTeX</strong>
-    <button class="icon-button" aria-label="Close citation"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    <button class="icon-button" aria-label="Close citation" data-label-zh="关闭引用"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
 </button>
   </form>
   <pre tabindex="0">@inproceedings{miao2026recodeh,
@@ -701,7 +992,7 @@
 }</pre>
   <div class="copy-row">
     <span role="status"></span>
-    <button class="primary" type="button" data-copy>Copy BibTeX</button>
+    <button class="primary" type="button" data-copy data-zh="复制 BibTeX">Copy BibTeX</button>
   </div>
 </dialog>
 
@@ -717,35 +1008,40 @@
       <div>
         
           
-<article class="paper" data-category="conferences">
+
+
+<article class="paper" data-category="conferences" data-paper="2025-04-28-llm-augmentation-stance"
+  data-keywords="Limited Effectiveness of LLM-based Data Augmentation for COVID-19 Misinformation Stance Detection Stance 大语言模型数据增强对新冠错误信息立场检测的改善有限 LLM-generated examples offered little improvement over conventional augmentation for misinformation stance detection. 在错误信息立场检测中，模型生成的训练样本相比传统数据增强方法并没有带来明显改善。 The Web Conference (WWW 2025), Companion Proceedings">
   
   <div class="paper-body">
     <div class="venue">
       WWW 2025 Companion
       
     </div>
-    <h3><a href="/publication/2025-04-28-llm-augmentation-stance">Limited Effectiveness of LLM-based Data Augmentation for COVID-19 Misinformation Stance Detection</a></h3>
+    <h3><a href="/publication/2025-04-28-llm-augmentation-stance" data-zh="大语言模型数据增强对新冠错误信息立场检测的改善有限">Limited Effectiveness of LLM-based Data Augmentation for COVID-19 Misinformation Stance Detection</a></h3>
+    <p class="finding" data-zh="在错误信息立场检测中，模型生成的训练样本相比传统数据增强方法并没有带来明显改善。">LLM-generated examples offered little improvement over conventional augmentation for misinformation stance detection.</p>
     <p class="authors">Eun Cheol Choi, Ashwin Balasubramanian, <strong>Jinhu Qi</strong>, Emilio Ferrara</p>
     
     
 
 
 <div class="paper-links">
+  
   <a href="https://doi.org/10.1145/3701716.3715521"><svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
- Paper</a>
+ <span data-zh="论文">Paper</span></a>
   
     <a href="https://arxiv.org/abs/2503.02328">arXiv <svg class="icon icon-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg>
 </a>
   
   <a href="https://github.com/EunCheolChoi0123/web25-short-aug-mis"><svg class="icon icon-github" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.57.1.78-.25.78-.56v-2.15c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.09 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.09-.12-.3-.51-1.47.11-3.05 0 0 .97-.31 3.16 1.18a11.1 11.1 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.05.74.81 1.19 1.84 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.14c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
- Code</a>
+ <span data-zh="代码">Code</span></a>
   <button type="button" data-cite="cite-publication-2025-04-28-llm-augmentation-stance" aria-haspopup="dialog"><svg class="icon icon-cite" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3C3 3 9 12 3 12c6 0 0 9 6 9M15 3c6 0 0 9 6 9-6 0 0 9-6 9"/></svg>
  BibTeX</button>
 </div>
 <dialog id="cite-publication-2025-04-28-llm-augmentation-stance" aria-label="BibTeX citation for Limited Effectiveness of LLM-based Data Augmentation for COVID-19 Misinformation Stance Detection">
   <form method="dialog">
     <strong>BibTeX</strong>
-    <button class="icon-button" aria-label="Close citation"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    <button class="icon-button" aria-label="Close citation" data-label-zh="关闭引用"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
 </button>
   </form>
   <pre tabindex="0">@inproceedings{choi2025llmaugmentationstance,
@@ -758,7 +1054,7 @@
 }</pre>
   <div class="copy-row">
     <span role="status"></span>
-    <button class="primary" type="button" data-copy>Copy BibTeX</button>
+    <button class="primary" type="button" data-copy data-zh="复制 BibTeX">Copy BibTeX</button>
   </div>
 </dialog>
 
@@ -774,22 +1070,27 @@
       <div>
         
           
-<article class="paper" data-category="conferences">
+
+
+<article class="paper" data-category="conferences" data-paper="2024-09-20-tibet-rag"
+  data-keywords="RAG-Optimized Tibetan Tourism LLMs: Enhancing Accuracy and Personalization Tibet RAG 用检索增强生成提升西藏旅游大模型的准确性与个性化能力 Retrieving relevant tourism records before generation raised the answer quality score from 0.7429 to 0.9225. 回答前检索相关旅游资料，生成质量评分从 0.7429 提高到 0.9225。 International Conference on Artificial Intelligence and Pattern Recognition (AIPR 2024)">
   
   <div class="paper-body">
     <div class="venue">
       AIPR 2024
       
     </div>
-    <h3><a href="/publication/2024-09-20-tibet-rag">RAG-Optimized Tibetan Tourism LLMs: Enhancing Accuracy and Personalization</a></h3>
+    <h3><a href="/publication/2024-09-20-tibet-rag" data-zh="用检索增强生成提升西藏旅游大模型的准确性与个性化能力">RAG-Optimized Tibetan Tourism LLMs: Enhancing Accuracy and Personalization</a></h3>
+    <p class="finding" data-zh="回答前检索相关旅游资料，生成质量评分从 0.7429 提高到 0.9225。">Retrieving relevant tourism records before generation raised the answer quality score from 0.7429 to 0.9225.</p>
     <p class="authors"><strong>Jinhu Qi</strong>, Shuai Yan, Yibo Zhang, Wentao Zhang, Rui Jing, Wenqi Li, Wenting Zhang</p>
     
     
 
 
 <div class="paper-links">
+  
   <a href="https://arxiv.org/abs/2408.12003"><svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
- Paper</a>
+ <span data-zh="论文">Paper</span></a>
   
     
   
@@ -800,7 +1101,7 @@
 <dialog id="cite-publication-2024-09-20-tibet-rag" aria-label="BibTeX citation for RAG-Optimized Tibetan Tourism LLMs: Enhancing Accuracy and Personalization">
   <form method="dialog">
     <strong>BibTeX</strong>
-    <button class="icon-button" aria-label="Close citation"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    <button class="icon-button" aria-label="Close citation" data-label-zh="关闭引用"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
 </button>
   </form>
   <pre tabindex="0">@inproceedings{qi2024tibetrag,
@@ -812,7 +1113,7 @@
 }</pre>
   <div class="copy-row">
     <span role="status"></span>
-    <button class="primary" type="button" data-copy>Copy BibTeX</button>
+    <button class="primary" type="button" data-copy data-zh="复制 BibTeX">Copy BibTeX</button>
   </div>
 </dialog>
 
@@ -821,22 +1122,27 @@
 
         
           
-<article class="paper" data-category="conferences">
+
+
+<article class="paper" data-category="conferences" data-paper="2024-06-01-tibet-llm-system"
+  data-keywords="Research on Tibetan Tourism Viewpoints Information Generation System Based on LLM Tibet LLM 基于大语言模型的西藏旅游景点信息生成系统 Domain fine-tuning increased structured information extraction accuracy from 47% to 98%. 使用领域数据微调后，结构化信息抽取准确率从 47% 提高到 98%。 International Conference on Wireless Optical Communication (ICWOC 2024)">
   
   <div class="paper-body">
     <div class="venue">
       ICWOC 2024
       
     </div>
-    <h3><a href="/publication/2024-06-01-tibet-llm-system">Research on Tibetan Tourism Viewpoints Information Generation System Based on LLM</a></h3>
+    <h3><a href="/publication/2024-06-01-tibet-llm-system" data-zh="基于大语言模型的西藏旅游景点信息生成系统">Research on Tibetan Tourism Viewpoints Information Generation System Based on LLM</a></h3>
+    <p class="finding" data-zh="使用领域数据微调后，结构化信息抽取准确率从 47% 提高到 98%。">Domain fine-tuning increased structured information extraction accuracy from 47% to 98%.</p>
     <p class="authors"><strong>Jinhu Qi</strong>, Shuai Yan, Wentao Zhang, Yibo Zhang, Rui Jing, Wenqi Li</p>
     
     
 
 
 <div class="paper-links">
+  
   <a href="https://ieeexplore.ieee.org/document/10684948"><svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
- Paper</a>
+ <span data-zh="论文">Paper</span></a>
   
     
   
@@ -847,7 +1153,7 @@
 <dialog id="cite-publication-2024-06-01-tibet-llm-system" aria-label="BibTeX citation for Research on Tibetan Tourism Viewpoints Information Generation System Based on LLM">
   <form method="dialog">
     <strong>BibTeX</strong>
-    <button class="icon-button" aria-label="Close citation"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    <button class="icon-button" aria-label="Close citation" data-label-zh="关闭引用"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
 </button>
   </form>
   <pre tabindex="0">@inproceedings{qi2024tibetllmsystem,
@@ -859,7 +1165,7 @@
 }</pre>
   <div class="copy-row">
     <span role="status"></span>
-    <button class="primary" type="button" data-copy>Copy BibTeX</button>
+    <button class="primary" type="button" data-copy data-zh="复制 BibTeX">Copy BibTeX</button>
   </div>
 </dialog>
 
@@ -870,26 +1176,82 @@
       </div>
     </section>
   
+  </div>
   <div id="no-results" hidden>
-    <p>No papers match this search.</p>
-    <button type="button" class="text-link">Clear search and filters <svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+    <p data-zh="没有匹配的论文。">No papers match this search.</p>
+    <button type="button" class="text-link"><span data-zh="清空搜索与筛选">Clear search and filters</span> <svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
 </button>
   </div>
 </div>
 </div>
+  
 </div>
 
 </main>
+<dialog id="site-search" aria-label="Search site" data-label-zh="搜索全站">
+  <div class="command-query">
+    <svg class="icon icon-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+
+    <input id="command-input" type="search" autocomplete="off" spellcheck="false" autofocus
+      role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="command-results"
+      aria-label="Search site" data-label-zh="搜索全站"
+      placeholder="Search papers, projects, people…" data-placeholder-zh="搜索论文、项目、合作者…">
+    <form method="dialog">
+      <button class="icon-button" aria-label="Close search" data-label-zh="关闭搜索"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+</button>
+    </form>
+  </div>
+  <p class="command-status" role="status"></p>
+  <div id="command-results" role="listbox" aria-label="Results" data-label-zh="搜索结果"></div>
+  <div class="command-help">
+    <span><kbd>↑</kbd> <kbd>↓</kbd> <span data-zh="选择">Navigate</span></span>
+    <span><kbd>↵</kbd> <span data-zh="打开">Open</span></span>
+    <span><kbd>Esc</kbd> <span data-zh="关闭">Close</span></span>
+  </div>
+</dialog>
+
+<dialog id="experiment" aria-labelledby="experiment-title">
+  <form method="dialog">
+    <span class="lab-label" data-zh="对话记忆 · 日期互换实验">Conversational memory · Date swap</span>
+    <button class="icon-button" aria-label="Close experiment" data-label-zh="关闭实验"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+</button>
+  </form>
+  <h2 id="experiment-title" data-zh="哪条记忆更早？">Which memory came first?</h2>
+  <p class="scenario" data-zh="同一个人留下了两条咖啡配方记录。请只根据日期判断，别被展示顺序影响。">Two coffee notes from the same person. Look at the dates, not the order of the notes.</p>
+  <div class="memory-notes">
+    <div><time></time><span data-zh="每勺咖啡，我用 6 盎司水。">I use 6 oz of water per scoop of coffee.</span></div>
+    <div><time></time><span data-zh="每勺咖啡，我用 5 盎司水。">I use 5 oz of water per scoop of coffee.</span></div>
+  </div>
+  <fieldset>
+    <legend data-zh="最初，每勺咖啡用了多少水？">How much water did I use per scoop originally?</legend>
+    <button type="button" class="answer" value="6" data-zh="6 盎司">6 oz</button>
+    <button type="button" class="answer" value="5" data-zh="5 盎司">5 oz</button>
+  </fieldset>
+  <p class="feedback" role="status" aria-live="polite"></p>
+  <button class="primary" type="button" data-swap hidden><svg class="icon icon-swap" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h17l-4-4M21 17H4l4 4"/></svg>
+ <span data-zh="只交换日期">Swap only the dates</span></button>
+  <div class="lab-result" hidden>
+    <strong data-zh="文字没变，但正确答案变了。">Same words, different answer.</strong>
+    <p data-zh="论文还测试了「更早」和「更晚」两种问法。在 LongMemEval-S 的 32 组测试中，9 个打分器都没有完整答对任意一组的四种组合。找对消息和选对时间是两种能力。">The paper also asks for the later version. Across 32 LongMemEval-S histories, none of the nine scorers passed all four combinations on a single history. Finding evidence and picking the right version are different skills.</p>
+    <div>
+      <a class="text-link" href="https://arxiv.org/abs/2612.30091"><span data-zh="阅读论文">Read the paper</span> <svg class="icon icon-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg>
+</a>
+      <button type="button" class="text-link" data-restart data-zh="再试一次">Try again</button>
+    </div>
+  </div>
+</dialog>
+
 <footer class="site-footer">
   <div class="wrap">
     <span>© 2026 Jinhu Qi</span>
     <div class="footer-links">
       <a href="mailto:jhqi25@cse.cuhk.edu.hk">jhqi25@cse.cuhk.edu.hk</a>
-      <a href="https://scholar.google.com/citations?user=chfNrdYAAAAJ&amp;hl=en">Scholar</a>
+      <a href="/card/" data-zh="学术名片">Contact card</a>
+      <a href="https://scholar.google.com/citations?user=chfNrdYAAAAJ&amp;hl=en" data-zh="谷歌学术">Scholar</a>
       <a href="https://github.com/TonyQJH">GitHub</a>
       <a href="https://www.linkedin.com/in/jinhu-qi/">LinkedIn</a>
     </div>
-    <a href="#top" class="icon-button" aria-label="Back to top"><svg class="icon icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>
+    <a href="#top" class="icon-button" aria-label="Back to top" data-label-zh="返回顶部"><svg class="icon icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>
 </a>
   </div>
 </footer>
