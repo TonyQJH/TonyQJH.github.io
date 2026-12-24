@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    const root = document.documentElement;
+    root.classList.add('js');
+    let theme;
+    try { theme = localStorage.getItem('jq-theme'); } catch {}
+    root.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  
+  
+  
+  
+  
+  <title>Spec2Game: Can LLMs Generate Complete Playable Games from Detailed Specifications? · Jinhu Qi</title>
+  <meta name="description" content="A benchmark that checks whether generated programs actually implement the mechanics, goals and termination rules in their specifications.">
+  <meta name="author" content="Jinhu Qi">
+  <link rel="canonical" href="https://tonyqjh.github.io/publication/2026-10-03-spec2game">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jinhu Qi">
+  <meta property="og:title" content="Spec2Game: Can LLMs Generate Complete Playable Games from Detailed Specifications? · Jinhu Qi">
+  <meta property="og:description" content="A benchmark that checks whether generated programs actually implement the mechanics, goals and termination rules in their specifications.">
+  <meta property="og:url" content="https://tonyqjh.github.io/publication/2026-10-03-spec2game">
+  <meta property="og:image" content="https://tonyqjh.github.io/assets/art/share.jpg">
+  <meta property="og:image:alt" content="Jinhu Qi, Ph.D. student at CUHK">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="citation_title" content="Spec2Game: Can LLMs Generate Complete Playable Games from Detailed Specifications?">
+  
+  <meta name="citation_author" content="Yixue Cai">
+  <meta name="citation_author" content="Yuzhe Zhao">
+  <meta name="citation_author" content="Hanxiang Chao">
+  <meta name="citation_author" content="Qingsen Ma">
+  <meta name="citation_author" content="Ziheng Xiong">
+  <meta name="citation_author" content="Jinhu Qi">
+  <meta name="citation_author" content="Irwin King">
+  
+  <meta name="citation_publication_date" content="2026">
+  
+  
+  <meta name="citation_arxiv_id" content="2610.04253">
+  
+  
+  <link rel="icon" type="image/svg+xml" href="/assets/art/jq.svg">
+  <link rel="preload" as="font" href="/assets/fonts/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="/assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  
+  <script defer src="/assets/js/site.js"></script>
+  <link type="application/atom+xml" rel="alternate" href="https://tonyqjh.github.io/feed.xml" title="Jinhu Qi" />
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/art/jq.svg" width="42" height="32" alt="">
+      Jinhu Qi
+    </a>
+    <nav class="site-nav" id="navigation" aria-label="Main">
+      
+        <a href="/">About</a>
+      
+        <a href="/research/">Research</a>
+      
+        <a href="/publications/" aria-current="location">Publications</a>
+      
+        <a href="/projects/">Projects</a>
+      
+        <a href="/talks/">Talks</a>
+      
+        <a href="/teaching/">Teaching</a>
+      
+    </nav>
+    <div class="tools">
+      <a class="cv-link" href="/cv/">
+        <svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
+ CV
+      </a>
+      <button type="button" id="theme" class="icon-button" aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 14.2A9.1 9.1 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11.1 11.1Z"/></svg>
+<svg class="icon icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></svg>
+
+      </button>
+      <button type="button" id="menu" class="icon-button" aria-label="Navigation menu" aria-controls="navigation" aria-expanded="false">
+        <svg class="icon icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h18M3 17h18"/></svg>
+<svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  
+<article class="reading">
+  <header class="page-head item-head">
+    <a class="back text-link" href="/publications/"><svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+ Publications</a>
+    <h1>Spec2Game: Can LLMs Generate Complete Playable Games from Detailed Specifications?</h1>
+    <p class="lede">
+      arXiv:2610.04253 (preprint) · Oct 2026
+      
+    </p>
+    
+      <p class="authors">Yixue Cai, Yuzhe Zhao, Hanxiang Chao, Qingsen Ma, Ziheng Xiong, <strong>Jinhu Qi</strong>, Irwin King</p>
+      
+      
+
+
+<div class="paper-links">
+  <a href="https://arxiv.org/abs/2610.04253"><svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
+ Paper</a>
+  
+    
+  
+  
+  <button type="button" data-cite="cite-publication-2026-10-03-spec2game" aria-haspopup="dialog"><svg class="icon icon-cite" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3C3 3 9 12 3 12c6 0 0 9 6 9M15 3c6 0 0 9 6 9-6 0 0 9-6 9"/></svg>
+ BibTeX</button>
+</div>
+<dialog id="cite-publication-2026-10-03-spec2game" aria-label="BibTeX citation for Spec2Game: Can LLMs Generate Complete Playable Games from Detailed Specifications?">
+  <form method="dialog">
+    <strong>BibTeX</strong>
+    <button class="icon-button" aria-label="Close citation"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+</button>
+  </form>
+  <pre tabindex="0">@misc{cai2026spec2game,
+  title = {{Spec2Game: Can LLMs Generate Complete Playable Games from Detailed Specifications?}},
+  author = {Yixue Cai and Yuzhe Zhao and Hanxiang Chao and Qingsen Ma and Ziheng Xiong and Jinhu Qi and Irwin King},
+  year = {2026},
+  archivePrefix = {arXiv},
+  eprint = {2610.04253},
+  url = {https://arxiv.org/abs/2610.04253}
+}</pre>
+  <div class="copy-row">
+    <span role="status"></span>
+    <button class="primary" type="button" data-copy>Copy BibTeX</button>
+  </div>
+</dialog>
+
+    
+  </header>
+  <div class="prose">
+    <p>A generated program can launch successfully and still implement the wrong rules. <strong>Spec2Game</strong> separates those outcomes using 150 tasks across 15 game families. Each family has a reference specification and nine variants that change individual rules.</p>
+
+<p>We evaluated 3,330 projects generated by 14 language models using source code, runtime behavior and visual evidence. Models were better at representing game elements than at implementing interactions, objectives and the conditions that end a game.</p>
+
+  </div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Jinhu Qi</span>
+    <div class="footer-links">
+      <a href="mailto:jhqi25@cse.cuhk.edu.hk">jhqi25@cse.cuhk.edu.hk</a>
+      <a href="https://scholar.google.com/citations?user=chfNrdYAAAAJ&amp;hl=en">Scholar</a>
+      <a href="https://github.com/TonyQJH">GitHub</a>
+      <a href="https://www.linkedin.com/in/jinhu-qi/">LinkedIn</a>
+    </div>
+    <a href="#top" class="icon-button" aria-label="Back to top"><svg class="icon icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>
+</a>
+  </div>
+</footer>
+</body>
+</html>

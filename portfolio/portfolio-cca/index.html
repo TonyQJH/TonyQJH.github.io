@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    const root = document.documentElement;
+    root.classList.add('js');
+    let theme;
+    try { theme = localStorage.getItem('jq-theme'); } catch {}
+    root.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  
+  
+  
+  
+  
+  <title>CCA: Compiling Context Instead of Memorizing It · Jinhu Qi</title>
+  <meta name="description" content="CCA extracts rules and schemas from long documents, then generates Python checks to catch mistakes before an answer reaches the user.">
+  <meta name="author" content="Jinhu Qi">
+  <link rel="canonical" href="https://tonyqjh.github.io/portfolio/portfolio-cca/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jinhu Qi">
+  <meta property="og:title" content="CCA: Compiling Context Instead of Memorizing It · Jinhu Qi">
+  <meta property="og:description" content="CCA extracts rules and schemas from long documents, then generates Python checks to catch mistakes before an answer reaches the user.">
+  <meta property="og:url" content="https://tonyqjh.github.io/portfolio/portfolio-cca/">
+  <meta property="og:image" content="https://tonyqjh.github.io/assets/art/share.jpg">
+  <meta property="og:image:alt" content="Jinhu Qi, Ph.D. student at CUHK">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" type="image/svg+xml" href="/assets/art/jq.svg">
+  <link rel="preload" as="font" href="/assets/fonts/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="/assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  
+  <script defer src="/assets/js/site.js"></script>
+  <link type="application/atom+xml" rel="alternate" href="https://tonyqjh.github.io/feed.xml" title="Jinhu Qi" />
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/art/jq.svg" width="42" height="32" alt="">
+      Jinhu Qi
+    </a>
+    <nav class="site-nav" id="navigation" aria-label="Main">
+      
+        <a href="/">About</a>
+      
+        <a href="/research/">Research</a>
+      
+        <a href="/publications/">Publications</a>
+      
+        <a href="/projects/" aria-current="location">Projects</a>
+      
+        <a href="/talks/">Talks</a>
+      
+        <a href="/teaching/">Teaching</a>
+      
+    </nav>
+    <div class="tools">
+      <a class="cv-link" href="/cv/">
+        <svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
+ CV
+      </a>
+      <button type="button" id="theme" class="icon-button" aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 14.2A9.1 9.1 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11.1 11.1Z"/></svg>
+<svg class="icon icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></svg>
+
+      </button>
+      <button type="button" id="menu" class="icon-button" aria-label="Navigation menu" aria-controls="navigation" aria-expanded="false">
+        <svg class="icon icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h18M3 17h18"/></svg>
+<svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  
+<article class="reading">
+  <header class="page-head item-head">
+    <a class="back text-link" href="/projects/"><svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+ Projects</a>
+    <h1>CCA: Compiling Context Instead of Memorizing It</h1>
+    <p class="lede">
+      Oct 2026
+      
+    </p>
+    
+  </header>
+  <div class="prose">
+    <p><img src="/images/cca_pipeline.png" alt="CCA: Compiling Context Instead of Memorizing It" /></p>
+
+<p><strong>Findings of EMNLP 2026</strong> — <a href="https://aclanthology.org/2026.findings-emnlp.1123/">paper</a> · <a href="https://github.com/TonyQJH/cca-emnlp2026">code and cached completions</a></p>
+
+<p>Modern LLMs are routinely deployed where a single conversation contains hundreds of thousands of characters of novel context — domain documentation, custom DSLs, complex business rules — and the model must comply with it across many downstream questions. On benchmarks that grade against <em>every</em> detail of that context, even strong open-weight models pass only <strong>12–16%</strong> of tasks. A single overlooked rule fails the whole response.</p>
+
+<h3 id="the-diagnosis">The diagnosis</h3>
+
+<p>The issue is not raw reasoning capability but a <strong>saturation of the read-and-reason pipeline</strong>. Any single constraint is usually within reach; the failure comes from asking the model to extract, plan, generate, and self-verify simultaneously in one forward pass. As context length grows and rubrics multiply, the joint probability of catching every required element collapses.</p>
+
+<h3 id="the-analogy">The analogy</h3>
+
+<p>Before Bi Sheng’s 11th-century invention, reproducing a page required carving an entire fixed wooden plate — expensive, inflexible, single-use. <strong>Movable type</strong> introduced a two-stage workflow: a compositor reads the manuscript and selects individual type pieces into a custom plate; only then does the press mechanically reproduce the page.</p>
+
+<p>Current ICL resembles fixed-plate printing: the model carries pre-trained plates and tries to adapt them by force to whatever context arrives. CCA instead <strong>compiles</strong> the context — treating raw input as a manuscript, extracting typed pieces, and assembling them into an executable plate that mechanically verifies its own output.</p>
+
+<h3 id="the-pipeline">The pipeline</h3>
+
+<p>Four stages around a <strong>frozen</strong> model. Stages 1–2 run once per context and amortize across every question sharing it; stages 3–4 run per question.</p>
+
+<ol>
+  <li><strong>Compiler</strong> — emits a JSON IR with fields for <code class="language-plaintext highlighter-rouge">rules</code>, <code class="language-plaintext highlighter-rouge">knowledge</code>, <code class="language-plaintext highlighter-rouge">workflow</code>, <code class="language-plaintext highlighter-rouge">output_spec</code>, <code class="language-plaintext highlighter-rouge">available_tools</code>, and <code class="language-plaintext highlighter-rouge">data_profile</code>. Two fields matter most: <code class="language-plaintext highlighter-rouge">knowledge.exact_terms</code> captures verbatim strings that downstream rubrics require literally, and a <code class="language-plaintext highlighter-rouge">codeable</code> flag on each rule decides whether it will be checked mechanically or left to semantic judgment.</li>
+  <li><strong>CodeGen</strong> — inspects the IR and emits up to three Python modules: a <code class="language-plaintext highlighter-rouge">rule_checker</code> and <code class="language-plaintext highlighter-rouge">format_validator</code> that run against the draft and return a violation list with evidence spans, plus a <code class="language-plaintext highlighter-rouge">data_analyzer</code> that runs at the per-context phase over raw tabular data. Each module is generated by a separate call whose prompt emphasises false-positive avoidance, and wrapped in try/except so a code failure yields an empty result rather than crashing the pipeline.</li>
+  <li><strong>Reasoner</strong> — drafts an answer with the compiled IR injected as an explicit checklist, plus cached code-execution results and the head-and-tail-truncated original context.</li>
+  <li><strong>Correction</strong> — runs the verifiers and, when two or more violations fire, regenerates with the violation list and strict instructions to make only minimal local edits. The corrected output replaces the draft only when non-empty, so correction can only <em>add</em> verified improvement.</li>
+</ol>
+
+<p>The pipeline converts the diffuse self-judgment <em>“did I remember everything?”</em> into the mechanical check <em>“did my code verifier pass?”</em></p>
+
+<h3 id="results">Results</h3>
+
+<p>On <strong>CL-bench</strong> — 1,899 tasks across four domains and 18 sub-categories, contexts up to 247K characters, each graded against 5–20 rubric criteria where a single missed criterion fails the task:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Base model</th>
+      <th>Vanilla</th>
+      <th>CCA</th>
+      <th>Δ</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Kimi K2.5</td>
+      <td>15.4</td>
+      <td><strong>21.4</strong></td>
+      <td>+6.0</td>
+    </tr>
+    <tr>
+      <td>GLM-5</td>
+      <td>16.1</td>
+      <td><strong>21.2</strong></td>
+      <td>+5.1</td>
+    </tr>
+    <tr>
+      <td>DeepSeek-V3.2</td>
+      <td>15.0</td>
+      <td><strong>17.7</strong></td>
+      <td>+2.7</td>
+    </tr>
+    <tr>
+      <td>Qwen3-Next-80B</td>
+      <td>11.9</td>
+      <td><strong>12.4</strong></td>
+      <td>+0.5</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>All three larger-activation gains are significant under a paired McNemar test (p &lt; 0.01); the smallest model is capacity-bound, which localizes where the harness benefit begins.</p>
+
+<p>CCA also beats both major long-context strategies — gist-memory retrieval (ReadAgent-P) and multi-agent self-play skill libraries (Ctx2Skill) — on every base model, while spending <strong>~5.7× fewer tokens</strong> than Ctx2Skill. Both baselines share a failure mode: a <em>lossy abstraction step</em> between context and reasoner. Gisting summarises away verbatim facts; skill distillation summarises away per-criterion checks. Rubric grading penalises both losses, whereas CCA’s IR preserves exact terms and its generated code checks each constraint directly.</p>
+
+<p>A <strong>seven-feature controlled ablation</strong> on the full 1,899-task set isolates the mechanism: removing IR-as-checklist injection causes the largest single drop (−3.07 pp), roughly 2.5× the drop from removing the correction loop (−1.28 pp). Surfacing the typed IR inside the reasoner prompt is what most heavily lifts pass rate — even before any verifier code runs.</p>
+
+<p>CCA is, in modern terms, a concrete instance of <strong>harness engineering</strong>: treating the LLM as a frozen reasoning utility and deriving production reliability from the surrounding pipeline.</p>
+
+  </div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Jinhu Qi</span>
+    <div class="footer-links">
+      <a href="mailto:jhqi25@cse.cuhk.edu.hk">jhqi25@cse.cuhk.edu.hk</a>
+      <a href="https://scholar.google.com/citations?user=chfNrdYAAAAJ&amp;hl=en">Scholar</a>
+      <a href="https://github.com/TonyQJH">GitHub</a>
+      <a href="https://www.linkedin.com/in/jinhu-qi/">LinkedIn</a>
+    </div>
+    <a href="#top" class="icon-button" aria-label="Back to top"><svg class="icon icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>
+</a>
+  </div>
+</footer>
+</body>
+</html>

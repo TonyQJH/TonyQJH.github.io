@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    const root = document.documentElement;
+    root.classList.add('js');
+    let theme;
+    try { theme = localStorage.getItem('jq-theme'); } catch {}
+    root.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  
+  
+  
+  
+  
+  <title>RAG-Optimized Tibetan Tourism LLMs: Enhancing Accuracy and Personalization · Jinhu Qi</title>
+  <meta name="description" content="Retrieval-augmented generation over a vector store of Tibetan tourism data, raising generation quality from 0.7429 to 0.9225.">
+  <meta name="author" content="Jinhu Qi">
+  <link rel="canonical" href="https://tonyqjh.github.io/publication/2024-09-20-tibet-rag">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jinhu Qi">
+  <meta property="og:title" content="RAG-Optimized Tibetan Tourism LLMs: Enhancing Accuracy and Personalization · Jinhu Qi">
+  <meta property="og:description" content="Retrieval-augmented generation over a vector store of Tibetan tourism data, raising generation quality from 0.7429 to 0.9225.">
+  <meta property="og:url" content="https://tonyqjh.github.io/publication/2024-09-20-tibet-rag">
+  <meta property="og:image" content="https://tonyqjh.github.io/assets/art/share.jpg">
+  <meta property="og:image:alt" content="Jinhu Qi, Ph.D. student at CUHK">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="citation_title" content="RAG-Optimized Tibetan Tourism LLMs: Enhancing Accuracy and Personalization">
+  
+  <meta name="citation_author" content="Jinhu Qi">
+  <meta name="citation_author" content="Shuai Yan">
+  <meta name="citation_author" content="Yibo Zhang">
+  <meta name="citation_author" content="Wentao Zhang">
+  <meta name="citation_author" content="Rui Jing">
+  <meta name="citation_author" content="Wenqi Li">
+  <meta name="citation_author" content="Wenting Zhang">
+  
+  <meta name="citation_publication_date" content="2024">
+  <meta name="citation_conference_title" content="International Conference on Artificial Intelligence and Pattern Recognition (AIPR 2024)">
+  
+  <meta name="citation_arxiv_id" content="2408.12003">
+  
+  
+  <link rel="icon" type="image/svg+xml" href="/assets/art/jq.svg">
+  <link rel="preload" as="font" href="/assets/fonts/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="/assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  
+  <script defer src="/assets/js/site.js"></script>
+  <link type="application/atom+xml" rel="alternate" href="https://tonyqjh.github.io/feed.xml" title="Jinhu Qi" />
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/art/jq.svg" width="42" height="32" alt="">
+      Jinhu Qi
+    </a>
+    <nav class="site-nav" id="navigation" aria-label="Main">
+      
+        <a href="/">About</a>
+      
+        <a href="/research/">Research</a>
+      
+        <a href="/publications/" aria-current="location">Publications</a>
+      
+        <a href="/projects/">Projects</a>
+      
+        <a href="/talks/">Talks</a>
+      
+        <a href="/teaching/">Teaching</a>
+      
+    </nav>
+    <div class="tools">
+      <a class="cv-link" href="/cv/">
+        <svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
+ CV
+      </a>
+      <button type="button" id="theme" class="icon-button" aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 14.2A9.1 9.1 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11.1 11.1Z"/></svg>
+<svg class="icon icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></svg>
+
+      </button>
+      <button type="button" id="menu" class="icon-button" aria-label="Navigation menu" aria-controls="navigation" aria-expanded="false">
+        <svg class="icon icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h18M3 17h18"/></svg>
+<svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  
+<article class="reading">
+  <header class="page-head item-head">
+    <a class="back text-link" href="/publications/"><svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+ Publications</a>
+    <h1>RAG-Optimized Tibetan Tourism LLMs: Enhancing Accuracy and Personalization</h1>
+    <p class="lede">
+      International Conference on Artificial Intelligence and Pattern Recognition (AIPR 2024) · Sep 2024
+      
+    </p>
+    
+      <p class="authors"><strong>Jinhu Qi</strong>, Shuai Yan, Yibo Zhang, Wentao Zhang, Rui Jing, Wenqi Li, Wenting Zhang</p>
+      
+      
+
+
+<div class="paper-links">
+  <a href="https://arxiv.org/abs/2408.12003"><svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
+ Paper</a>
+  
+    
+  
+  
+  <button type="button" data-cite="cite-publication-2024-09-20-tibet-rag" aria-haspopup="dialog"><svg class="icon icon-cite" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3C3 3 9 12 3 12c6 0 0 9 6 9M15 3c6 0 0 9 6 9-6 0 0 9-6 9"/></svg>
+ BibTeX</button>
+</div>
+<dialog id="cite-publication-2024-09-20-tibet-rag" aria-label="BibTeX citation for RAG-Optimized Tibetan Tourism LLMs: Enhancing Accuracy and Personalization">
+  <form method="dialog">
+    <strong>BibTeX</strong>
+    <button class="icon-button" aria-label="Close citation"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+</button>
+  </form>
+  <pre tabindex="0">@inproceedings{qi2024tibetrag,
+  title = {{RAG-Optimized Tibetan Tourism LLMs: Enhancing Accuracy and Personalization}},
+  author = {Jinhu Qi and Shuai Yan and Yibo Zhang and Wentao Zhang and Rui Jing and Wenqi Li and Wenting Zhang},
+  year = {2024},
+  booktitle = {International Conference on Artificial Intelligence and Pattern Recognition (AIPR 2024)},
+  url = {https://arxiv.org/abs/2408.12003}
+}</pre>
+  <div class="copy-row">
+    <span role="status"></span>
+    <button class="primary" type="button" data-copy>Copy BibTeX</button>
+  </div>
+</dialog>
+
+    
+  </header>
+  <div class="prose">
+    <p>An early piece of the same thread I still work on: hallucination is a grounding failure, and the fix is retrieval plus measurement rather than a larger model.</p>
+
+<p>We encoded Tibetan tourist-attraction data with pre-trained BERT and TF-IDF representations into a FAISS vector store, and compared retrieval strategies for serving user queries. Retrieval reached 65% accuracy on top-three relevant results, and passing retrieved context to the LLM raised its quality score from <strong>0.7429 to 0.9225</strong>.</p>
+
+  </div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Jinhu Qi</span>
+    <div class="footer-links">
+      <a href="mailto:jhqi25@cse.cuhk.edu.hk">jhqi25@cse.cuhk.edu.hk</a>
+      <a href="https://scholar.google.com/citations?user=chfNrdYAAAAJ&amp;hl=en">Scholar</a>
+      <a href="https://github.com/TonyQJH">GitHub</a>
+      <a href="https://www.linkedin.com/in/jinhu-qi/">LinkedIn</a>
+    </div>
+    <a href="#top" class="icon-button" aria-label="Back to top"><svg class="icon icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>
+</a>
+  </div>
+</footer>
+</body>
+</html>

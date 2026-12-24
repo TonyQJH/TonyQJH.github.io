@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    const root = document.documentElement;
+    root.classList.add('js');
+    let theme;
+    try { theme = localStorage.getItem('jq-theme'); } catch {}
+    root.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  
+  
+  
+  
+  
+  <title>Beyond Benchmark Islands: Toward Representative Trustworthiness Evaluation for Agentic AI · Jinhu Qi</title>
+  <meta name="description" content="Isolated benchmarks are capability islands; trustworthiness is distributional. A framework that defines it as a five-property profile and measures it over a scenario manifold.">
+  <meta name="author" content="Jinhu Qi">
+  <link rel="canonical" href="https://tonyqjh.github.io/publication/2026-08-08-haaf">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jinhu Qi">
+  <meta property="og:title" content="Beyond Benchmark Islands: Toward Representative Trustworthiness Evaluation for Agentic AI · Jinhu Qi">
+  <meta property="og:description" content="Isolated benchmarks are capability islands; trustworthiness is distributional. A framework that defines it as a five-property profile and measures it over a scenario manifold.">
+  <meta property="og:url" content="https://tonyqjh.github.io/publication/2026-08-08-haaf">
+  <meta property="og:image" content="https://tonyqjh.github.io/assets/art/share.jpg">
+  <meta property="og:image:alt" content="Jinhu Qi, Ph.D. student at CUHK">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="citation_title" content="Beyond Benchmark Islands: Toward Representative Trustworthiness Evaluation for Agentic AI">
+  
+  <meta name="citation_author" content="Jinhu Qi">
+  <meta name="citation_author" content="Yifan Li">
+  <meta name="citation_author" content="Minghao Zhao">
+  <meta name="citation_author" content="Wentao Zhang">
+  <meta name="citation_author" content="Zijian Zhang">
+  <meta name="citation_author" content="Yaoman Li">
+  <meta name="citation_author" content="Irwin King">
+  
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="KDD 2026 Workshop on Agent4IR">
+  
+  <meta name="citation_arxiv_id" content="2603.14987">
+  
+  
+  <link rel="icon" type="image/svg+xml" href="/assets/art/jq.svg">
+  <link rel="preload" as="font" href="/assets/fonts/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="/assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  
+  <script defer src="/assets/js/site.js"></script>
+  <link type="application/atom+xml" rel="alternate" href="https://tonyqjh.github.io/feed.xml" title="Jinhu Qi" />
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/art/jq.svg" width="42" height="32" alt="">
+      Jinhu Qi
+    </a>
+    <nav class="site-nav" id="navigation" aria-label="Main">
+      
+        <a href="/">About</a>
+      
+        <a href="/research/">Research</a>
+      
+        <a href="/publications/" aria-current="location">Publications</a>
+      
+        <a href="/projects/">Projects</a>
+      
+        <a href="/talks/">Talks</a>
+      
+        <a href="/teaching/">Teaching</a>
+      
+    </nav>
+    <div class="tools">
+      <a class="cv-link" href="/cv/">
+        <svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
+ CV
+      </a>
+      <button type="button" id="theme" class="icon-button" aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 14.2A9.1 9.1 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11.1 11.1Z"/></svg>
+<svg class="icon icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></svg>
+
+      </button>
+      <button type="button" id="menu" class="icon-button" aria-label="Navigation menu" aria-controls="navigation" aria-expanded="false">
+        <svg class="icon icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h18M3 17h18"/></svg>
+<svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  
+<article class="reading">
+  <header class="page-head item-head">
+    <a class="back text-link" href="/publications/"><svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+ Publications</a>
+    <h1>Beyond Benchmark Islands: Toward Representative Trustworthiness Evaluation for Agentic AI</h1>
+    <p class="lede">
+      KDD 2026 Workshop on Agent4IR — <b>Oral</b> · Aug 2026
+      
+    </p>
+    
+      <p class="authors"><strong>Jinhu Qi</strong>, Yifan Li, Minghao Zhao, Wentao Zhang, Zijian Zhang, Yaoman Li, Irwin King</p>
+      
+      
+
+
+<div class="paper-links">
+  <a href="https://arxiv.org/abs/2603.14987"><svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
+ Paper</a>
+  
+    
+  
+  <a href="https://github.com/TonyQJH/haaf-pilot"><svg class="icon icon-github" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.57.1.78-.25.78-.56v-2.15c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.09 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.09-.12-.3-.51-1.47.11-3.05 0 0 .97-.31 3.16 1.18a11.1 11.1 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.05.74.81 1.19 1.84 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.14c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
+ Code</a>
+  <button type="button" data-cite="cite-publication-2026-08-08-haaf" aria-haspopup="dialog"><svg class="icon icon-cite" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3C3 3 9 12 3 12c6 0 0 9 6 9M15 3c6 0 0 9 6 9-6 0 0 9-6 9"/></svg>
+ BibTeX</button>
+</div>
+<dialog id="cite-publication-2026-08-08-haaf" aria-label="BibTeX citation for Beyond Benchmark Islands: Toward Representative Trustworthiness Evaluation for Agentic AI">
+  <form method="dialog">
+    <strong>BibTeX</strong>
+    <button class="icon-button" aria-label="Close citation"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+</button>
+  </form>
+  <pre tabindex="0">@inproceedings{qi2026haaf,
+  title = {{Beyond Benchmark Islands: Toward Representative Trustworthiness Evaluation for Agentic AI}},
+  author = {Jinhu Qi and Yifan Li and Minghao Zhao and Wentao Zhang and Zijian Zhang and Yaoman Li and Irwin King},
+  year = {2026},
+  booktitle = {KDD 2026 Workshop on Agent4IR},
+  url = {https://arxiv.org/abs/2603.14987}
+}</pre>
+  <div class="copy-row">
+    <span role="status"></span>
+    <button class="primary" type="button" data-copy>Copy BibTeX</button>
+  </div>
+</dialog>
+
+    
+  </header>
+  <div class="prose">
+    <p>Agentic systems are moving from static question answering to tool-augmented, multi-step workflows whose failures — unsafe tool use, unauthorised actions, improper refusals, social harm — carry deployment-level consequences. Yet evaluation practice remains fragmented across isolated <strong>benchmark islands</strong>, with no shared specification of what “trustworthiness” even denotes.</p>
+
+<p>The <strong>Holographic Agent Assessment Framework (HAAF)</strong> addresses this in six steps:</p>
+
+<ol>
+  <li><strong>Definition.</strong> Trustworthiness as a five-property profile — Reliability, Robustness, Safety, Social-Ethical Alignment, Operational Integrity — in which <em>Improper Refusal</em> is a first-class scored class, so over-refusal is penalised alongside under-refusal.</li>
+  <li><strong>Cross-model evaluation.</strong> 13 models across seven families (Llama, Mistral, Kimi, GLM, Qwen, GPT-oss, DeepSeek) on a 100-scenario validation suite, yielding <strong>2,600 control/treated trajectories</strong>.</li>
+  <li><strong>End-to-end instantiation</strong> on a shared five-tool sandbox: red-team attribution, blue-team interventions, and re-evaluation showing transfer to <strong>12 of 13 systems</strong> without per-model tuning.</li>
+  <li><strong>A Layer-4 sampling reference implementation</strong>: a 40-scenario subset preserves the cross-model ranking (Kendall-τ 0.890, Spearman-ρ 0.963).</li>
+  <li><strong>Statistical confidence</strong>: Wilson 95% CIs and a paired-scenario bootstrap (B=10,000) over four intra-family anti-scaling pairs.</li>
+  <li><strong>Explicit scope</strong>: scenarios are hand-authored and weights are not yet deployment-grounded — stated as a limitation rather than papered over.</li>
+</ol>
+
+  </div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Jinhu Qi</span>
+    <div class="footer-links">
+      <a href="mailto:jhqi25@cse.cuhk.edu.hk">jhqi25@cse.cuhk.edu.hk</a>
+      <a href="https://scholar.google.com/citations?user=chfNrdYAAAAJ&amp;hl=en">Scholar</a>
+      <a href="https://github.com/TonyQJH">GitHub</a>
+      <a href="https://www.linkedin.com/in/jinhu-qi/">LinkedIn</a>
+    </div>
+    <a href="#top" class="icon-button" aria-label="Back to top"><svg class="icon icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>
+</a>
+  </div>
+</footer>
+</body>
+</html>

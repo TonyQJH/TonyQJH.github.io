@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    const root = document.documentElement;
+    root.classList.add('js');
+    let theme;
+    try { theme = localStorage.getItem('jq-theme'); } catch {}
+    root.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  
+  
+  
+  
+  
+  <title>Limited Effectiveness of LLM-based Data Augmentation for COVID-19 Misinformation Stance Detection · Jinhu Qi</title>
+  <meta name="description" content="A negative result: LLM-generated augmentation largely fails to improve stance detection on COVID-19 misinformation.">
+  <meta name="author" content="Jinhu Qi">
+  <link rel="canonical" href="https://tonyqjh.github.io/publication/2025-04-28-llm-augmentation-stance">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jinhu Qi">
+  <meta property="og:title" content="Limited Effectiveness of LLM-based Data Augmentation for COVID-19 Misinformation Stance Detection · Jinhu Qi">
+  <meta property="og:description" content="A negative result: LLM-generated augmentation largely fails to improve stance detection on COVID-19 misinformation.">
+  <meta property="og:url" content="https://tonyqjh.github.io/publication/2025-04-28-llm-augmentation-stance">
+  <meta property="og:image" content="https://tonyqjh.github.io/assets/art/share.jpg">
+  <meta property="og:image:alt" content="Jinhu Qi, Ph.D. student at CUHK">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="citation_title" content="Limited Effectiveness of LLM-based Data Augmentation for COVID-19 Misinformation Stance Detection">
+  
+  <meta name="citation_author" content="Eun Cheol Choi">
+  <meta name="citation_author" content="Ashwin Balasubramanian">
+  <meta name="citation_author" content="Jinhu Qi">
+  <meta name="citation_author" content="Emilio Ferrara">
+  
+  <meta name="citation_publication_date" content="2025">
+  <meta name="citation_conference_title" content="The Web Conference (WWW 2025), Companion Proceedings">
+  
+  <meta name="citation_arxiv_id" content="2503.02328">
+  <meta name="citation_doi" content="10.1145/3701716.3715521">
+  
+  <link rel="icon" type="image/svg+xml" href="/assets/art/jq.svg">
+  <link rel="preload" as="font" href="/assets/fonts/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="/assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  
+  <script defer src="/assets/js/site.js"></script>
+  <link type="application/atom+xml" rel="alternate" href="https://tonyqjh.github.io/feed.xml" title="Jinhu Qi" />
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/art/jq.svg" width="42" height="32" alt="">
+      Jinhu Qi
+    </a>
+    <nav class="site-nav" id="navigation" aria-label="Main">
+      
+        <a href="/">About</a>
+      
+        <a href="/research/">Research</a>
+      
+        <a href="/publications/" aria-current="location">Publications</a>
+      
+        <a href="/projects/">Projects</a>
+      
+        <a href="/talks/">Talks</a>
+      
+        <a href="/teaching/">Teaching</a>
+      
+    </nav>
+    <div class="tools">
+      <a class="cv-link" href="/cv/">
+        <svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
+ CV
+      </a>
+      <button type="button" id="theme" class="icon-button" aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 14.2A9.1 9.1 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11.1 11.1Z"/></svg>
+<svg class="icon icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></svg>
+
+      </button>
+      <button type="button" id="menu" class="icon-button" aria-label="Navigation menu" aria-controls="navigation" aria-expanded="false">
+        <svg class="icon icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h18M3 17h18"/></svg>
+<svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  
+<article class="reading">
+  <header class="page-head item-head">
+    <a class="back text-link" href="/publications/"><svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+ Publications</a>
+    <h1>Limited Effectiveness of LLM-based Data Augmentation for COVID-19 Misinformation Stance Detection</h1>
+    <p class="lede">
+      The Web Conference (WWW 2025), Companion Proceedings · Apr 2025
+      
+    </p>
+    
+      <p class="authors">Eun Cheol Choi, Ashwin Balasubramanian, <strong>Jinhu Qi</strong>, Emilio Ferrara</p>
+      
+      
+
+
+<div class="paper-links">
+  <a href="https://doi.org/10.1145/3701716.3715521"><svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
+ Paper</a>
+  
+    <a href="https://arxiv.org/abs/2503.02328">arXiv <svg class="icon icon-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg>
+</a>
+  
+  <a href="https://github.com/EunCheolChoi0123/web25-short-aug-mis"><svg class="icon icon-github" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.57.1.78-.25.78-.56v-2.15c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.09 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.09-.12-.3-.51-1.47.11-3.05 0 0 .97-.31 3.16 1.18a11.1 11.1 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.05.74.81 1.19 1.84 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.14c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
+ Code</a>
+  <button type="button" data-cite="cite-publication-2025-04-28-llm-augmentation-stance" aria-haspopup="dialog"><svg class="icon icon-cite" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3C3 3 9 12 3 12c6 0 0 9 6 9M15 3c6 0 0 9 6 9-6 0 0 9-6 9"/></svg>
+ BibTeX</button>
+</div>
+<dialog id="cite-publication-2025-04-28-llm-augmentation-stance" aria-label="BibTeX citation for Limited Effectiveness of LLM-based Data Augmentation for COVID-19 Misinformation Stance Detection">
+  <form method="dialog">
+    <strong>BibTeX</strong>
+    <button class="icon-button" aria-label="Close citation"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+</button>
+  </form>
+  <pre tabindex="0">@inproceedings{choi2025llmaugmentationstance,
+  title = {{Limited Effectiveness of LLM-based Data Augmentation for COVID-19 Misinformation Stance Detection}},
+  author = {Eun Cheol Choi and Ashwin Balasubramanian and Jinhu Qi and Emilio Ferrara},
+  year = {2025},
+  booktitle = {The Web Conference (WWW 2025), Companion Proceedings},
+  doi = {10.1145/3701716.3715521},
+  url = {https://doi.org/10.1145/3701716.3715521}
+}</pre>
+  <div class="copy-row">
+    <span role="status"></span>
+    <button class="primary" type="button" data-copy>Copy BibTeX</button>
+  </div>
+</dialog>
+
+    
+  </header>
+  <div class="prose">
+    <p>LLM-generated data augmentation is widely assumed to help low-resource classification. We tested that assumption on stance detection over COVID-19 misinformation and found that it largely does not hold — a negative result worth reporting precisely because the technique is so often adopted without measurement.</p>
+
+<p><em>My contribution:</em> classification framework design, LLM fine-tuning with LLaMA-Factory (75% detection accuracy on the stance task), and the collection, deduplication, labelling, and analysis pipeline over large-scale public social media data.</p>
+
+  </div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Jinhu Qi</span>
+    <div class="footer-links">
+      <a href="mailto:jhqi25@cse.cuhk.edu.hk">jhqi25@cse.cuhk.edu.hk</a>
+      <a href="https://scholar.google.com/citations?user=chfNrdYAAAAJ&amp;hl=en">Scholar</a>
+      <a href="https://github.com/TonyQJH">GitHub</a>
+      <a href="https://www.linkedin.com/in/jinhu-qi/">LinkedIn</a>
+    </div>
+    <a href="#top" class="icon-button" aria-label="Back to top"><svg class="icon icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>
+</a>
+  </div>
+</footer>
+</body>
+</html>

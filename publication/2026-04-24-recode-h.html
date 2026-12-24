@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    const root = document.documentElement;
+    root.classList.add('js');
+    let theme;
+    try { theme = localStorage.getItem('jq-theme'); } catch {}
+    root.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  
+  
+  
+  
+  
+  <title>RECODE-H: A Benchmark for Research Code Development with Interactive Human Feedback · Jinhu Qi</title>
+  <meta name="description" content="102 research-code tasks evaluated through multi-turn interaction with a five-level feedback hierarchy, rather than one-shot generation.">
+  <meta name="author" content="Jinhu Qi">
+  <link rel="canonical" href="https://tonyqjh.github.io/publication/2026-04-24-recode-h">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jinhu Qi">
+  <meta property="og:title" content="RECODE-H: A Benchmark for Research Code Development with Interactive Human Feedback · Jinhu Qi">
+  <meta property="og:description" content="102 research-code tasks evaluated through multi-turn interaction with a five-level feedback hierarchy, rather than one-shot generation.">
+  <meta property="og:url" content="https://tonyqjh.github.io/publication/2026-04-24-recode-h">
+  <meta property="og:image" content="https://tonyqjh.github.io/assets/art/share.jpg">
+  <meta property="og:image:alt" content="Jinhu Qi, Ph.D. student at CUHK">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="citation_title" content="RECODE-H: A Benchmark for Research Code Development with Interactive Human Feedback">
+  
+  <meta name="citation_author" content="Chunyu Miao">
+  <meta name="citation_author" content="Henry Peng Zou">
+  <meta name="citation_author" content="Yangning Li">
+  <meta name="citation_author" content="Yankai Chen">
+  <meta name="citation_author" content="Yibo Wang">
+  <meta name="citation_author" content="Fangxin Wang">
+  <meta name="citation_author" content="Yifan Li">
+  <meta name="citation_author" content="Wooseong Yang">
+  <meta name="citation_author" content="Bowei He">
+  <meta name="citation_author" content="Xinni Zhang">
+  <meta name="citation_author" content="Dianzhi Yu">
+  <meta name="citation_author" content="Hanchen Yang">
+  <meta name="citation_author" content="Hoang Nguyen">
+  <meta name="citation_author" content="Yue Zhou">
+  <meta name="citation_author" content="Jie Yang">
+  <meta name="citation_author" content="Jizhou Guo">
+  <meta name="citation_author" content="Wenzhe Fan">
+  <meta name="citation_author" content="Chin-Yuan Yeh">
+  <meta name="citation_author" content="Panpan Meng">
+  <meta name="citation_author" content="Liancheng Fang">
+  <meta name="citation_author" content="Jinhu Qi">
+  <meta name="citation_author" content="Wei-Chieh Huang">
+  <meta name="citation_author" content="Zhengyao Gu">
+  <meta name="citation_author" content="Yuwei Han">
+  <meta name="citation_author" content="Langzhou He">
+  <meta name="citation_author" content="Yuyao Yang">
+  <meta name="citation_author" content="Xue Liu">
+  <meta name="citation_author" content="Irwin King">
+  <meta name="citation_author" content="Philip Yu">
+  
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="International Conference on Learning Representations (ICLR 2026)">
+  
+  <meta name="citation_arxiv_id" content="2510.06186">
+  
+  
+  <link rel="icon" type="image/svg+xml" href="/assets/art/jq.svg">
+  <link rel="preload" as="font" href="/assets/fonts/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="/assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  
+  <script defer src="/assets/js/site.js"></script>
+  <link type="application/atom+xml" rel="alternate" href="https://tonyqjh.github.io/feed.xml" title="Jinhu Qi" />
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/art/jq.svg" width="42" height="32" alt="">
+      Jinhu Qi
+    </a>
+    <nav class="site-nav" id="navigation" aria-label="Main">
+      
+        <a href="/">About</a>
+      
+        <a href="/research/">Research</a>
+      
+        <a href="/publications/" aria-current="location">Publications</a>
+      
+        <a href="/projects/">Projects</a>
+      
+        <a href="/talks/">Talks</a>
+      
+        <a href="/teaching/">Teaching</a>
+      
+    </nav>
+    <div class="tools">
+      <a class="cv-link" href="/cv/">
+        <svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
+ CV
+      </a>
+      <button type="button" id="theme" class="icon-button" aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 14.2A9.1 9.1 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11.1 11.1Z"/></svg>
+<svg class="icon icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></svg>
+
+      </button>
+      <button type="button" id="menu" class="icon-button" aria-label="Navigation menu" aria-controls="navigation" aria-expanded="false">
+        <svg class="icon icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h18M3 17h18"/></svg>
+<svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  
+<article class="reading">
+  <header class="page-head item-head">
+    <a class="back text-link" href="/publications/"><svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+ Publications</a>
+    <h1>RECODE-H: A Benchmark for Research Code Development with Interactive Human Feedback</h1>
+    <p class="lede">
+      International Conference on Learning Representations (ICLR 2026) · Apr 2026
+      
+    </p>
+    
+      <p class="authors">Chunyu Miao, Henry Peng Zou, Yangning Li, Yankai Chen, Yibo Wang, Fangxin Wang, Yifan Li, Wooseong Yang, Bowei He, Xinni Zhang, Dianzhi Yu, Hanchen Yang, Hoang Nguyen, Yue Zhou, Jie Yang, Jizhou Guo, Wenzhe Fan, Chin-Yuan Yeh, Panpan Meng, Liancheng Fang, <strong>Jinhu Qi</strong>, Wei-Chieh Huang, Zhengyao Gu, Yuwei Han, Langzhou He, Yuyao Yang, Xue Liu, Irwin King, Philip Yu</p>
+      
+      
+
+
+<div class="paper-links">
+  <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/725ce5f2b1a8e2e0ac66994e7fefe375-Abstract-Conference.html"><svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
+ Paper</a>
+  
+    <a href="https://arxiv.org/abs/2510.06186">arXiv <svg class="icon icon-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg>
+</a>
+  
+  <a href="https://github.com/ChunyuMiao98/RECODE-H"><svg class="icon icon-github" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.57.1.78-.25.78-.56v-2.15c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.09 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.09-.12-.3-.51-1.47.11-3.05 0 0 .97-.31 3.16 1.18a11.1 11.1 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.05.74.81 1.19 1.84 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.14c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
+ Code</a>
+  <button type="button" data-cite="cite-publication-2026-04-24-recode-h" aria-haspopup="dialog"><svg class="icon icon-cite" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3C3 3 9 12 3 12c6 0 0 9 6 9M15 3c6 0 0 9 6 9-6 0 0 9-6 9"/></svg>
+ BibTeX</button>
+</div>
+<dialog id="cite-publication-2026-04-24-recode-h" aria-label="BibTeX citation for RECODE-H: A Benchmark for Research Code Development with Interactive Human Feedback">
+  <form method="dialog">
+    <strong>BibTeX</strong>
+    <button class="icon-button" aria-label="Close citation"><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+</button>
+  </form>
+  <pre tabindex="0">@inproceedings{miao2026recodeh,
+  title = {{RECODE-H: A Benchmark for Research Code Development with Interactive Human Feedback}},
+  author = {Chunyu Miao and Henry Peng Zou and Yangning Li and Yankai Chen and Yibo Wang and Fangxin Wang and Yifan Li and Wooseong Yang and Bowei He and Xinni Zhang and Dianzhi Yu and Hanchen Yang and Hoang Nguyen and Yue Zhou and Jie Yang and Jizhou Guo and Wenzhe Fan and Chin-Yuan Yeh and Panpan Meng and Liancheng Fang and Jinhu Qi and Wei-Chieh Huang and Zhengyao Gu and Yuwei Han and Langzhou He and Yuyao Yang and Xue Liu and Irwin King and Philip Yu},
+  year = {2026},
+  booktitle = {International Conference on Learning Representations (ICLR 2026)},
+  url = {https://proceedings.iclr.cc/paper_files/paper/2026/hash/725ce5f2b1a8e2e0ac66994e7fefe375-Abstract-Conference.html}
+}</pre>
+  <div class="copy-row">
+    <span role="status"></span>
+    <button class="primary" type="button" data-copy>Copy BibTeX</button>
+  </div>
+</dialog>
+
+    
+  </header>
+  <div class="prose">
+    <p>Existing benchmarks for research code generation evaluate models in a non-interactive setting, expecting correct code in a single response. That design neglects how real research workflows actually run: users cannot fully specify requirements in one shot, and models rarely produce perfectly aligned code on the first attempt.</p>
+
+<p><strong>RECODE-H</strong> consists of <strong>102 tasks</strong> drawn from real research papers and repositories across machine learning, NLP, computer vision, and computational science, each paired with its original codebase. Tasks target repository-level implementation — classes, functions, whole modules corresponding to methodological descriptions — rather than isolated function completion. The benchmark ships structured instructions, unit tests, and a <strong>five-level feedback hierarchy</strong> that systematically controls task difficulty, enabling fine-grained evaluation of how well models exploit multi-turn guidance.</p>
+
+<p>The accompanying <strong>ReCodeAgent</strong> framework integrates diagnostic signals, refinement instructions, and correction feedback into iterative generation. Across seven leading LLMs, richer feedback nearly doubles pass rates and recall relative to the no-feedback setting — GPT-5’s recall rises from 29.4% to 71.6% — while error analysis shows failures dominated by misinterpretation of paper instructions and gaps in domain knowledge rather than syntax or integration issues.</p>
+
+<p><em>My contribution:</em> data annotation and paper-level logic review.</p>
+
+  </div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Jinhu Qi</span>
+    <div class="footer-links">
+      <a href="mailto:jhqi25@cse.cuhk.edu.hk">jhqi25@cse.cuhk.edu.hk</a>
+      <a href="https://scholar.google.com/citations?user=chfNrdYAAAAJ&amp;hl=en">Scholar</a>
+      <a href="https://github.com/TonyQJH">GitHub</a>
+      <a href="https://www.linkedin.com/in/jinhu-qi/">LinkedIn</a>
+    </div>
+    <a href="#top" class="icon-button" aria-label="Back to top"><svg class="icon icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>
+</a>
+  </div>
+</footer>
+</body>
+</html>

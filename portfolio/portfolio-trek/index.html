@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    const root = document.documentElement;
+    root.classList.add('js');
+    let theme;
+    try { theme = localStorage.getItem('jq-theme'); } catch {}
+    root.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  
+  
+  
+  
+  
+  <title>TREK: A Deterministic Harness for Multi-Constraint Trip Planning · Jinhu Qi</title>
+  <meta name="description" content="Can an agent plan a trip that someone could actually take? TREK checks 800 itineraries against a simulated booking system without relying on an LLM judge.">
+  <meta name="author" content="Jinhu Qi">
+  <link rel="canonical" href="https://tonyqjh.github.io/portfolio/portfolio-trek/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jinhu Qi">
+  <meta property="og:title" content="TREK: A Deterministic Harness for Multi-Constraint Trip Planning · Jinhu Qi">
+  <meta property="og:description" content="Can an agent plan a trip that someone could actually take? TREK checks 800 itineraries against a simulated booking system without relying on an LLM judge.">
+  <meta property="og:url" content="https://tonyqjh.github.io/portfolio/portfolio-trek/">
+  <meta property="og:image" content="https://tonyqjh.github.io/assets/art/share.jpg">
+  <meta property="og:image:alt" content="Jinhu Qi, Ph.D. student at CUHK">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" type="image/svg+xml" href="/assets/art/jq.svg">
+  <link rel="preload" as="font" href="/assets/fonts/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="/assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  
+  <script defer src="/assets/js/site.js"></script>
+  <link type="application/atom+xml" rel="alternate" href="https://tonyqjh.github.io/feed.xml" title="Jinhu Qi" />
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/art/jq.svg" width="42" height="32" alt="">
+      Jinhu Qi
+    </a>
+    <nav class="site-nav" id="navigation" aria-label="Main">
+      
+        <a href="/">About</a>
+      
+        <a href="/research/">Research</a>
+      
+        <a href="/publications/">Publications</a>
+      
+        <a href="/projects/" aria-current="location">Projects</a>
+      
+        <a href="/talks/">Talks</a>
+      
+        <a href="/teaching/">Teaching</a>
+      
+    </nav>
+    <div class="tools">
+      <a class="cv-link" href="/cv/">
+        <svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
+ CV
+      </a>
+      <button type="button" id="theme" class="icon-button" aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 14.2A9.1 9.1 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11.1 11.1Z"/></svg>
+<svg class="icon icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></svg>
+
+      </button>
+      <button type="button" id="menu" class="icon-button" aria-label="Navigation menu" aria-controls="navigation" aria-expanded="false">
+        <svg class="icon icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h18M3 17h18"/></svg>
+<svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  
+<article class="reading">
+  <header class="page-head item-head">
+    <a class="back text-link" href="/projects/"><svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+ Projects</a>
+    <h1>TREK: A Deterministic Harness for Multi-Constraint Trip Planning</h1>
+    <p class="lede">
+      Aug 2026
+      
+    </p>
+    
+  </header>
+  <div class="prose">
+    <p><img src="/images/trek_pipeline.png" alt="TREK: A Deterministic Harness for Multi-Constraint Trip Planning" /></p>
+
+<p><strong>Planning · Verifiable evaluation · Harness engineering</strong> — <a href="https://arxiv.org/abs/2607.26977">paper</a> · <a href="https://github.com/TonyQJH/TREK-A-Travel-Reasoning-and-Evaluation-Kit-for-LLM-Agents-in-Complex-Trip-Planning">code</a></p>
+
+<p>A deployable trip plan is a <em>single</em> object that must be right along many axes at once: every flight, hotel, and attraction must exist and be bookable, the days must be physically traversable, the total must clear a budget, and the whole must serve a traveller whose needs are only partly spoken. Getting any one axis right is routine for a modern tool-using agent. Getting all of them right <em>simultaneously, in one plan</em>, is the capability TREK isolates — and one today’s agents largely lack.</p>
+
+<h3 id="the-measurement-problem">The measurement problem</h3>
+
+<p>Prior benchmarks reward these properties one at a time and grade with soft rubrics or an LLM judge. Two things follow. First, no soft or LLM-judged score can <strong>certify</strong> that a returned plan is executable end to end; such scores are neither reproducible nor auditable. Second, satisfying five feasibility properties separately says nothing about satisfying them <em>jointly in one artifact</em> — which is what deployment demands. The bottleneck is measurement itself: you cannot trust a number unless the scorer is exact and its ceiling is known to be reachable.</p>
+
+<h3 id="what-i-built">What I built</h3>
+
+<p><strong>A synthetic, internally consistent sandbox.</strong> 212,530 mutually consistent records — 107,195 flights, 39,396 hotels, 55,814 attractions, 10,125 car rentals — across 375 cities, generated by a deterministic script from a few seed inputs. This is a deliberate design choice, not a compromise: certifying that an itinerary is executable requires stable ground truth, and a scraped, drifting corpus offers none.</p>
+
+<p><strong>800 tasks with labels correct by construction.</strong> 533 feasible and 267 <em>provably</em> infeasible, the latter carrying typed causes — Entity (a named hotel that does not exist in the required city), Route (a required leg no flight serves), Budget (a budget strictly below the achievable cost floor). A correct response must not merely refuse but <strong>diagnose the cause</strong>, and the evaluator re-derives the true cause independently rather than trusting a stored label. Correct refusal becomes a first-class, scored behaviour.</p>
+
+<p><strong>A production-style tool sandbox.</strong> Five RESTful endpoints — four for querying domain resources, one for submitting the final plan — each with strict parameter validation, consistent paginated JSON schemas, structured errors the agent must interpret and act on, and semantic-search support for locating resources that match a persona. Agents get 15 tool calls.</p>
+
+<p><strong>A fully deterministic evaluator with no LLM judge.</strong> Nine dimensions covering constraint satisfaction, data truthfulness, spatio-temporal executability, and infeasibility handling; every dimension is an exact computation against the versioned knowledge base, so scores are bit-reproducible on re-run. Implicit-need satisfaction is scored by deterministic facility <strong>set-intersection</strong> — no embedding, no learned threshold. Categories aggregate all-or-nothing under a geometric mean, so one zero cannot hide behind another category’s strength.</p>
+
+<p><strong>A gold that provably attains the maximum.</strong> Every one of the 800 tasks ships a reference — a feasible itinerary, or a correctly-typed refusal — validated by a <strong>15-annotator panel</strong> (10 PhD researchers, 5 travel-industry practitioners) and scoring a perfect 1.0 under that same evaluator. The ceiling is therefore demonstrably reachable, and every remaining gap is an agent limitation rather than scorer strictness.</p>
+
+<h3 id="what-we-found">What we found</h3>
+
+<p>Evaluating <strong>15 agents from 10 vendors</strong> under one fixed harness:</p>
+
+<ul>
+  <li>The strongest agent produces a fully feasible plan on <strong>46.2%</strong> of solvable tasks. The median across the 15 is <strong>6.6%</strong>; the floor is <strong>0.0%</strong>.</li>
+  <li><strong>Implicit-need satisfaction is the universal bottleneck</strong> — a top-two failure dimension for all 15 agents — and it <em>rises</em> with capability. The frontier model clears every other dimension at 86.7% or better while still failing implicit needs on 53.7% of applicable tasks, a four-fold cliff to the next dimension.</li>
+  <li><strong>Spatio-temporal reachability is the planner / non-planner watershed</strong>, with failure ranging from 13.3% at the top to 93.8% at the bottom — the widest spread of any dimension.</li>
+  <li><strong>More deliberation does not buy feasibility.</strong> In the one vendor-matched instruct/reasoning pair we can test, the reasoning variant <em>underperforms</em>. Accuracy also does not track cost: the top-scoring agent spends the fewest tokens per query, while several weak models spend 5–7× as much for single-digit scores.</li>
+</ul>
+
+  </div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Jinhu Qi</span>
+    <div class="footer-links">
+      <a href="mailto:jhqi25@cse.cuhk.edu.hk">jhqi25@cse.cuhk.edu.hk</a>
+      <a href="https://scholar.google.com/citations?user=chfNrdYAAAAJ&amp;hl=en">Scholar</a>
+      <a href="https://github.com/TonyQJH">GitHub</a>
+      <a href="https://www.linkedin.com/in/jinhu-qi/">LinkedIn</a>
+    </div>
+    <a href="#top" class="icon-button" aria-label="Back to top"><svg class="icon icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>
+</a>
+  </div>
+</footer>
+</body>
+</html>

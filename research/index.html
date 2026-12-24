@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    const root = document.documentElement;
+    root.classList.add('js');
+    let theme;
+    try { theme = localStorage.getItem('jq-theme'); } catch {}
+    root.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  
+  
+  
+  
+  
+  <title>Research Statement · Jinhu Qi</title>
+  <meta name="description" content="Research statement: context compilation, verifiable planning evaluation, and agent harness engineering for long-context LLM agents.">
+  <meta name="author" content="Jinhu Qi">
+  <link rel="canonical" href="https://tonyqjh.github.io/research/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jinhu Qi">
+  <meta property="og:title" content="Research Statement · Jinhu Qi">
+  <meta property="og:description" content="Research statement: context compilation, verifiable planning evaluation, and agent harness engineering for long-context LLM agents.">
+  <meta property="og:url" content="https://tonyqjh.github.io/research/">
+  <meta property="og:image" content="https://tonyqjh.github.io/assets/art/share.jpg">
+  <meta property="og:image:alt" content="Jinhu Qi, Ph.D. student at CUHK">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" type="image/svg+xml" href="/assets/art/jq.svg">
+  <link rel="preload" as="font" href="/assets/fonts/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="/assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  
+  <script defer src="/assets/js/site.js"></script>
+  <link type="application/atom+xml" rel="alternate" href="https://tonyqjh.github.io/feed.xml" title="Jinhu Qi" />
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/art/jq.svg" width="42" height="32" alt="">
+      Jinhu Qi
+    </a>
+    <nav class="site-nav" id="navigation" aria-label="Main">
+      
+        <a href="/">About</a>
+      
+        <a href="/research/" aria-current="page">Research</a>
+      
+        <a href="/publications/">Publications</a>
+      
+        <a href="/projects/">Projects</a>
+      
+        <a href="/talks/">Talks</a>
+      
+        <a href="/teaching/">Teaching</a>
+      
+    </nav>
+    <div class="tools">
+      <a class="cv-link" href="/cv/">
+        <svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
+ CV
+      </a>
+      <button type="button" id="theme" class="icon-button" aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 14.2A9.1 9.1 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11.1 11.1Z"/></svg>
+<svg class="icon icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></svg>
+
+      </button>
+      <button type="button" id="menu" class="icon-button" aria-label="Navigation menu" aria-controls="navigation" aria-expanded="false">
+        <svg class="icon icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h18M3 17h18"/></svg>
+<svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <div class="reading">
+  <header class="page-head">
+    
+    <h1>Research Statement</h1>
+    <p class="lede">How can an agent keep track of changing facts, turn them into a plan and check that the plan will work?</p>
+    
+      <a class="text-link download" href="/files/Jinhu_Qi_Research_Statement.pdf" download>
+        <svg class="icon icon-download" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 2v13m-5-5 5 5 5-5"/></svg>
+ Download PDF (August 2026)
+      </a>
+    
+  </header>
+  <div class="prose"><h2 id="the-problem">The problem</h2>
+
+<p>Large language models are moving out of chat transcripts and into systems that must <em>act</em>: plan over long horizons, call tools, hold hundreds of thousands of characters of novel context, and return an artifact that actually executes. A deployed itinerary, a compliant report, a working migration — these are single objects that must be right along many axes <strong>at once</strong>.</p>
+
+<p>Today’s models are good at each axis separately and unreliable at all of them jointly. Two failure modes dominate, and they sit at opposite ends of the same pipeline.</p>
+
+<p><strong>They fail to build state.</strong> Given noisy, fragmented, temporally evolving context — a group chat, a personal archive, a pile of specification documents — models <em>read</em> the information without reliably organizing, reconciling, and integrating it into a structured representation they can then act on. On benchmarks that grade against every detail of the provided context, strong open-weight models pass only 12–16% of tasks. A single overlooked rule fails the whole response.</p>
+
+<p><strong>They fail to make state executable.</strong> Even when each individual constraint is understood, models struggle to satisfy interacting constraints jointly while keeping global state consistent — and they lack any mechanism for <em>mechanically</em> verifying, updating, and repairing their own intermediate decisions. A plan that looks reasonable and a plan that is executable are different objects, and current evaluation rarely distinguishes them.</p>
+
+<h2 id="three-challenges">Three challenges</h2>
+
+<p>I find it useful to name these precisely, because they call for different instruments.</p>
+
+<p><strong>Challenge 1 — Context-to-State.</strong> Transform noisy, fragmented, temporally evolving context into a reliable structured representation. The hard part is not memory capacity; it is <em>organization, interpretation, and integration</em> under contradiction and weak structure.</p>
+
+<p><strong>Challenge 2 — State-to-Plan.</strong> Jointly satisfy interacting constraints while maintaining global state consistency. The hard part is not generation fluency; it is combinatorial consistency.</p>
+
+<p><strong>Challenge 3 — Plan-to-Verification.</strong> Mechanically check, update, and repair intermediate decisions. The hard part is that self-assessment is not verification: a model asked whether it satisfied every rule is a poor judge of whether it did.</p>
+
+<h2 id="a-unifying-formulation">A unifying formulation</h2>
+
+<p>These are not three research programmes. They are three segments of one pipeline:</p>
+
+<blockquote>
+  <p><strong>context → structured IR → state → plan → executable verifier → repair</strong></p>
+</blockquote>
+
+<p>The claim I want to test is that a single mechanism — compiling messy context into an explicit, typed intermediate representation, then maintaining and checking that representation with executable verifiers — improves both ends at once, rather than requiring a separate method for each. If the compilation step is what carries the benefit, it should transfer from <em>understanding</em> tasks to <em>planning</em> tasks, because both need the same thing: constraints made explicit enough for a machine to check.</p>
+
+<p>There is preliminary evidence for exactly that, described below.</p>
+
+<h2 id="context">Context and memory</h2>
+
+<p>Suppose a user changes a coffee recipe from six ounces of water to five. The question “What ratio did I use <strong>before</strong> the change?” and its opposite retrieve the same two messages. Can a reranker actually tell which one the question asks for? In our <a href="/publication/2026-12-18-memory">study of conflicting memories</a>, we swap the dates while holding the words fixed. We find that delivering relevant evidence and choosing the right version of a fact are different skills. Sometimes showing the reader <strong>both reports</strong> works better than trusting the top result.</p>
+
+<p>In <a href="/publication/2026-10-26-qera">QERA</a>, we tackle another problem with long conversations: the latest request rarely contains the entire specification. Asking targeted questions about the history before drafting an answer raised the average task success rate from <strong>14.6% to 21.0%</strong> across four models on CL-bench Life.</p>
+
+<p><strong>Context compilation works, and the compilation step is what carries it.</strong> In <a href="/portfolio/portfolio-cca/">CCA</a> I treat in-context learning as a compilation problem: a compiler extracts a typed JSON IR from raw context (rules grouped by polarity, verbatim exact terms, workflow, output schema); a code generator emits executable Python verifiers from that IR; a reasoner drafts against the IR as an explicit checklist; and a correction stage regenerates on flagged violations. This converts the diffuse question <em>“did I remember everything?”</em> into the mechanical check <em>“did my code verifier pass?”</em></p>
+
+<p>Around a <strong>frozen</strong> model, on CL-bench (1,899 rubric-graded tasks, four domains, contexts up to 247K characters), this achieves the best overall pass rate on every base model tested — Kimi K2.5 15.4→21.4, GLM-5 16.1→21.2, DeepSeek-V3.2 15.0→17.7, all significant under a paired McNemar test — while spending roughly a fifth of the tokens of multi-agent self-play skill libraries.</p>
+
+<p>The result I care about most is the ablation. Across seven controlled feature removals, <strong>injecting the typed IR as an explicit checklist is the load-bearing component</strong> (−3.07 pp when removed), roughly 2.5× the contribution of the correction loop. The gain arrives <em>before any verifier code runs</em>. That is what makes me believe the mechanism generalizes: it is not a trick about code execution, it is about making structure explicit.</p>
+
+<h2 id="planning">Planning under constraints</h2>
+
+<p><strong>Planning needs evaluation that can certify, not estimate.</strong> In <a href="/portfolio/portfolio-trek/">TREK</a> I argue that the bottleneck in constrained planning is measurement itself. No soft rubric or LLM judge can <em>certify</em> that a returned plan is executable end to end; such scores are neither reproducible nor auditable. So I built the opposite: 800 tasks over a synthetic, internally consistent 212,530-record knowledge base where feasibility labels are correct <em>by construction</em>; a production-style RESTful tool sandbox with strict parameter validation and structured errors; and a fully deterministic, rule-based evaluator over nine constraint dimensions that is bit-reproducible on re-run. A 15-annotator human-verified gold scores a perfect 1.0 on all 800 tasks, so the ceiling is provably reachable and every remaining gap is attributable to the agent.</p>
+
+<p>Two findings shape my agenda. Across 15 frontier agents the best full-plan rate is 46.2%, the median 6.6%. And the dominant failure — satisfying needs the user never stated — <strong>rises with capability</strong>: the strongest model clears every other dimension above 86.7% while still failing implicit needs on 53.7% of applicable tasks. Inferring and using unstated information is not a low-hanging fruit that scale removes; it is the frontier problem that scale exposes.</p>
+
+<h2 id="verification">Verification and learning</h2>
+
+<p><strong>Verified tasks are training data.</strong> In <a href="/portfolio/portfolio-evipath/">EviPath</a> (KDD 2026, Oral) we work backwards from supporting evidence to reconstruct a sequence of actions an agent can execute. This gives small models examples to learn from even when they rarely discover a correct sequence on their own. Training on 265,000 such trajectories improved an 8B model’s exact match score by <strong>14.7 percentage points</strong> on multi-hop question answering.</p>
+
+<p><strong>The failure modes are real, not academic.</strong> As Research Lead at AgentecFusion I harden a production trip-planning agent against exactly these problems: three-layer defences against fabricated flights, chain-integrity validation asserting that outbound legs reach the destination and return legs the origin, structured error contracts so the agent surfaces typed failures rather than inventing results, and per-request trace correlation across 23 instrumented stages. TREK’s evaluation dimensions were not derived from the literature. They came from production incidents.</p>
+
+<h2 id="agenda">Agenda</h2>
+
+<p><strong>Extend context compilation to socially grounded context.</strong> The typed IR that works on documentation and business rules is not yet enough for group chat logs, personal profiles, and behavioural traces — context that is multi-speaker, contradictory, and time-ordered. I want the IR to model <strong>speaker, recency, and belief conflict</strong> as first-class fields, so that “who said this, when, and does it still hold” becomes checkable rather than implicit. This is the direct path from Challenge 1 into realistic long-context settings.</p>
+
+<p><strong>Externalize constraints for planning.</strong> If explicit structure is what carries the benefit on understanding tasks, the corresponding move for planning is to compile constraints out of the context into an explicit, solvable constraint set — so the planner works against a visible specification instead of holding it implicitly in a long prompt. The experiment I most want to run is the transfer test: whether <em>one</em> IR layer measurably improves both a context-understanding benchmark and a planning benchmark. A negative result there is informative and I would report it as such.</p>
+
+<p><strong>Promote verifiers from scorers to inference-time components.</strong> TREK’s evaluator and CCA’s generated checkers do the same kind of work at different times. I want one specification to serve three roles: grade a submission, supply a repair signal during inference, and emit a <strong>verifiable reward</strong> for reinforcement learning. That is the bridge from a training-free harness back into post-training — RLVR and rejection sampling both need exactly what a deterministic verifier produces.</p>
+
+<p><strong>Long-term: agents that stay correct across sessions.</strong> Once state is explicit and checkable, the interesting question becomes maintenance — tracking how information, commitments, and constraints change over weeks of interaction, including across multiple people. Group settings make every one of the three challenges harder, which is why I regard them as the right stress test rather than a separate topic.</p>
+
+<h2 id="how-i-work">How I work</h2>
+
+<p>A few commitments that show up in every project:</p>
+
+<p><strong>Determinism before scale.</strong> I would rather have 800 tasks whose scores are bit-reproducible against a provably attainable ceiling than 100,000 whose scores drift with the judge. You cannot trust a number unless the scorer is exact.</p>
+
+<p><strong>Localize the mechanism.</strong> Reporting that a method works is half the job; controlled ablation showing <em>which component</em> works is the half that transfers. CCA’s seven-feature ablation is why I trust the compilation hypothesis enough to build on it.</p>
+
+<p><strong>Report negative results.</strong> LLM-based data augmentation largely fails to improve stance detection on COVID-19 misinformation, and we published that. CCA’s benefit degrades on a 3B-activation model, and that boundary is in the paper. Scope limitations belong in the work, not in a footnote someone else discovers.</p>
+
+<p><strong>Build the harness yourself.</strong> Data construction, tool sandbox, evaluator, multi-vendor runs, failure analysis — owning the whole loop is what makes the analysis trustworthy, and it is the part that most reliably turns into infrastructure other people can use.</p>
+</div>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Jinhu Qi</span>
+    <div class="footer-links">
+      <a href="mailto:jhqi25@cse.cuhk.edu.hk">jhqi25@cse.cuhk.edu.hk</a>
+      <a href="https://scholar.google.com/citations?user=chfNrdYAAAAJ&amp;hl=en">Scholar</a>
+      <a href="https://github.com/TonyQJH">GitHub</a>
+      <a href="https://www.linkedin.com/in/jinhu-qi/">LinkedIn</a>
+    </div>
+    <a href="#top" class="icon-button" aria-label="Back to top"><svg class="icon icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>
+</a>
+  </div>
+</footer>
+</body>
+</html>

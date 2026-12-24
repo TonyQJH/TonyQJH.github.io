@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    const root = document.documentElement;
+    root.classList.add('js');
+    let theme;
+    try { theme = localStorage.getItem('jq-theme'); } catch {}
+    root.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  
+  
+  
+  
+  
+  <title>Projects · Jinhu Qi</title>
+  <meta name="description" content="Systems, datasets and benchmarks for studying how language agents use context and make decisions.">
+  <meta name="author" content="Jinhu Qi">
+  <link rel="canonical" href="https://tonyqjh.github.io/projects/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jinhu Qi">
+  <meta property="og:title" content="Projects · Jinhu Qi">
+  <meta property="og:description" content="Systems, datasets and benchmarks for studying how language agents use context and make decisions.">
+  <meta property="og:url" content="https://tonyqjh.github.io/projects/">
+  <meta property="og:image" content="https://tonyqjh.github.io/assets/art/share.jpg">
+  <meta property="og:image:alt" content="Jinhu Qi, Ph.D. student at CUHK">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" type="image/svg+xml" href="/assets/art/jq.svg">
+  <link rel="preload" as="font" href="/assets/fonts/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="/assets/fonts/newsreader.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  
+  <script defer src="/assets/js/site.js"></script>
+  <link type="application/atom+xml" rel="alternate" href="https://tonyqjh.github.io/feed.xml" title="Jinhu Qi" />
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/art/jq.svg" width="42" height="32" alt="">
+      Jinhu Qi
+    </a>
+    <nav class="site-nav" id="navigation" aria-label="Main">
+      
+        <a href="/">About</a>
+      
+        <a href="/research/">Research</a>
+      
+        <a href="/publications/">Publications</a>
+      
+        <a href="/projects/" aria-current="page">Projects</a>
+      
+        <a href="/talks/">Talks</a>
+      
+        <a href="/teaching/">Teaching</a>
+      
+    </nav>
+    <div class="tools">
+      <a class="cv-link" href="/cv/">
+        <svg class="icon icon-paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6M8 13h8M8 17h6"/></svg>
+ CV
+      </a>
+      <button type="button" id="theme" class="icon-button" aria-label="Dark mode" aria-pressed="false">
+        <svg class="icon icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 14.2A9.1 9.1 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11.1 11.1Z"/></svg>
+<svg class="icon icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></svg>
+
+      </button>
+      <button type="button" id="menu" class="icon-button" aria-label="Navigation menu" aria-controls="navigation" aria-expanded="false">
+        <svg class="icon icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h18M3 17h18"/></svg>
+<svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <div class="wide">
+  <header class="page-head">
+    
+    <h1>Projects</h1>
+    <p class="lede">Systems, datasets and benchmarks for studying how language agents use context and make decisions.</p>
+    
+  </header>
+  <div>
+
+
+<div class="projects">
+
+  <article class="project">
+    <img src="/assets/art/cca.svg" alt="" width="176" height="126">
+    <div class="eyebrow">Oct 2026 · Long context</div>
+    <h2><a href="/portfolio/portfolio-cca/">CCA: Compiling Context Instead of Memorizing It <svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+</a></h2>
+    <p>CCA extracts rules and schemas from long documents, then generates Python checks to catch mistakes before an answer reaches the user.</p>
+  </article>
+
+  <article class="project">
+    <img src="/assets/art/trek.svg" alt="" width="176" height="126">
+    <div class="eyebrow">Aug 2026 · Planning</div>
+    <h2><a href="/portfolio/portfolio-trek/">TREK: A Deterministic Harness for Multi-Constraint Trip Planning <svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+</a></h2>
+    <p>Can an agent plan a trip that someone could actually take? TREK checks 800 itineraries against a simulated booking system without relying on an LLM judge.</p>
+  </article>
+
+  <article class="project">
+    <img src="/assets/art/haaf.svg" alt="" width="176" height="126">
+    <div class="eyebrow">Jun 2026 · Evaluation</div>
+    <h2><a href="/portfolio/portfolio-haaf/">HAAF: Beyond Benchmark Islands <svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+</a></h2>
+    <p>HAAF evaluates how 13 agent systems behave across a range of scenarios, tracking reliability, robustness, safety, social norms and operational integrity.</p>
+  </article>
+
+  <article class="project">
+    <img src="/assets/art/evipath.svg" alt="" width="176" height="126">
+    <div class="eyebrow">May 2026 · Agentic post-training</div>
+    <h2><a href="/portfolio/portfolio-evipath/">EviPath: Synthesizing Agent Trajectories Backwards from Evidence <svg class="icon icon-right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+</a></h2>
+    <p>Working backwards from evidence, we reconstructed 265,000 sequences of retrieval and reasoning steps to train smaller models.</p>
+  </article>
+
+</div>
+
+
+<h2>Earlier work</h2>
+<ul class="entries">
+
+  <li>
+    <p class="entry-title"><a href="/portfolio/portfolio-3/">Graph-RAG: Integrating Knowledge Graphs for Improved Interpretability</a></p>
+    <p class="entry-meta">Oct 2024 · Knowledge graphs coupled to an LLM to turn black-box reasoning into an inspectable chain, with logical-chain and multi-node retrieval engines.</p>
+  </li>
+
+  <li>
+    <p class="entry-title"><a href="/portfolio/portfolio-2/">Vector-RAG: Optimizing Hallucination Issues in LLMs through Retrieval Augmented Generation</a></p>
+    <p class="entry-meta">Aug 2024 · Retrieval-augmented generation over a FAISS vector store of tourism data, lifting generation quality from 0.7429 to 0.9225.</p>
+  </li>
+
+  <li>
+    <p class="entry-title"><a href="/portfolio/portfolio-1/">Fine-tuning LLMs for Enhanced Tourism Recommendations in Tibet</a></p>
+    <p class="entry-meta">Jun 2024 · Post-training open-weight LLMs on domain data with SFT then ORPO, raising structured extraction accuracy from 0.47 to 0.98.</p>
+  </li>
+
+</ul>
+
+</div>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Jinhu Qi</span>
+    <div class="footer-links">
+      <a href="mailto:jhqi25@cse.cuhk.edu.hk">jhqi25@cse.cuhk.edu.hk</a>
+      <a href="https://scholar.google.com/citations?user=chfNrdYAAAAJ&amp;hl=en">Scholar</a>
+      <a href="https://github.com/TonyQJH">GitHub</a>
+      <a href="https://www.linkedin.com/in/jinhu-qi/">LinkedIn</a>
+    </div>
+    <a href="#top" class="icon-button" aria-label="Back to top"><svg class="icon icon-up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>
+</a>
+  </div>
+</footer>
+</body>
+</html>
